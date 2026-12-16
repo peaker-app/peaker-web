@@ -50,6 +50,17 @@ describe("PeakCard", () => {
     ).toBeInTheDocument();
   });
 
+  it("peakCard_terrainAltitude_isShownAndAnnouncedAsEstimated", () => {
+    render(<PeakCard peak={{ ...aneto, altitudeSource: "Terrain" }} />, {
+      wrapper: IntlWrapper,
+    });
+
+    expect(screen.getByText(/≈ 3,404 m \(estimated\)/)).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: "Aneto, about 3,404 metres (estimated altitude)" }),
+    ).toBeInTheDocument();
+  });
+
   it("peakCard_withoutDistance_hidesTheDistanceLine", () => {
     render(<PeakCard peak={aneto} />, { wrapper: IntlWrapper });
 

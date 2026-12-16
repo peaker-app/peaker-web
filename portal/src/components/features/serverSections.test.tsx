@@ -50,6 +50,7 @@ const peak: PeakListItemResponse = {
   id: "peak-1",
   name: "Aneto",
   altitudeMeters: 3404,
+  altitudeSource: "Wikidata",
   prominenceMeters: null,
   latitude: 42.63,
   longitude: 0.65,

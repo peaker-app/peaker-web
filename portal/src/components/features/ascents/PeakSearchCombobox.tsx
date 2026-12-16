@@ -11,7 +11,7 @@ import { Link } from "@/i18n/navigation";
 import { apiFetch, buildQuery } from "@/lib/api/client";
 import { endpoints } from "@/lib/api/endpoints";
 import { placeLabel } from "@/components/features/peaks/PeakCard";
-import { formatAltitude } from "@/lib/format";
+import { formatAltitude, isEstimatedAltitude } from "@/lib/format";
 import { peakDisplayName } from "@/lib/peakName";
 import type { PagedResponse, PeakListItemResponse } from "@/types/api";
 
@@ -194,7 +194,7 @@ export const PeakSearchCombobox = ({
                 {displayName(peak.name)}
               </span>
               <span className="block text-sm text-muted-foreground">
-                {units("meters", {
+                {units(isEstimatedAltitude(peak.altitudeSource) ? "metersEstimated" : "meters", {
                   value: formatAltitude(locale, peak.altitudeMeters),
                 })}
                 {placeLabel(locale, peak.countryCode, peak.region)

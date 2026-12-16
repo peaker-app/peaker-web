@@ -1,4 +1,5 @@
 import type { Locale } from "@/i18n/config";
+import type { AltitudeSource } from "@/types/api";
 
 const metersInKilometer = 1000;
 const coordinateFractionDigits = 5;
@@ -8,6 +9,9 @@ const latinDigitsLocale = (locale: Locale): string =>
 
 export const formatAltitude = (locale: Locale, meters: number): string =>
   new Intl.NumberFormat(latinDigitsLocale(locale)).format(meters);
+
+export const isEstimatedAltitude = (source?: AltitudeSource): boolean =>
+  source === "Terrain";
 
 export const formatCoordinate = (locale: Locale, value: number): string =>
   new Intl.NumberFormat(latinDigitsLocale(locale), {

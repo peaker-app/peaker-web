@@ -23,6 +23,7 @@ const peakPage = (
     id,
     name: id,
     altitudeMeters: 3000,
+    altitudeSource: "Wikidata",
     prominenceMeters: null,
     latitude: 42,
     longitude: 0,

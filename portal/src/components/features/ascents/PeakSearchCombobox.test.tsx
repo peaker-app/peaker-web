@@ -29,6 +29,7 @@ const item = (id: string, name: string): PeakListItemResponse => ({
   id,
   name,
   altitudeMeters: 3404,
+  altitudeSource: "Wikidata",
   prominenceMeters: null,
   latitude: 42,
   longitude: 0,

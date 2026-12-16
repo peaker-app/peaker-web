@@ -74,6 +74,7 @@
   },
   "units": {
     "meters": "{value} م",
+    "metersEstimated": "≈ {value} م (تقديري)",
     "kilometers": "{value} كم"
   },
   "visibility": {
@@ -153,8 +154,10 @@
     "unnamed": "قمة بلا اسم ({id})",
     "card": {
       "altitude": "{value} م",
+      "altitudeEstimated": "≈ {value} م (تقديري)",
       "prominence": "البروز التضاريسي: {value} م",
       "accessibleName": "{name}، {altitude} مترًا",
+      "accessibleNameEstimated": "{name}، نحو {altitude} مترًا (ارتفاع تقديري)",
       "distance": "على بُعد {value}",
       "unknownCountry": "موقع غير معروف"
     },
@@ -230,6 +233,7 @@
     },
     "canonicalName": "تُعرف أيضًا باسم {name}",
     "metaDescription": "{name}، {altitude} مترًا. الإحداثيات والبروز التضاريسي والسلسلة الجبلية.",
+    "metaDescriptionEstimated": "{name}، نحو {altitude} مترًا (ارتفاع تقديري). الإحداثيات والبروز التضاريسي والسلسلة الجبلية.",
     "facts": {
       "heading": "البيانات",
       "altitude": "الارتفاع",

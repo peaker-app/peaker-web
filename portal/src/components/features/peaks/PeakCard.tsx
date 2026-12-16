@@ -3,9 +3,10 @@ import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
 import type { Locale } from "@/i18n/config";
 import { Link } from "@/i18n/navigation";
-import { formatAltitude, formatDistance } from "@/lib/format";
+import { formatAltitude, formatDistance, isEstimatedAltitude } from "@/lib/format";
 import { peakThumbnail } from "@/lib/peakImage";
 import { peakDisplayName } from "@/lib/peakName";
+import type { AltitudeSource } from "@/types/api";
 
 const thumbnailSize = 64;
 
@@ -13,6 +14,7 @@ export interface PeakCardItem {
   id: string;
   name: string;
   altitudeMeters: number;
+  altitudeSource?: AltitudeSource;
   countryCode: string | null;
   region: string | null;
   imageUrl?: string | null;
@@ -56,6 +58,7 @@ export const PeakCard = ({ peak }: { peak: PeakCardItem }) => {
 
   const name = peakDisplayName(peak.name, (id) => peaks("unnamed", { id }));
   const altitude = formatAltitude(locale, peak.altitudeMeters);
+  const estimated = isEstimatedAltitude(peak.altitudeSource);
   const place = placeLabel(locale, peak.countryCode, peak.region);
   const distance =
     peak.distanceMeters === undefined
@@ -80,13 +83,13 @@ export const PeakCard = ({ peak }: { peak: PeakCardItem }) => {
         <Link
           href={`/peaks/${peak.id}`}
           dir="auto"
-          aria-label={t("accessibleName", { name, altitude })}
+          aria-label={t(estimated ? "accessibleNameEstimated" : "accessibleName", { name, altitude })}
           className="block wrap-break-word text-start font-medium hover:underline"
         >
           {name}
         </Link>
         <p className="wrap-break-word text-sm leading-relaxed text-muted-foreground">
-          {t("altitude", { value: altitude })}
+          {t(estimated ? "altitudeEstimated" : "altitude", { value: altitude })}
           {place ? ` · ${place}` : ""}
         </p>
         {distance ? (

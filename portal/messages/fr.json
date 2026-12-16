@@ -74,6 +74,7 @@
   },
   "units": {
     "meters": "{value} m",
+    "metersEstimated": "≈ {value} m (estimée)",
     "kilometers": "{value} km"
   },
   "visibility": {
@@ -153,8 +154,10 @@
     "unnamed": "Sommet sans nom ({id})",
     "card": {
       "altitude": "{value} m",
+      "altitudeEstimated": "≈ {value} m (estimée)",
       "prominence": "Proéminence : {value} m",
       "accessibleName": "{name}, {altitude} mètres",
+      "accessibleNameEstimated": "{name}, environ {altitude} mètres (altitude estimée)",
       "distance": "à {value}",
       "unknownCountry": "Localisation inconnue"
     },
@@ -230,6 +233,7 @@
     },
     "canonicalName": "Également appelé {name}",
     "metaDescription": "{name}, {altitude} mètres. Coordonnées, proéminence et massif.",
+    "metaDescriptionEstimated": "{name}, environ {altitude} mètres (altitude estimée). Coordonnées, proéminence et massif.",
     "facts": {
       "heading": "Données",
       "altitude": "Altitude",

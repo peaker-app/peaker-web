@@ -72,10 +72,13 @@ export interface AvatarResponse {
   avatarUrl: string;
 }
 
+export type AltitudeSource = "Wikidata" | "Terrain";
+
 export interface PeakListItemResponse {
   id: string;
   name: string;
   altitudeMeters: number;
+  altitudeSource: AltitudeSource;
   prominenceMeters: number | null;
   latitude: number;
   longitude: number;
@@ -90,6 +93,7 @@ export interface NearbyPeakResponse {
   id: string;
   name: string;
   altitudeMeters: number;
+  altitudeSource: AltitudeSource;
   latitude: number;
   longitude: number;
   countryCode: string | null;
@@ -110,6 +114,7 @@ export interface PeakDetailResponse {
   id: string;
   name: string;
   altitudeMeters: number;
+  altitudeSource: AltitudeSource;
   prominenceMeters: number | null;
   latitude: number;
   longitude: number;
