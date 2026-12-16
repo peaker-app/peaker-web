@@ -8,6 +8,7 @@ const montBlanc: PeakDetailResponse = {
   id: "peak-1",
   name: "Mont Blanc",
   altitudeMeters: 4808,
+  altitudeSource: "Wikidata",
   prominenceMeters: 4696,
   latitude: 45.8326,
   longitude: 6.8652,
@@ -40,6 +41,14 @@ describe("PeakFactsList", () => {
     expect(screen.getByText("4,696 m")).toBeInTheDocument();
     expect(screen.getByText("France")).toBeInTheDocument();
     expect(screen.getByText("Alps")).toBeInTheDocument();
+  });
+
+  it("peakFactsList_terrainAltitude_isShownAsEstimated", () => {
+    render(<PeakFactsList peak={{ ...montBlanc, altitudeSource: "Terrain" }} />, {
+      wrapper: IntlWrapper,
+    });
+
+    expect(screen.getByText("≈ 4,808 m (estimated)")).toBeInTheDocument();
   });
 
   it("peakFactsList_nullValues_areOmittedNotShownAsADash", () => {

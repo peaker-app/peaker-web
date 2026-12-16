@@ -11,6 +11,7 @@ const peak = {
   id: fixtures.peakId,
   name: fixtures.peakName,
   altitudeMeters: fixtures.peakAltitudeMeters,
+  altitudeSource: "Wikidata",
   prominenceMeters: 2812,
   latitude: 42.6319,
   longitude: 0.6577,

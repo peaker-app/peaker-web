@@ -13,7 +13,7 @@ import { ApiError } from "@/lib/api/client";
 import { endpoints } from "@/lib/api/endpoints";
 import { serverFetch } from "@/lib/api/server";
 import { countryName } from "@/lib/countries";
-import { formatAltitude } from "@/lib/format";
+import { formatAltitude, isEstimatedAltitude } from "@/lib/format";
 import { detailZoom } from "@/lib/map";
 import { peakThumbnail } from "@/lib/peakImage";
 import { isWikidataId, localizedPeakName, peakDisplayName } from "@/lib/peakName";
@@ -63,7 +63,10 @@ export async function generateMetadata({
     ? countryName(locale as Locale, peak.countryCode)
     : "";
   const title = country ? `${name} · ${country}` : name;
-  const description = t("metaDescription", {
+  const descriptionKey = isEstimatedAltitude(peak.altitudeSource)
+    ? "metaDescriptionEstimated"
+    : "metaDescription";
+  const description = t(descriptionKey, {
     name,
     altitude: formatAltitude(locale as Locale, peak.altitudeMeters),
   });
