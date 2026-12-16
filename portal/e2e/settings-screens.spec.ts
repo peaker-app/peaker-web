@@ -187,17 +187,19 @@ test.describe("SC-17 · ajustes de cuenta", () => {
     await page.goto("/en/dashboard/settings/account");
   });
 
-  test("la tarjeta de sesion advierte de los quince minutos del token", async ({
+  test("la tarjeta de sesion ofrece las dos salidas sin explicar el token", async ({
     page,
   }) => {
     await expect(
-      page.getByText(/the access token stays valid for up to 15 minutes/),
+      page.getByRole("main").getByRole("button", { name: "Sign out", exact: true }),
     ).toBeVisible();
+    await expect(page.getByRole("button", { name: "Sign out on all devices" })).toBeVisible();
+    await expect(page.getByText(/15 minutes/)).toHaveCount(0);
   });
 
   test("las preferencias solo ofrecen metros", async ({ page }) => {
     await expect(page.getByText("Units: Metres")).toBeVisible();
-    await expect(page.getByText("Feet aren't available yet.")).toBeVisible();
+    await expect(page.getByText(/feet/i)).toHaveCount(0);
   });
 
   test("el diálogo de baja enumera que el correo no se libera", async ({
@@ -274,7 +276,10 @@ test.describe("SC-17 · ajustes de cuenta", () => {
   test("cerrar sesion lleva a la portada sin mensaje de despedida", async ({
     page,
   }) => {
-    await page.getByRole("button", { name: "Sign out" }).click();
+    await page
+      .getByRole("main")
+      .getByRole("button", { name: "Sign out", exact: true })
+      .click();
 
     await expect(page).toHaveURL(/\/en$/);
     await expect(page.getByText("Your account has been closed")).toHaveCount(0);

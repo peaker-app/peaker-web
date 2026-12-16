@@ -48,7 +48,9 @@ test.describe("SC-12 · listado", () => {
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(
       "My ascents",
     );
-    await expect(page.getByText("Public").first()).toBeVisible();
+    await expect(
+      page.getByRole("main").getByText("Public", { exact: true }).first(),
+    ).toBeVisible();
     await expect(page.getByRole("searchbox")).toHaveCount(0);
   });
 
