@@ -74,6 +74,7 @@
   },
   "units": {
     "meters": "{value} 米",
+    "metersEstimated": "≈ {value} 米（估算）",
     "kilometers": "{value} 公里"
   },
   "visibility": {
@@ -153,8 +154,10 @@
     "unnamed": "无名山峰（{id}）",
     "card": {
       "altitude": "{value} 米",
+      "altitudeEstimated": "≈ {value} 米（估算）",
       "prominence": "地形突起度：{value} 米",
       "accessibleName": "{name}，海拔 {altitude} 米",
+      "accessibleNameEstimated": "{name}，海拔约 {altitude} 米（估算）",
       "distance": "相距 {value}",
       "unknownCountry": "位置未知"
     },
@@ -230,6 +233,7 @@
     },
     "canonicalName": "又名 {name}",
     "metaDescription": "{name}，海拔 {altitude} 米。坐标、地形突起度与所属山脉。",
+    "metaDescriptionEstimated": "{name}，海拔约 {altitude} 米（估算）。坐标、地形突起度与所属山脉。",
     "facts": {
       "heading": "基本信息",
       "altitude": "海拔",

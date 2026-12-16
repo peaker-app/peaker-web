@@ -2,7 +2,7 @@ import { useLocale, useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 import type { Locale } from "@/i18n/config";
 import { countryName } from "@/lib/countries";
-import { formatAltitude, formatCoordinate } from "@/lib/format";
+import { formatAltitude, formatCoordinate, isEstimatedAltitude } from "@/lib/format";
 import type { PeakDetailResponse } from "@/types/api";
 
 interface Fact {
@@ -22,7 +22,9 @@ export const PeakFactsList = ({ peak }: { peak: PeakDetailResponse }) => {
     {
       key: "altitude",
       label: t("altitude"),
-      value: units("meters", { value: formatAltitude(locale, peak.altitudeMeters) }),
+      value: units(isEstimatedAltitude(peak.altitudeSource) ? "metersEstimated" : "meters", {
+        value: formatAltitude(locale, peak.altitudeMeters),
+      }),
     },
     peak.prominenceMeters === null
       ? undefined

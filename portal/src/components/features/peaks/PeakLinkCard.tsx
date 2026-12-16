@@ -3,7 +3,7 @@ import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
 import type { Locale } from "@/i18n/config";
 import { Link } from "@/i18n/navigation";
-import { formatAltitude } from "@/lib/format";
+import { formatAltitude, isEstimatedAltitude } from "@/lib/format";
 import { peakThumbnail } from "@/lib/peakImage";
 import { peakDisplayName } from "@/lib/peakName";
 import type { AscentResponse, PeakDetailResponse } from "@/types/api";
@@ -32,6 +32,7 @@ export const PeakLinkCard = ({ peak }: { peak: PeakCardItem }) => {
 
   const name = peakDisplayName(peak.name, (id) => peaks("unnamed", { id }));
   const altitude = formatAltitude(locale, peak.altitudeMeters);
+  const altitudeKey = isEstimatedAltitude(peak.altitudeSource) ? "altitudeEstimated" : "altitude";
   const place = placeLabel(locale, peak.countryCode, peak.region);
 
   return (
@@ -64,7 +65,7 @@ export const PeakLinkCard = ({ peak }: { peak: PeakCardItem }) => {
             {name}
           </Link>
           <p className="wrap-break-word text-sm leading-relaxed text-muted-foreground">
-            {card("altitude", { value: altitude })}
+            {card(altitudeKey, { value: altitude })}
             {place ? ` · ${place}` : ""}
           </p>
           <p className="text-sm leading-relaxed font-medium text-primary">

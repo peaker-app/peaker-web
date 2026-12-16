@@ -3,6 +3,7 @@ import {
   formatAltitude,
   formatCoordinate,
   formatDistance,
+  isEstimatedAltitude,
   parseDateOnly,
   toDateOnly,
 } from "./format";
@@ -14,6 +15,17 @@ describe("formatAltitude", () => {
 
   it("formatAltitude_spanishLocale_groupsThousands", () => {
     expect(formatAltitude("es", 4808)).toContain("808");
+  });
+});
+
+describe("isEstimatedAltitude", () => {
+  it("isEstimatedAltitude_terrainSource_isEstimated", () => {
+    expect(isEstimatedAltitude("Terrain")).toBe(true);
+  });
+
+  it("isEstimatedAltitude_wikidataOrUnknownSource_isNotEstimated", () => {
+    expect(isEstimatedAltitude("Wikidata")).toBe(false);
+    expect(isEstimatedAltitude(undefined)).toBe(false);
   });
 });
 

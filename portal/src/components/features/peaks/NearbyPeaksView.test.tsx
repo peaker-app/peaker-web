@@ -43,6 +43,7 @@ const aneto: NearbyPeakResponse = {
   id: "peak-1",
   name: "Aneto",
   altitudeMeters: 3404,
+  altitudeSource: "Wikidata",
   latitude: 42.63,
   longitude: 0.65,
   countryCode: "ES",

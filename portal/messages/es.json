@@ -74,6 +74,7 @@
   },
   "units": {
     "meters": "{value} m",
+    "metersEstimated": "≈ {value} m (estimada)",
     "kilometers": "{value} km"
   },
   "visibility": {
@@ -153,8 +154,10 @@
     "unnamed": "Pico sin nombre ({id})",
     "card": {
       "altitude": "{value} m",
+      "altitudeEstimated": "≈ {value} m (estimada)",
       "prominence": "Prominencia: {value} m",
       "accessibleName": "{name}, {altitude} metros",
+      "accessibleNameEstimated": "{name}, unos {altitude} metros (altitud estimada)",
       "distance": "a {value}",
       "unknownCountry": "Ubicación desconocida"
     },
@@ -230,6 +233,7 @@
     },
     "canonicalName": "También conocido como {name}",
     "metaDescription": "{name}, {altitude} metros. Coordenadas, prominencia y cordillera.",
+    "metaDescriptionEstimated": "{name}, unos {altitude} metros (altitud estimada). Coordenadas, prominencia y cordillera.",
     "facts": {
       "heading": "Datos",
       "altitude": "Altitud",
