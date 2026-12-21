@@ -43,7 +43,7 @@ export const AccountCards = ({ displayName }: { displayName: string }) => {
             {t("email.unconfirmed")}
           </p>
         ) : null}
-        <Button asChild variant="outline" size="sm" className="self-start">
+        <Button asChild variant="primary" size="sm" className="self-start">
           <Link href="/confirm-email/pending">{t("email.resend")}</Link>
         </Button>
       </Card>
@@ -51,14 +51,14 @@ export const AccountCards = ({ displayName }: { displayName: string }) => {
       <Card heading={t("session.heading")}>
         <div className="flex flex-wrap gap-3">
           <Button
-            variant="outline"
+            variant="destructive"
             disabled={pending}
             onClick={() => void signOut()}
           >
             {t("session.signOut")}
           </Button>
           <Button
-            variant="outline"
+            variant="destructive"
             disabled={pending}
             onClick={() => void signOutEverywhere()}
           >
@@ -81,7 +81,7 @@ export const AccountCards = ({ displayName }: { displayName: string }) => {
           {t("privacy.body")}
         </p>
         <div className="self-start">
-          <Button asChild variant="outline">
+          <Button asChild variant="primary">
             <a href="/api/export" download>
               {t("privacy.download")}
             </a>
