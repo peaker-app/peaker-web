@@ -19,8 +19,10 @@
     },
     "pagination": {
       "label": "Paginación",
+      "first": "Primera página",
       "previous": "Página anterior",
       "next": "Página siguiente",
+      "last": "Última página",
       "page": "Página {page}",
       "summary": "Página {page} de {totalPages}"
     },
