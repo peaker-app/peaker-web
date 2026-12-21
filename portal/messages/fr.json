@@ -50,6 +50,7 @@
     "home": "Accueil",
     "peaks": "Sommets",
     "nearby": "À proximité",
+    "mostClimbed": "Les plus gravis",
     "dashboard": "Mon activité",
     "myAscents": "Mes ascensions",
     "collections": "Collections",
@@ -123,7 +124,8 @@
       "title": "Toutes les montagnes du monde, et tous les sommets que vous atteignez",
       "subtitle": "Explorez les sommets du monde entier et tenez un journal fiable de vos ascensions.",
       "searchCta": "Rechercher des sommets",
-      "nearbyCta": "Voir les sommets près de moi"
+      "nearbyCta": "Voir les sommets près de moi",
+      "mostClimbedCta": "Voir les sommets les plus gravis"
     },
     "valueProps": {
       "heading": "Pourquoi Peaker",
@@ -159,6 +161,7 @@
       "accessibleName": "{name}, {altitude} mètres",
       "accessibleNameEstimated": "{name}, environ {altitude} mètres (altitude estimée)",
       "distance": "à {value}",
+      "ascents": "{count, plural, one {# ascension} other {# ascensions}}",
       "unknownCountry": "Localisation inconnue"
     },
     "link": {
@@ -221,6 +224,12 @@
       "showMap": "Carte",
       "showList": "Liste",
       "radiusInput": "Rayon en kilomètres"
+    },
+    "mostClimbed": {
+      "title": "Sommets les plus gravis",
+      "subtitle": "Classés selon le nombre d'ascensions publiques enregistrées sur Peaker.",
+      "empty": "Il n'y a pas encore d'ascensions publiques.",
+      "emptyHint": "Dès que des montagnards enregistreront des sommets publics, ils apparaîtront ici."
     },
     "catalogueEmpty": "Le catalogue ne contient encore aucun sommet.",
     "catalogueEmptyHint": "Les données proviennent de Wikidata ; revenez dans un instant."

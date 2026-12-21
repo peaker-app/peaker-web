@@ -42,6 +42,18 @@ describe("PeakCard", () => {
     expect(screen.getByRole("link")).toHaveAttribute("href", "/peaks/peak-1");
   });
 
+  it("peakCard_withAnAscentCount_showsItPluralised", () => {
+    render(<PeakCard peak={{ ...aneto, ascentCount: 12 }} />, { wrapper: IntlWrapper });
+
+    expect(screen.getByText("12 ascents")).toBeInTheDocument();
+  });
+
+  it("peakCard_withoutAnAscentCount_showsNoCountLine", () => {
+    render(<PeakCard peak={aneto} />, { wrapper: IntlWrapper });
+
+    expect(screen.queryByText(/ascents?$/)).toBeNull();
+  });
+
   it("peakCard_link_carriesNameAndAltitudeInItsAccessibleName", () => {
     render(<PeakCard peak={aneto} />, { wrapper: IntlWrapper });
 
@@ -81,6 +93,15 @@ describe("PeakCard", () => {
     });
 
     expect(screen.getByText("12.3 km away")).toBeInTheDocument();
+  });
+
+  it("peakCard_link_stretchesOverTheWholeCardSoAnyPointOpensThePeak", () => {
+    render(<PeakCard peak={aneto} />, { wrapper: IntlWrapper });
+
+    const link = screen.getByRole("link");
+
+    expect(link).toHaveClass("after:absolute", "after:inset-0");
+    expect(link.closest("li")).toHaveClass("relative", "hover:border-primary", "hover:bg-accent");
   });
 
   it("peakCard_withoutPhoto_keepsTheDefaultIcon", () => {

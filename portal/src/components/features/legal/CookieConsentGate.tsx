@@ -19,7 +19,11 @@ import {
   openCookiePreferences,
   useCookiePreferencesOpen,
 } from "./cookiePreferencesStore";
-import { decideCookieConsent, useCookieConsent } from "./useCookieConsent";
+import {
+  decideCookieConsent,
+  useCookieConsent,
+  useCookieConsentReadable,
+} from "./useCookieConsent";
 
 const CookieBanner = () => {
   const t = useTranslations("legal.banner");
@@ -128,12 +132,13 @@ const CookiePreferencesDialog = () => {
 };
 
 export const CookieConsentGate = () => {
+  const readable = useCookieConsentReadable();
   const consent = useCookieConsent();
   const open = useCookiePreferencesOpen();
 
   return (
     <>
-      {consent === undefined && !open ? <CookieBanner /> : null}
+      {readable && consent === undefined && !open ? <CookieBanner /> : null}
       <CookiePreferencesDialog />
     </>
   );

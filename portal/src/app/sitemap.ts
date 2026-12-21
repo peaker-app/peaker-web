@@ -10,6 +10,7 @@ export const revalidate = 86400;
 const staticPaths = [
   "/",
   "/peaks",
+  "/peaks/most-climbed",
   "/legal/notice",
   "/legal/privacy",
   "/legal/cookies",

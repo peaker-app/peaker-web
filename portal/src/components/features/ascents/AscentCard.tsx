@@ -5,12 +5,14 @@ import { VisibilityBadge } from "@/components/features/ascents/VisibilityBadge";
 import type { Locale } from "@/i18n/config";
 import { Link } from "@/i18n/navigation";
 import { formatAltitude, parseDateOnly } from "@/lib/format";
+import { peakThumbnail } from "@/lib/peakImage";
 import type { AscentSummaryResponse } from "@/types/api";
 
 export interface AscentCardProps {
   ascent: AscentSummaryResponse;
   href: string;
   showVisibility?: boolean;
+  peakImageUrl?: string | null;
 }
 
 const thumbnailSize = 64;
@@ -19,6 +21,7 @@ export const AscentCard = ({
   ascent,
   href,
   showVisibility = false,
+  peakImageUrl,
 }: AscentCardProps) => {
   const t = useTranslations("ascents.card");
   const locale = useLocale() as Locale;
@@ -28,12 +31,15 @@ export const AscentCard = ({
   const readableDate = date
     ? format.dateTime(date, { dateStyle: "long" })
     : ascent.ascentDate;
+  const imageUrl =
+    ascent.thumbnailUrl ??
+    (peakImageUrl ? peakThumbnail(peakImageUrl, thumbnailSize * 2) : null);
 
   return (
     <li className="flex min-w-0 items-center gap-3 rounded-md border border-border bg-card p-4">
-      {ascent.thumbnailUrl ? (
+      {imageUrl ? (
         <Image
-          src={ascent.thumbnailUrl}
+          src={imageUrl}
           alt=""
           width={thumbnailSize}
           height={thumbnailSize}
