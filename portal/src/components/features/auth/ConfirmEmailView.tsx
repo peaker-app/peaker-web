@@ -3,7 +3,10 @@
 import { CircleCheckIcon, TriangleAlertIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
-import { useSessionState } from "@/components/layout/HeaderAuthActions";
+import {
+  useRotateSession,
+  useSessionState,
+} from "@/components/layout/HeaderAuthActions";
 import { Button } from "@/components/ui/Button";
 import { Link } from "@/i18n/navigation";
 import { ApiError, apiFetch } from "@/lib/api/client";
@@ -23,6 +26,7 @@ export const ConfirmEmailView = ({ token }: { token?: string }) => {
   );
   const requested = useRef(false);
   const clearUnconfirmed = useEmailConfirmation((store) => store.clear);
+  const rotateSession = useRotateSession();
 
   useEffect(() => {
     if (!token || requested.current) {
@@ -40,6 +44,7 @@ export const ConfirmEmailView = ({ token }: { token?: string }) => {
         });
         clearUnconfirmed();
         setState("success");
+        void rotateSession();
       } catch (error) {
         const confirmedBefore =
           error instanceof ApiError &&
@@ -47,6 +52,7 @@ export const ConfirmEmailView = ({ token }: { token?: string }) => {
 
         if (confirmedBefore) {
           clearUnconfirmed();
+          void rotateSession();
         }
 
         setState(confirmedBefore ? "already" : "error");
@@ -54,7 +60,7 @@ export const ConfirmEmailView = ({ token }: { token?: string }) => {
     };
 
     void confirm();
-  }, [token, clearUnconfirmed]);
+  }, [token, clearUnconfirmed, rotateSession]);
 
   const settled = state !== "pending";
   const failed = state === "error" || state === "missingToken";

@@ -1,6 +1,6 @@
 "use client";
 
-import { TriangleAlertIcon } from "lucide-react";
+import { CircleCheckIcon, TriangleAlertIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { LocaleSwitcher } from "@/components/layout/LocaleSwitcher";
 import { Alert, AlertDescription } from "@/components/ui/Alert";
@@ -38,14 +38,23 @@ export const AccountCards = ({ displayName }: { displayName: string }) => {
         <p dir="ltr" className="text-start font-medium">
           {data?.email}
         </p>
-        {unconfirmed ? (
-          <p className="text-sm leading-relaxed text-muted-foreground text-start">
-            {t("email.unconfirmed")}
+        {data?.emailVerified ? (
+          <p className="flex items-center gap-2 text-sm leading-relaxed text-start">
+            <CircleCheckIcon aria-hidden className="size-4 text-primary" />
+            {t("email.confirmed")}
           </p>
-        ) : null}
-        <Button asChild variant="primary" size="sm" className="self-start">
-          <Link href="/confirm-email/pending">{t("email.resend")}</Link>
-        </Button>
+        ) : (
+          <>
+            {unconfirmed ? (
+              <p className="text-sm leading-relaxed text-muted-foreground text-start">
+                {t("email.unconfirmed")}
+              </p>
+            ) : null}
+            <Button asChild variant="primary" size="sm" className="self-start">
+              <Link href="/confirm-email/pending">{t("email.resend")}</Link>
+            </Button>
+          </>
+        )}
       </Card>
 
       <Card heading={t("session.heading")}>

@@ -1,12 +1,14 @@
 export interface AccessTokenClaims {
   userId: string;
   email: string;
+  emailVerified: boolean | undefined;
   expiresAtMs: number | undefined;
 }
 
 interface RawClaims {
   sub?: string;
   email?: string;
+  email_verified?: unknown;
   exp?: number;
 }
 
@@ -38,6 +40,10 @@ export const decodeAccessToken = (
   return {
     userId: claims.sub,
     email: claims.email ?? "",
+    emailVerified:
+      typeof claims.email_verified === "boolean"
+        ? claims.email_verified
+        : undefined,
     expiresAtMs: claims.exp === undefined ? undefined : claims.exp * 1000,
   };
 };

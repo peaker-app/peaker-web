@@ -37,16 +37,20 @@ const sessionResponse = {
 };
 
 const stubFetch = (confirm: ReturnType<typeof confirmResponse>) => {
-  const calls: string[] = [];
-  const fetchMock = vi.fn(async (url: string) => {
-    calls.push(url);
+  const calls: { url: string; method: string }[] = [];
+  const fetchMock = vi.fn(async (url: string, init?: RequestInit) => {
+    calls.push({ url, method: init?.method ?? "GET" });
 
     return url.includes("email/confirm") ? confirm : sessionResponse;
   });
   vi.stubGlobal("fetch", fetchMock);
 
   return {
-    confirmCalls: () => calls.filter((url) => url.includes("email/confirm")),
+    confirmCalls: () => calls.filter(({ url }) => url.includes("email/confirm")),
+    rotationCalls: () =>
+      calls.filter(
+        ({ url, method }) => url === "/api/auth/session" && method === "POST",
+      ),
   };
 };
 
@@ -125,6 +129,34 @@ describe("ConfirmEmailView", () => {
       expect(screen.getByText("We couldn't confirm your email")).toBeInTheDocument(),
     );
     expect(useEmailConfirmation.getState().unconfirmed).toBe(true);
+  });
+
+  it("confirmEmailView_confirmed_rotatesTheSessionSoTheTokenCarriesIt", async () => {
+    const { rotationCalls } = stubFetch(confirmResponse(204));
+    render(<ConfirmEmailView token="abc123" />, { wrapper: Wrapper });
+
+    await waitFor(() => expect(rotationCalls()).toHaveLength(1));
+  });
+
+  it("confirmEmailView_alreadyConfirmed_rotatesTheSessionToo", async () => {
+    const { rotationCalls } = stubFetch(
+      confirmResponse(409, { title: "User.EmailAlreadyConfirmed" }),
+    );
+    render(<ConfirmEmailView token="abc123" />, { wrapper: Wrapper });
+
+    await waitFor(() => expect(rotationCalls()).toHaveLength(1));
+  });
+
+  it("confirmEmailView_expiredToken_doesNotRotateTheSession", async () => {
+    const { rotationCalls } = stubFetch(
+      confirmResponse(400, { title: "EmailConfirmation.InvalidOrExpired" }),
+    );
+    render(<ConfirmEmailView token="abc123" />, { wrapper: Wrapper });
+
+    await waitFor(() =>
+      expect(screen.getByText("Request a new link")).toBeInTheDocument(),
+    );
+    expect(rotationCalls()).toHaveLength(0);
   });
 
   it("confirmEmailView_expiredToken_offersToRequestANewLink", async () => {
