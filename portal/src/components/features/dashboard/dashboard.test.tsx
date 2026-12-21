@@ -123,6 +123,19 @@ describe("RecentAscents", () => {
     expect(screen.getByRole("link", { name: "See them all" })).toBeInTheDocument();
   });
 
+  it("recentAscents_ascentWithoutPhoto_showsThePeakImageFromTheCatalog", async () => {
+    serverFetch.mockImplementation(async (path: string) =>
+      path.startsWith("peaks?")
+        ? { items: [{ id: ascent.peakId, imageUrl: "https://img/peak.jpg" }] }
+        : ascents([{ ...ascent, thumbnailUrl: null }]),
+    );
+
+    const { container } = await renderAsync(RecentAscents());
+
+    expect(serverFetch).toHaveBeenCalledWith(`peaks?size=1&ids=${ascent.peakId}`);
+    expect(container.querySelector("img")).toHaveAttribute("src", "https://img/peak.jpg");
+  });
+
   it("recentAscents_noneYet_invitesToLogTheFirstOne", async () => {
     serverFetch.mockResolvedValue(ascents([]));
 

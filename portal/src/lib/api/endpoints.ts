@@ -32,6 +32,7 @@ export const endpoints = {
     myExport: "ascents/me/export",
     byId: (id: string) => `ascents/${id}`,
     byUser: (userId: string) => `ascents/by-user/${userId}`,
+    mostClimbedPeaks: "ascents/peaks/most-climbed",
     photos: (id: string) => `ascents/${id}/photos`,
     photo: (id: string, photoId: string) => `ascents/${id}/photos/${photoId}`,
   },

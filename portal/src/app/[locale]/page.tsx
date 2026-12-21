@@ -61,7 +61,7 @@ export default async function LandingPage({ params }: LandingPageProps) {
         </Suspense>
 
         <section className="relative isolate bg-linear-to-b from-primary/15 via-background to-background">
-          <div className="mx-auto flex w-full max-w-3xl flex-col items-center gap-6 px-4 py-24 text-center md:min-h-[70svh] md:justify-center">
+          <div className="mx-auto flex w-full max-w-3xl flex-col items-center gap-6 px-4 pt-16 pb-8 text-center md:pt-24 md:pb-10">
             <h1 className="text-4xl leading-relaxed font-semibold text-balance">
               {hero("title")}
             </h1>
@@ -69,13 +69,18 @@ export default async function LandingPage({ params }: LandingPageProps) {
               {hero("subtitle")}
             </p>
             <PeakSearchInput className="max-w-xl" />
-            <Button asChild variant="outline">
-              <Link href="/peaks/nearby">{hero("nearbyCta")}</Link>
-            </Button>
+            <div className="flex flex-wrap justify-center gap-3">
+              <Button asChild>
+                <Link href="/peaks/nearby">{hero("nearbyCta")}</Link>
+              </Button>
+              <Button asChild variant="outline">
+                <Link href="/peaks/most-climbed">{hero("mostClimbedCta")}</Link>
+              </Button>
+            </div>
           </div>
         </section>
 
-        <section className="mx-auto w-full max-w-7xl px-4 py-16">
+        <section className="mx-auto w-full max-w-7xl px-4 pt-8 pb-16">
           <h2 className="mb-6 text-2xl leading-relaxed font-semibold text-start">
             {props("heading")}
           </h2>

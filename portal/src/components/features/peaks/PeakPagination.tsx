@@ -10,9 +10,14 @@ import {
 export interface PeakPaginationProps {
   query: PeakQuery;
   totalPages: number;
+  path?: string;
 }
 
-export const PeakPagination = ({ query, totalPages }: PeakPaginationProps) => {
+export const PeakPagination = ({
+  query,
+  totalPages,
+  path = "/peaks",
+}: PeakPaginationProps) => {
   const router = useRouter();
 
   return (
@@ -20,7 +25,7 @@ export const PeakPagination = ({ query, totalPages }: PeakPaginationProps) => {
       page={query.page}
       totalPages={totalPages}
       onPageChange={(page) =>
-        router.push(`/peaks${toQueryString({ ...query, page }, false)}`)
+        router.push(`${path}${toQueryString({ ...query, page }, false)}`)
       }
     />
   );

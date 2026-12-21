@@ -50,6 +50,7 @@
     "home": "首页",
     "peaks": "山峰",
     "nearby": "附近",
+    "mostClimbed": "最多登顶",
     "dashboard": "我的活动",
     "myAscents": "我的登顶记录",
     "collections": "收藏夹",
@@ -123,7 +124,8 @@
       "title": "世界上的每一座山，你登顶的每一座",
       "subtitle": "搜索全球山峰，可靠地记录你的每一次登顶。",
       "searchCta": "搜索山峰",
-      "nearbyCta": "查看附近的山峰"
+      "nearbyCta": "查看附近的山峰",
+      "mostClimbedCta": "查看登顶最多的山峰"
     },
     "valueProps": {
       "heading": "为什么选择 Peaker",
@@ -159,6 +161,7 @@
       "accessibleName": "{name}，海拔 {altitude} 米",
       "accessibleNameEstimated": "{name}，海拔约 {altitude} 米（估算）",
       "distance": "相距 {value}",
+      "ascents": "{count, plural, other {# 次登顶}}",
       "unknownCountry": "位置未知"
     },
     "link": {
@@ -221,6 +224,12 @@
       "showMap": "地图",
       "showList": "列表",
       "radiusInput": "半径（公里）"
+    },
+    "mostClimbed": {
+      "title": "登顶最多的山峰",
+      "subtitle": "按 Peaker 上记录的公开登顶次数排序。",
+      "empty": "还没有公开的登顶记录。",
+      "emptyHint": "当登山者记录公开的登顶后，它们会出现在这里。"
     },
     "catalogueEmpty": "目录中还没有山峰。",
     "catalogueEmptyHint": "数据来自 Wikidata，请稍后再来。"

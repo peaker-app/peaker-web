@@ -6,9 +6,11 @@ import { Button } from "@/components/ui/Button";
 import { Link } from "@/i18n/navigation";
 import { endpoints } from "@/lib/api/endpoints";
 import { serverFetch } from "@/lib/api/server";
+import { loadPeaksByIds } from "@/lib/peaks/loadPeaksByIds";
 import type { AscentSummaryResponse, PagedResponse } from "@/types/api";
 
 const recentCount = 5;
+const peakImageRevalidateSeconds = 3600;
 
 const loadRecent = async (): Promise<
   PagedResponse<AscentSummaryResponse> | undefined
@@ -46,6 +48,11 @@ export const RecentAscents = async () => {
     );
   }
 
+  const peaks = await loadPeaksByIds(
+    recent.items.map((ascent) => ascent.peakId),
+    peakImageRevalidateSeconds,
+  );
+
   return (
     <section className="flex flex-col gap-3">
       <h2 className="text-lg leading-relaxed font-semibold text-start">
@@ -58,6 +65,7 @@ export const RecentAscents = async () => {
             ascent={ascent}
             href={`/dashboard/ascents/${ascent.id}`}
             showVisibility
+            peakImageUrl={peaks.get(ascent.peakId)?.imageUrl}
           />
         ))}
       </ul>

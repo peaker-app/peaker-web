@@ -50,6 +50,7 @@
     "home": "الرئيسية",
     "peaks": "القمم",
     "nearby": "القريبة",
+    "mostClimbed": "الأكثر صعودًا",
     "dashboard": "نشاطي",
     "myAscents": "صعوداتي",
     "collections": "المجموعات",
@@ -123,7 +124,8 @@
       "title": "كل جبال الأرض، وكل قمة تصل إليها",
       "subtitle": "ابحث عن القمم في أنحاء العالم واحتفظ بسجل موثوق لصعوداتك.",
       "searchCta": "البحث عن القمم",
-      "nearbyCta": "عرض القمم القريبة مني"
+      "nearbyCta": "عرض القمم القريبة مني",
+      "mostClimbedCta": "عرض القمم الأكثر صعودًا"
     },
     "valueProps": {
       "heading": "لماذا Peaker",
@@ -159,6 +161,7 @@
       "accessibleName": "{name}، {altitude} مترًا",
       "accessibleNameEstimated": "{name}، نحو {altitude} مترًا (ارتفاع تقديري)",
       "distance": "على بُعد {value}",
+      "ascents": "{count, plural, zero {لا صعود} one {صعود واحد} two {صعودان} few {# صعودات} many {# صعودًا} other {# صعود}}",
       "unknownCountry": "موقع غير معروف"
     },
     "link": {
@@ -221,6 +224,12 @@
       "showMap": "الخريطة",
       "showList": "القائمة",
       "radiusInput": "نصف القطر بالكيلومترات"
+    },
+    "mostClimbed": {
+      "title": "القمم الأكثر صعودًا",
+      "subtitle": "مرتبة حسب عدد الصعودات العامة المسجلة في Peaker.",
+      "empty": "لا توجد صعودات عامة بعد.",
+      "emptyHint": "عندما يسجل المتسلقون قممًا عامة، ستظهر هنا."
     },
     "catalogueEmpty": "لا يحتوي الدليل على قمم بعد.",
     "catalogueEmptyHint": "تُحمَّل البيانات من ويكي بيانات؛ عد بعد قليل."
