@@ -50,6 +50,7 @@
     "home": "Inicio",
     "peaks": "Picos",
     "nearby": "Cercanos",
+    "mostClimbed": "Más ascendidos",
     "dashboard": "Mi actividad",
     "myAscents": "Mis ascensiones",
     "collections": "Colecciones",
@@ -123,7 +124,8 @@
       "title": "Todas las montañas del mundo, y todas las cumbres que pisas",
       "subtitle": "Busca picos de cualquier rincón del planeta y lleva un registro fiable de tus ascensiones.",
       "searchCta": "Buscar picos",
-      "nearbyCta": "Ver picos cerca de mí"
+      "nearbyCta": "Ver picos cerca de mí",
+      "mostClimbedCta": "Ver picos más ascendidos"
     },
     "valueProps": {
       "heading": "Por qué Peaker",
@@ -159,6 +161,7 @@
       "accessibleName": "{name}, {altitude} metros",
       "accessibleNameEstimated": "{name}, unos {altitude} metros (altitud estimada)",
       "distance": "a {value}",
+      "ascents": "{count, plural, one {# ascensión} other {# ascensiones}}",
       "unknownCountry": "Ubicación desconocida"
     },
     "link": {
@@ -221,6 +224,12 @@
       "showMap": "Mapa",
       "showList": "Lista",
       "radiusInput": "Radio en kilómetros"
+    },
+    "mostClimbed": {
+      "title": "Picos más ascendidos",
+      "subtitle": "Ordenados por el número de ascensiones públicas registradas en Peaker.",
+      "empty": "Todavía no hay ascensiones públicas.",
+      "emptyHint": "Cuando los montañeros registren cumbres públicas, aparecerán aquí."
     },
     "catalogueEmpty": "El catálogo todavía no tiene picos.",
     "catalogueEmptyHint": "Los datos se cargan desde Wikidata; vuelve en un momento."

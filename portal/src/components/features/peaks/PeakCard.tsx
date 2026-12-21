@@ -21,6 +21,7 @@ export interface PeakCardItem {
   imageAuthor?: string | null;
   imageLicense?: string | null;
   distanceMeters?: number;
+  ascentCount?: number;
 }
 
 export const placeLabel = (
@@ -99,6 +100,11 @@ export const PeakCard = ({ peak }: { peak: PeakCardItem }) => {
             })}
           </p>
         ) : null}
+        {peak.ascentCount === undefined ? null : (
+          <p className="text-sm leading-relaxed font-medium text-primary">
+            {t("ascents", { count: peak.ascentCount })}
+          </p>
+        )}
       </div>
       <ChevronRightIcon
         aria-hidden

@@ -81,6 +81,35 @@ describe("AscentCard", () => {
     );
   });
 
+  it("ascentCard_withoutOwnPhoto_fallsBackToThePeakImage", () => {
+    const { container } = render(
+      <AscentCard
+        ascent={ascent}
+        href="/ascents/ascent-1"
+        peakImageUrl="https://commons.wikimedia.org/wiki/Special:FilePath/Aneto.jpg"
+      />,
+      { wrapper: IntlWrapper },
+    );
+
+    expect(container.querySelector("img")).toHaveAttribute(
+      "src",
+      "https://commons.wikimedia.org/wiki/Special:FilePath/Aneto.jpg?width=128",
+    );
+  });
+
+  it("ascentCard_withOwnPhoto_prefersItOverThePeakImage", () => {
+    const { container } = render(
+      <AscentCard
+        ascent={{ ...ascent, thumbnailUrl: "https://img/mine.jpg" }}
+        href="/ascents/ascent-1"
+        peakImageUrl="https://commons.wikimedia.org/wiki/Special:FilePath/Aneto.jpg"
+      />,
+      { wrapper: IntlWrapper },
+    );
+
+    expect(container.querySelector("img")).toHaveAttribute("src", "https://img/mine.jpg");
+  });
+
   it("ascentCard_publicScreens_hideTheVisibilityBadge", () => {
     render(<AscentCard ascent={ascent} href="/ascents/ascent-1" />, {
       wrapper: IntlWrapper,

@@ -159,6 +159,13 @@ export interface AscentResponse {
   photos: AscentPhotoResponse[];
 }
 
+export interface MostClimbedPeakResponse {
+  peakId: string;
+  peakName: string;
+  peakAltitudeMeters: number;
+  ascentCount: number;
+}
+
 export interface AscentSummaryResponse {
   id: string;
   peakId: string;

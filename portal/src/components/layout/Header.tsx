@@ -24,6 +24,9 @@ export const Header = async () => {
           <Link href="/peaks/nearby" className="text-sm hover:underline">
             {t("nearby")}
           </Link>
+          <Link href="/peaks/most-climbed" className="text-sm hover:underline">
+            {t("mostClimbed")}
+          </Link>
         </nav>
 
         <div className="ms-auto hidden items-center gap-3 md:flex">
