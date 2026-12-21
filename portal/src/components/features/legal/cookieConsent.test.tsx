@@ -37,6 +37,18 @@ afterEach(() => {
 });
 
 describe("CookieConsentGate", () => {
+  it("cookieBanner_serverRender_isNotInTheHtmlSoAStoredDecisionNeverFlashesIt", async () => {
+    const { renderToString } = await import("react-dom/server");
+
+    const html = renderToString(
+      <IntlWrapper>
+        <CookieConsentGate />
+      </IntlWrapper>,
+    );
+
+    expect(html).not.toContain("Cookies and the third-party map");
+  });
+
   it("cookieBanner_withoutADecision_isShown", () => {
     render(<CookieConsentGate />, { wrapper: IntlWrapper });
 
