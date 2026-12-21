@@ -771,7 +771,8 @@
       "email": {
         "heading": "电子邮箱",
         "unconfirmed": "你还没有验证这个邮箱。",
-        "resend": "给我发送验证链接"
+        "resend": "给我发送验证链接",
+        "confirmed": "邮箱已验证。"
       },
       "session": {
         "heading": "登录状态",

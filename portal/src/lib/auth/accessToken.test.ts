@@ -17,6 +17,18 @@ describe("decodeAccessToken", () => {
     });
   });
 
+  it("decodeAccessToken_tokenWithEmailVerified_returnsTheVerification", () => {
+    const token = encode({ sub: "user-1", email_verified: true });
+
+    expect(decodeAccessToken(token)?.emailVerified).toBe(true);
+  });
+
+  it("decodeAccessToken_tokenWithoutEmailVerified_reportsItAsUnknown", () => {
+    const token = encode({ sub: "user-1", email: "a@b.es" });
+
+    expect(decodeAccessToken(token)?.emailVerified).toBeUndefined();
+  });
+
   it("decodeAccessToken_tokenWithoutSub_returnsUndefined", () => {
     expect(decodeAccessToken(encode({ email: "a@b.es" }))).toBeUndefined();
   });

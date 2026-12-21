@@ -771,7 +771,8 @@
       "email": {
         "heading": "E-mail",
         "unconfirmed": "Vous n'avez pas encore confirmé cette adresse.",
-        "resend": "M'envoyer le lien de confirmation"
+        "resend": "M'envoyer le lien de confirmation",
+        "confirmed": "Adresse confirmée."
       },
       "session": {
         "heading": "Session",

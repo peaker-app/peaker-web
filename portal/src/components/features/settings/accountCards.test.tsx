@@ -41,7 +41,7 @@ const Wrapper = ({ children }: { children: ReactNode }) => (
   </NextIntlClientProvider>
 );
 
-const stubSession = () =>
+const stubSession = (emailVerified: boolean | null = null) =>
   vi.stubGlobal(
     "fetch",
     vi.fn().mockResolvedValue({
@@ -51,6 +51,7 @@ const stubSession = () =>
         authenticated: true,
         userId: "u1",
         email: "ruben@correo.es",
+        emailVerified,
       }),
     }),
   );
@@ -99,6 +100,38 @@ describe("AccountCards", () => {
 
     expect(
       screen.getByText("You haven't confirmed this address yet."),
+    ).toBeInTheDocument();
+  });
+
+  it("accountCards_confirmedEmail_saysSoAndHidesTheResendLink", async () => {
+    stubSession(true);
+    render(<AccountCards displayName="Rubén" />, { wrapper: Wrapper });
+
+    expect(await screen.findByText("Address confirmed.")).toBeInTheDocument();
+    expect(
+      screen.queryByRole("link", { name: "Send me the confirmation link" }),
+    ).not.toBeInTheDocument();
+  });
+
+  it("accountCards_unconfirmedEmailInTheToken_keepsTheResendLink", async () => {
+    stubSession(false);
+    render(<AccountCards displayName="Rubén" />, { wrapper: Wrapper });
+
+    await waitFor(() => expect(fetch).toHaveBeenCalled());
+
+    expect(
+      screen.getByRole("link", { name: "Send me the confirmation link" }),
+    ).toBeInTheDocument();
+    expect(screen.queryByText("Address confirmed.")).not.toBeInTheDocument();
+  });
+
+  it("accountCards_unknownVerification_keepsTheResendLink", async () => {
+    render(<AccountCards displayName="Rubén" />, { wrapper: Wrapper });
+
+    await waitFor(() => expect(fetch).toHaveBeenCalled());
+
+    expect(
+      screen.getByRole("link", { name: "Send me the confirmation link" }),
     ).toBeInTheDocument();
   });
 

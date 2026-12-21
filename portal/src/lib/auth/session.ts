@@ -5,6 +5,7 @@ import { readAccessToken } from "./cookies";
 export interface Session {
   userId: string;
   email: string;
+  emailVerified: boolean | undefined;
   accessToken: string;
 }
 
@@ -25,7 +26,12 @@ export const sessionFrom = (
     return undefined;
   }
 
-  return { userId: claims.userId, email: claims.email, accessToken };
+  return {
+    userId: claims.userId,
+    email: claims.email,
+    emailVerified: claims.emailVerified,
+    accessToken,
+  };
 };
 
 export const getSession = async (): Promise<Session | undefined> =>
