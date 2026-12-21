@@ -55,3 +55,12 @@ export const decideCookieConsent = (maps: boolean): void => {
 
 export const useCookieConsent = (): CookieConsent | undefined =>
   useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+
+const subscribeToNothing = (): (() => void) => () => undefined;
+
+export const useCookieConsentReadable = (): boolean =>
+  useSyncExternalStore(
+    subscribeToNothing,
+    () => true,
+    () => false,
+  );

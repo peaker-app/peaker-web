@@ -67,7 +67,7 @@ export const PeakCard = ({ peak }: { peak: PeakCardItem }) => {
       : formatDistance(locale, peak.distanceMeters);
 
   return (
-    <li className="flex min-w-0 items-center gap-3 rounded-md border border-border bg-card p-4">
+    <li className="relative flex min-w-0 items-center gap-3 rounded-md border border-border bg-card p-4 transition-colors hover:border-primary hover:bg-accent focus-within:ring-2 focus-within:ring-ring">
       {peak.imageUrl ? (
         <Image
           src={peakThumbnail(peak.imageUrl, thumbnailSize * 2)}
@@ -85,7 +85,7 @@ export const PeakCard = ({ peak }: { peak: PeakCardItem }) => {
           href={`/peaks/${peak.id}`}
           dir="auto"
           aria-label={t(estimated ? "accessibleNameEstimated" : "accessibleName", { name, altitude })}
-          className="block wrap-break-word text-start font-medium hover:underline"
+          className="block wrap-break-word text-start font-medium after:absolute after:inset-0 hover:underline"
         >
           {name}
         </Link>

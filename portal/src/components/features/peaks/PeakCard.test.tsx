@@ -95,6 +95,15 @@ describe("PeakCard", () => {
     expect(screen.getByText("12.3 km away")).toBeInTheDocument();
   });
 
+  it("peakCard_link_stretchesOverTheWholeCardSoAnyPointOpensThePeak", () => {
+    render(<PeakCard peak={aneto} />, { wrapper: IntlWrapper });
+
+    const link = screen.getByRole("link");
+
+    expect(link).toHaveClass("after:absolute", "after:inset-0");
+    expect(link.closest("li")).toHaveClass("relative", "hover:border-primary", "hover:bg-accent");
+  });
+
   it("peakCard_withoutPhoto_keepsTheDefaultIcon", () => {
     const { container } = render(<PeakCard peak={aneto} />, {
       wrapper: IntlWrapper,
