@@ -1,3 +1,4 @@
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { render, screen } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -91,6 +92,12 @@ const profile: PublicProfileResponse = {
 const renderAsync = async (element: Promise<ReactNode>) =>
   render(await element, { wrapper: IntlWrapper });
 
+const QueryWrapper = ({ children }: { children: ReactNode }) => (
+  <IntlWrapper>
+    <QueryClientProvider client={new QueryClient()}>{children}</QueryClientProvider>
+  </IntlWrapper>
+);
+
 afterEach(() => {
   vi.clearAllMocks();
 });
@@ -99,10 +106,20 @@ describe("FeaturedPeaks", () => {
   it("featuredPeaks_populatedCatalogue_showsTheSection", async () => {
     serverFetch.mockResolvedValue(paged([peak]));
 
-    await renderAsync(FeaturedPeaks());
+    render(await FeaturedPeaks(), { wrapper: QueryWrapper });
 
     expect(screen.getByText("Featured peaks")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Aneto/ })).toBeInTheDocument();
+  });
+
+  it("featuredPeaks_anyLocale_asksForTheHighestPeaksFirst", async () => {
+    serverFetch.mockResolvedValue(paged([peak]));
+
+    render(await FeaturedPeaks(), { wrapper: QueryWrapper });
+
+    expect(serverFetch).toHaveBeenCalledWith(
+      "peaks?page=1&size=6&sort=altitude-desc",
+    );
   });
 
   it("featuredPeaks_emptyCatalogue_omitsTheSectionEntirely", async () => {
