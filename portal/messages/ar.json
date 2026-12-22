@@ -19,8 +19,10 @@
     },
     "pagination": {
       "label": "ترقيم الصفحات",
+      "first": "الصفحة الأولى",
       "previous": "الصفحة السابقة",
       "next": "الصفحة التالية",
+      "last": "الصفحة الأخيرة",
       "page": "الصفحة {page}",
       "summary": "الصفحة {page} من {totalPages}"
     },
