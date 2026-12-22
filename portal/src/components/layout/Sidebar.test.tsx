@@ -56,7 +56,7 @@ afterEach(() => {
 });
 
 describe("Sidebar", () => {
-  it("sidebar_withoutAProfileYet_listsTheFiveSections", async () => {
+  it("sidebar_withoutAProfileYet_listsTheSixSections", async () => {
     pathname.mockReturnValue("/dashboard");
     render(<Sidebar />, { wrapper: Wrapper });
 
@@ -65,6 +65,7 @@ describe("Sidebar", () => {
       "My activity",
       "My ascents",
       "Collections",
+      "Requests",
       "Profile",
       "Account",
     ]);
@@ -82,6 +83,7 @@ describe("Sidebar", () => {
         "My activity",
         "My ascents",
         "Collections",
+        "Requests",
         "Profile",
         "Public profile",
         "Account",
@@ -151,5 +153,29 @@ describe("Sidebar", () => {
     expect(
       screen.getByRole("navigation", { name: "Main navigation" }),
     ).toBeInTheDocument();
+  });
+
+  it("sidebar_pendingRequests_showsACappedBadgeWithAnAccessibleCount", async () => {
+    apiFetch.mockImplementation((path: string) =>
+      path.startsWith("social/follow-requests")
+        ? Promise.resolve({ items: [], page: 1, size: 1, totalCount: 12, totalPages: 12 })
+        : Promise.reject(new Error("no profile")),
+    );
+    pathname.mockReturnValue("/dashboard");
+    render(<Sidebar />, { wrapper: Wrapper });
+
+    expect(await screen.findByText("9+")).toBeInTheDocument();
+    expect(screen.getByText("12 pending requests")).toBeInTheDocument();
+    expect(apiFetch).toHaveBeenCalledWith("social/follow-requests?page=1&size=1");
+  });
+
+  it("sidebar_noPendingRequests_showsNoBadge", async () => {
+    pathname.mockReturnValue("/dashboard");
+    render(<Sidebar />, { wrapper: Wrapper });
+
+    await waitFor(() =>
+      expect(apiFetch).toHaveBeenCalledWith("social/follow-requests?page=1&size=1"),
+    );
+    expect(screen.getByRole("link", { name: "Requests" })).toBeInTheDocument();
   });
 });

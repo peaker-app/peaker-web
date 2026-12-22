@@ -65,7 +65,41 @@ export interface PublicProfileResponse {
   bio: string | null;
   avatarUrl: string | null;
   countryCode: string | null;
-  stats: ProfileStatsResponse;
+  visibility: Visibility;
+  stats: ProfileStatsResponse | null;
+}
+
+export interface ProfileCardResponse {
+  userId: string;
+  displayName: string;
+  slug: string;
+  avatarUrl: string | null;
+  visibility: Visibility;
+}
+
+export type Relationship = "None" | "Following" | "Requested" | "FollowsYou";
+
+export interface RelationshipSummaryResponse {
+  userId: string;
+  followersCount: number;
+  followingCount: number;
+  relationship: Relationship | null;
+}
+
+export interface FollowListItemResponse {
+  userId: string;
+  sinceUtc: string;
+}
+
+export type FollowStatus = "Following" | "Requested";
+
+export interface FollowResultResponse {
+  userId: string;
+  status: FollowStatus;
+}
+
+export interface FollowUserRequest {
+  userId: string;
 }
 
 export interface AvatarResponse {

@@ -131,6 +131,7 @@ describe("sitemap", () => {
 
     expect(urls).toContain("https://peaker.app/en/peaks");
     expect(urls).toContain("https://peaker.app/en/peaks/most-climbed");
-    expect(urls).toHaveLength(locales.length * 7);
+    expect(urls).toContain("https://peaker.app/en/climbers");
+    expect(urls).toHaveLength(locales.length * 8);
   });
 });

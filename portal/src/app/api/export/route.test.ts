@@ -42,14 +42,27 @@ describe("GET /api/export", () => {
     expect(serverFetch).not.toHaveBeenCalled();
   });
 
-  it("export_withSession_composesTheThreeServices", async () => {
+  it("export_withSession_composesTheFourServices", async () => {
     const response = await GET(request());
     const body = await response.json();
 
-    expect(serverFetch).toHaveBeenCalledTimes(3);
+    expect(serverFetch).toHaveBeenCalledTimes(4);
     expect(body.account).toEqual({ path: "auth/me/export" });
     expect(body.profile).toEqual({ path: "profiles/me/export" });
     expect(body.ascents).toEqual({ path: "ascents/me/export" });
+    expect(body.social).toEqual({ path: "social/me/export" });
+  });
+
+  it("export_whenTheSocialServiceFails_failsWhole", async () => {
+    serverFetch.mockImplementation((path: string) =>
+      path === "social/me/export"
+        ? Promise.reject(new Error("social down"))
+        : Promise.resolve({ path }),
+    );
+
+    const response = await GET(request());
+
+    expect(response.status).toBe(503);
   });
 
   it("export_withSession_isServedAsADownloadThatIsNeverCached", async () => {

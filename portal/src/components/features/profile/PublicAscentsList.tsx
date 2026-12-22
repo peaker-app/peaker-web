@@ -4,43 +4,63 @@ import { ErrorState } from "@/components/feedback/ErrorState";
 import { AscentCard } from "@/components/features/ascents/AscentCard";
 import { endpoints } from "@/lib/api/endpoints";
 import { serverFetch } from "@/lib/api/server";
+import {
+  fetchOptionsFor,
+  isNotFound,
+  type ClimberAudience,
+} from "@/lib/social/climberProfile";
 import type { AscentSummaryResponse, PagedResponse } from "@/types/api";
 
 const pageSize = 20;
-const ascentsRevalidateSeconds = 300;
 
 export interface PublicAscentsListProps {
   userId: string;
+  audience?: ClimberAudience;
 }
+
+type AscentsOutcome =
+  | { kind: "loaded"; ascents: PagedResponse<AscentSummaryResponse> }
+  | { kind: "hidden" }
+  | { kind: "failed" };
 
 const loadAscents = async (
   userId: string,
-): Promise<PagedResponse<AscentSummaryResponse> | undefined> => {
+  audience: ClimberAudience,
+): Promise<AscentsOutcome> => {
   try {
-    return await serverFetch<PagedResponse<AscentSummaryResponse>>(
+    const ascents = await serverFetch<PagedResponse<AscentSummaryResponse>>(
       `${endpoints.ascents.byUser(userId)}?page=1&size=${pageSize}`,
-      { revalidate: ascentsRevalidateSeconds },
+      fetchOptionsFor(audience),
     );
-  } catch {
-    return undefined;
+
+    return { kind: "loaded", ascents };
+  } catch (error) {
+    return isNotFound(error) ? { kind: "hidden" } : { kind: "failed" };
   }
 };
 
-export const PublicAscentsList = async ({ userId }: PublicAscentsListProps) => {
+export const PublicAscentsList = async ({
+  userId,
+  audience = "anonymous",
+}: PublicAscentsListProps) => {
   const t = await getTranslations("profile.public");
-  const ascents = await loadAscents(userId);
+  const outcome = await loadAscents(userId, audience);
 
-  if (!ascents) {
+  if (outcome.kind === "failed") {
     return <ErrorState message={t("ascentsUnavailable")} />;
   }
 
-  if (ascents.items.length === 0) {
+  if (outcome.kind === "hidden") {
+    return <EmptyState title={t("ascentsHidden")} />;
+  }
+
+  if (outcome.ascents.items.length === 0) {
     return <EmptyState title={t("empty")} />;
   }
 
   return (
     <ul className="flex flex-col gap-3">
-      {ascents.items.map((ascent) => (
+      {outcome.ascents.items.map((ascent) => (
         <AscentCard
           key={ascent.id}
           ascent={ascent}

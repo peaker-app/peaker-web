@@ -2,6 +2,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { render, screen } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { ApiError } from "@/lib/api/client";
 import { IntlWrapper } from "@/test/IntlWrapper";
 import type {
   AscentSummaryResponse,
@@ -11,6 +12,8 @@ import type {
 } from "@/types/api";
 
 const serverFetch = vi.fn();
+
+const notFound = () => new ApiError({ status: 404, title: "Ascent.ProfileNotVisible" });
 
 vi.mock("@/lib/api/server", () => ({
   serverFetch: (path: string) => serverFetch(path),
@@ -79,6 +82,7 @@ const profile: PublicProfileResponse = {
   bio: null,
   avatarUrl: null,
   countryCode: "ES",
+  visibility: "Public",
   stats: {
     totalAscents: 3,
     distinctPeaks: 3,
@@ -167,6 +171,15 @@ describe("PublicAscentsList", () => {
     expect(screen.queryByRole("alert")).toBeNull();
   });
 
+  it("publicAscentsList_hiddenFromThisViewer_saysSoWithoutAnError", async () => {
+    serverFetch.mockRejectedValue(notFound());
+
+    await renderAsync(PublicAscentsList({ userId: "user-1", audience: "viewer" }));
+
+    expect(screen.getByText("This profile's ascents aren't visible.")).toBeInTheDocument();
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
+
   it("publicAscentsList_directoryUnavailable_failsScopedToItsOwnBlock", async () => {
     serverFetch.mockRejectedValue(new Error("503"));
 
@@ -206,6 +219,18 @@ describe("ProfileHeader", () => {
     );
 
     expect(screen.getByAltText("Rubén's avatar")).toBeInTheDocument();
+  });
+
+  it("profileHeader_closedProfile_hidesTheBioPlaceholderAndMarksItPrivate", () => {
+    render(
+      <ProfileHeader
+        profile={{ ...profile, visibility: "Private", countryCode: null, stats: null }}
+      />,
+      { wrapper: IntlWrapper },
+    );
+
+    expect(screen.getByText("Private profile")).toBeInTheDocument();
+    expect(screen.queryByText("This climber hasn't written a bio yet.")).toBeNull();
   });
 
   it("profileHeader_country_isTranslatedByTheRuntime", () => {

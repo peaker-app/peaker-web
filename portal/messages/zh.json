@@ -62,7 +62,10 @@
     "signIn": "登录",
     "signUp": "创建账户",
     "signOut": "退出登录",
-    "accountMenu": "账户菜单"
+    "accountMenu": "账户菜单",
+    "climbers": "登山者",
+    "requests": "关注请求",
+    "pendingRequests": "{count, plural, other {# 个待处理请求}}"
   },
   "footer": {
     "tagline": "搜索世界各地的山峰，记录你的每一次登顶。",
@@ -286,11 +289,17 @@
       "metaDescription": "{name} 在 Peaker 上公开的登顶记录。",
       "ascentsHeading": "公开的登顶记录",
       "empty": "这位登山者还没有公开的登顶记录。",
-      "ascentsUnavailable": "暂时无法加载登顶记录。"
+      "ascentsUnavailable": "暂时无法加载登顶记录。",
+      "ascentsHidden": "该主页的登顶记录不可见。"
     },
     "header": {
       "avatarAlt": "{name} 的头像",
-      "noBio": "这位登山者还没有填写简介。"
+      "noBio": "这位登山者还没有填写简介。",
+      "private": "私密主页"
+    },
+    "closed": {
+      "title": "这是一个私密主页",
+      "description": "只有已通过的关注者才能看到其登顶记录、简介和统计数据。"
     }
   },
   "ascents": {
@@ -623,7 +632,9 @@
       "AvatarFormatNotSupported": "仅支持 JPEG、PNG 和 WebP 格式的图片。",
       "AvatarUploadFailed": "图片保存失败，请稍后再试。",
       "NotFound": "未找到该个人资料。",
-      "AlreadyExists": "该个人资料已存在。"
+      "AlreadyExists": "该个人资料已存在。",
+      "SearchQueryInvalid": "搜索内容需为 2 到 60 个字符。",
+      "CardsTooManyIds": "单次请求包含的主页过多。"
     },
     "Peak": {
       "NotFound": "未找到该山峰。",
@@ -673,6 +684,17 @@
     "Pagination": {
       "PageOutOfRange": "该页不存在。",
       "SizeOutOfRange": "每页数量必须介于 1 和 100 之间。"
+    },
+    "Social": {
+      "UserNotFound": "该登山者不存在或已不可用。",
+      "AccountDeleted": "你的账户已注销。"
+    },
+    "Follow": {
+      "SelfFollow": "你不能关注自己的主页。",
+      "AlreadyExists": "你已关注该登山者或已提交申请。",
+      "PendingLimitReached": "你的待处理申请过多。请等待回复或撤回部分申请。",
+      "NotFound": "你已不再关注该登山者。",
+      "RequestNotFound": "该请求已不存在。"
     }
   },
   "ascentForm": {
@@ -774,7 +796,7 @@
         "country": "国家或地区",
         "countryPlaceholder": "未设置国家",
         "visibility": "主页可见性",
-        "visibilityHelp": "私密主页会向所有访客返回「未找到」页面，你的公开登顶记录也将不再显示。",
+        "visibilityHelp": "私密主页仍会以你的名称和头像出现在搜索结果中，但只有已通过的关注者才能看到你的登顶记录、简介和统计数据。改为公开后，待处理的请求会自动通过。",
         "confirmPrivateTitle": "将主页设为私密？",
         "confirmPrivateBody": "打开你公开地址的人会看到「未找到」页面，你的公开登顶记录也将不再显示。你随时可以改回来。",
         "confirmPrivateAction": "设为私密",
@@ -830,6 +852,107 @@
         "body": "下载 Peaker 保存的全部个人数据：账户、个人资料、收藏，以及每一次登顶记录及其照片。",
         "download": "下载我的数据"
       }
+    }
+  },
+  "social": {
+    "card": {
+      "private": "私密主页",
+      "unavailable": "登山者不可用"
+    },
+    "counts": {
+      "label": "关注者与关注中",
+      "followers": "{count, plural, other {# 位关注者}}",
+      "following": "{count, plural, other {关注 # 人}}"
+    },
+    "follow": {
+      "state": {
+        "follow": "关注",
+        "request": "申请关注",
+        "requested": "已申请",
+        "following": "已关注"
+      },
+      "followsYou": "关注了你",
+      "confirm": {
+        "unfollow": {
+          "title": "取消关注 {name}？",
+          "description": "如果对方是私密主页，你需要重新申请才能查看其内容。",
+          "action": "取消关注"
+        },
+        "cancel": {
+          "title": "撤回对 {name} 的申请？",
+          "description": "该申请将从对方的收件箱中消失。",
+          "action": "撤回申请"
+        }
+      }
+    },
+    "search": {
+      "title": "登山者",
+      "intro": "按名称或主页地址查找其他登山者。",
+      "label": "搜索登山者",
+      "placeholder": "名称或主页地址",
+      "help": "请至少输入 2 个字符。",
+      "results": "{count, plural, =0 {没有结果} other {# 位登山者}}",
+      "empty": "没有与「{query}」匹配的人",
+      "emptyHint": "试试其他写法或对方的主页地址。"
+    },
+    "lists": {
+      "tabsLabel": "关注者与关注中",
+      "tabs": {
+        "followers": "关注者",
+        "following": "关注中"
+      },
+      "back": "返回 {name} 的主页",
+      "heading": {
+        "followers": "{name} 的关注者",
+        "following": "{name} 关注的登山者"
+      },
+      "empty": {
+        "followers": "还没有关注者。",
+        "following": "还没有关注任何人。"
+      },
+      "cardsUnavailable": "无法加载此列表中的名称。",
+      "removeFollower": {
+        "action": "移除",
+        "accessibleName": "将 {name} 从你的关注者中移除",
+        "title": "将 {name} 从你的关注者中移除？",
+        "description": "对方将不再关注你，且不会收到通知。如果你的主页是公开的，对方可以再次关注你。"
+      },
+      "unfollow": {
+        "action": "取消关注",
+        "accessibleName": "取消关注 {name}",
+        "title": "取消关注 {name}？",
+        "description": "如果对方是私密主页，你需要重新申请才能查看其内容。"
+      }
+    },
+    "requests": {
+      "title": "关注请求",
+      "intro": "申请关注你的人在你通过之前，看不到你的登顶记录和简介。",
+      "tabsLabel": "关注请求",
+      "tabs": {
+        "received": "收到的",
+        "sent": "发出的"
+      },
+      "accept": "通过",
+      "reject": "拒绝",
+      "cancel": "撤回申请",
+      "acceptLabel": "通过 {name} 的请求",
+      "rejectLabel": "拒绝 {name} 的请求",
+      "cancelLabel": "撤回你对 {name} 的申请",
+      "cancelConfirm": {
+        "title": "撤回你对 {name} 的申请？",
+        "description": "该申请将从对方的收件箱中消失。你可以随时重新申请。"
+      },
+      "empty": {
+        "received": {
+          "title": "没有待处理的请求",
+          "description": "只有私密主页才会收到请求：公开主页可以直接关注。"
+        },
+        "sent": {
+          "title": "没有发出的请求",
+          "description": "当你申请关注私密主页时，请求会显示在这里，直到对方回复。"
+        }
+      },
+      "cardsUnavailable": "无法加载这些请求的名称。"
     }
   }
 }

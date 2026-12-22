@@ -62,7 +62,10 @@
     "signIn": "Se connecter",
     "signUp": "Créer un compte",
     "signOut": "Se déconnecter",
-    "accountMenu": "Menu du compte"
+    "accountMenu": "Menu du compte",
+    "climbers": "Grimpeurs",
+    "requests": "Demandes",
+    "pendingRequests": "{count, plural, one {# demande en attente} other {# demandes en attente}}"
   },
   "footer": {
     "tagline": "Explorez les montagnes du monde entier et consignez vos ascensions.",
@@ -286,11 +289,17 @@
       "metaDescription": "Ascensions publiques de {name} sur Peaker.",
       "ascentsHeading": "Ascensions publiques",
       "empty": "Ce grimpeur n'a pas encore d'ascension publique.",
-      "ascentsUnavailable": "Nous n'avons pas pu charger les ascensions pour le moment."
+      "ascentsUnavailable": "Nous n'avons pas pu charger les ascensions pour le moment.",
+      "ascentsHidden": "Les ascensions de ce profil ne sont pas visibles."
     },
     "header": {
       "avatarAlt": "Avatar de {name}",
-      "noBio": "Ce grimpeur n'a pas encore rédigé de biographie."
+      "noBio": "Ce grimpeur n'a pas encore rédigé de biographie.",
+      "private": "Profil privé"
+    },
+    "closed": {
+      "title": "Ce profil est privé",
+      "description": "Seuls ses abonnés acceptés voient ses ascensions, sa biographie et ses statistiques."
     }
   },
   "ascents": {
@@ -623,7 +632,9 @@
       "AvatarFormatNotSupported": "Seules les images JPEG, PNG et WebP sont acceptées.",
       "AvatarUploadFailed": "Nous n'avons pas pu enregistrer l'image. Réessayez plus tard.",
       "NotFound": "Nous n'avons pas trouvé ce profil.",
-      "AlreadyExists": "Ce profil existe déjà."
+      "AlreadyExists": "Ce profil existe déjà.",
+      "SearchQueryInvalid": "La recherche doit contenir entre 2 et 60 caractères.",
+      "CardsTooManyIds": "Trop de profils dans une seule requête."
     },
     "Peak": {
       "NotFound": "Nous n'avons pas trouvé ce sommet.",
@@ -673,6 +684,17 @@
     "Pagination": {
       "PageOutOfRange": "Cette page n'existe pas.",
       "SizeOutOfRange": "La taille de page doit être comprise entre 1 et 100."
+    },
+    "Social": {
+      "UserNotFound": "Ce grimpeur n'existe pas ou n'est plus disponible.",
+      "AccountDeleted": "Votre compte a été supprimé."
+    },
+    "Follow": {
+      "SelfFollow": "Vous ne pouvez pas suivre votre propre profil.",
+      "AlreadyExists": "Vous suivez déjà ce grimpeur ou le lui avez déjà demandé.",
+      "PendingLimitReached": "Vous avez trop de demandes en attente. Attendez les réponses ou annulez-en.",
+      "NotFound": "Vous ne suivez plus ce grimpeur.",
+      "RequestNotFound": "Cette demande n'existe plus."
     }
   },
   "ascentForm": {
@@ -774,7 +796,7 @@
         "country": "Pays",
         "countryPlaceholder": "Aucun pays",
         "visibility": "Visibilité du profil",
-        "visibilityHelp": "Un profil privé renvoie une page « introuvable » à tout visiteur, et vos ascensions publiques cessent d'être visibles.",
+        "visibilityHelp": "Un profil privé apparaît toujours dans la recherche avec votre nom et votre avatar, mais seuls vos abonnés acceptés voient vos ascensions, votre biographie et vos statistiques. En le rendant public, les demandes en attente sont acceptées automatiquement.",
         "confirmPrivateTitle": "Rendre votre profil privé ?",
         "confirmPrivateBody": "Toute personne ouvrant votre adresse publique verra une page « introuvable », et vos ascensions publiques cesseront d'être visibles. Vous pouvez revenir en arrière quand vous voulez.",
         "confirmPrivateAction": "Le rendre privé",
@@ -830,6 +852,107 @@
         "body": "Téléchargez tout ce que Peaker conserve sur vous : votre compte, votre profil, vos collections et toutes vos ascensions avec leurs photos.",
         "download": "Télécharger mes données"
       }
+    }
+  },
+  "social": {
+    "card": {
+      "private": "Profil privé",
+      "unavailable": "Grimpeur indisponible"
+    },
+    "counts": {
+      "label": "Abonnés et abonnements",
+      "followers": "{count, plural, one {# abonné} other {# abonnés}}",
+      "following": "{count, plural, one {# abonnement} other {# abonnements}}"
+    },
+    "follow": {
+      "state": {
+        "follow": "Suivre",
+        "request": "Demander à suivre",
+        "requested": "Demande envoyée",
+        "following": "Abonné"
+      },
+      "followsYou": "Vous suit",
+      "confirm": {
+        "unfollow": {
+          "title": "Ne plus suivre {name} ?",
+          "description": "Si son profil est privé, vous devrez refaire une demande pour voir son contenu.",
+          "action": "Ne plus suivre"
+        },
+        "cancel": {
+          "title": "Annuler votre demande à {name} ?",
+          "description": "La demande disparaîtra de sa boîte de réception.",
+          "action": "Annuler la demande"
+        }
+      }
+    },
+    "search": {
+      "title": "Grimpeurs",
+      "intro": "Trouvez d'autres grimpeurs par leur nom ou par l'adresse de leur profil.",
+      "label": "Rechercher des grimpeurs",
+      "placeholder": "Nom ou adresse du profil",
+      "help": "Saisissez au moins 2 caractères.",
+      "results": "{count, plural, =0 {Aucun résultat} one {# grimpeur} other {# grimpeurs}}",
+      "empty": "Personne ne correspond à « {query} »",
+      "emptyHint": "Essayez une autre orthographe ou l'adresse de son profil."
+    },
+    "lists": {
+      "tabsLabel": "Abonnés et abonnements",
+      "tabs": {
+        "followers": "Abonnés",
+        "following": "Abonnements"
+      },
+      "back": "Retour au profil de {name}",
+      "heading": {
+        "followers": "Abonnés de {name}",
+        "following": "Grimpeurs suivis par {name}"
+      },
+      "empty": {
+        "followers": "Pas encore d'abonnés.",
+        "following": "Ne suit encore personne."
+      },
+      "cardsUnavailable": "Nous n'avons pas pu charger les noms de cette liste.",
+      "removeFollower": {
+        "action": "Retirer",
+        "accessibleName": "Retirer {name} de vos abonnés",
+        "title": "Retirer {name} de vos abonnés ?",
+        "description": "Cette personne cessera de vous suivre sans être prévenue. Si votre profil est public, elle pourra vous suivre à nouveau."
+      },
+      "unfollow": {
+        "action": "Ne plus suivre",
+        "accessibleName": "Ne plus suivre {name}",
+        "title": "Ne plus suivre {name} ?",
+        "description": "Si son profil est privé, vous devrez refaire une demande pour voir son contenu."
+      }
+    },
+    "requests": {
+      "title": "Demandes d'abonnement",
+      "intro": "Les personnes qui demandent à vous suivre ne voient ni vos ascensions ni votre biographie tant que vous n'avez pas accepté.",
+      "tabsLabel": "Demandes",
+      "tabs": {
+        "received": "Reçues",
+        "sent": "Envoyées"
+      },
+      "accept": "Accepter",
+      "reject": "Refuser",
+      "cancel": "Annuler la demande",
+      "acceptLabel": "Accepter la demande de {name}",
+      "rejectLabel": "Refuser la demande de {name}",
+      "cancelLabel": "Annuler votre demande à {name}",
+      "cancelConfirm": {
+        "title": "Annuler votre demande à {name} ?",
+        "description": "Elle disparaîtra de sa boîte de réception. Vous pourrez refaire une demande quand vous voudrez."
+      },
+      "empty": {
+        "received": {
+          "title": "Vous n'avez aucune demande en attente",
+          "description": "Les demandes n'arrivent que si votre profil est privé : un profil public se suit directement."
+        },
+        "sent": {
+          "title": "Vous n'avez envoyé aucune demande",
+          "description": "Quand vous demandez à suivre un profil privé, la demande reste ici jusqu'à sa réponse."
+        }
+      },
+      "cardsUnavailable": "Nous n'avons pas pu charger les noms de ces demandes."
     }
   }
 }

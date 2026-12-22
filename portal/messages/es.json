@@ -62,7 +62,10 @@
     "signIn": "Entrar",
     "signUp": "Crear cuenta",
     "signOut": "Cerrar sesión",
-    "accountMenu": "Menú de cuenta"
+    "accountMenu": "Menú de cuenta",
+    "climbers": "Montañeros",
+    "requests": "Solicitudes",
+    "pendingRequests": "{count, plural, one {# solicitud pendiente} other {# solicitudes pendientes}}"
   },
   "footer": {
     "tagline": "Busca las montañas del mundo y registra tus ascensiones.",
@@ -286,11 +289,17 @@
       "metaDescription": "Ascensiones públicas de {name} en Peaker.",
       "ascentsHeading": "Ascensiones públicas",
       "empty": "Este montañero aún no tiene ascensiones públicas.",
-      "ascentsUnavailable": "No hemos podido cargar las ascensiones ahora mismo."
+      "ascentsUnavailable": "No hemos podido cargar las ascensiones ahora mismo.",
+      "ascentsHidden": "Las ascensiones de este perfil no están visibles."
     },
     "header": {
       "avatarAlt": "Avatar de {name}",
-      "noBio": "Este montañero todavía no ha escrito una biografía."
+      "noBio": "Este montañero todavía no ha escrito una biografía.",
+      "private": "Perfil privado"
+    },
+    "closed": {
+      "title": "Este perfil es privado",
+      "description": "Solo sus seguidores aceptados ven sus ascensiones, su biografía y sus estadísticas."
     }
   },
   "ascents": {
@@ -623,7 +632,9 @@
       "AvatarFormatNotSupported": "Solo se admiten imágenes JPEG, PNG y WebP.",
       "AvatarUploadFailed": "No hemos podido guardar la imagen. Inténtalo más tarde.",
       "NotFound": "No hemos encontrado este perfil.",
-      "AlreadyExists": "Este perfil ya existe."
+      "AlreadyExists": "Este perfil ya existe.",
+      "SearchQueryInvalid": "La búsqueda debe tener entre 2 y 60 caracteres.",
+      "CardsTooManyIds": "Demasiados perfiles en una sola petición."
     },
     "Peak": {
       "NotFound": "No hemos encontrado este pico.",
@@ -673,6 +684,17 @@
     "Pagination": {
       "PageOutOfRange": "Esa página no existe.",
       "SizeOutOfRange": "El tamaño de página debe estar entre 1 y 100."
+    },
+    "Social": {
+      "UserNotFound": "Este montañero no existe o ya no está disponible.",
+      "AccountDeleted": "Tu cuenta se ha dado de baja."
+    },
+    "Follow": {
+      "SelfFollow": "No puedes seguir tu propio perfil.",
+      "AlreadyExists": "Ya sigues a este montañero o ya se lo has solicitado.",
+      "PendingLimitReached": "Tienes demasiadas solicitudes pendientes. Espera a que te respondan o cancela alguna.",
+      "NotFound": "Ya no sigues a este montañero.",
+      "RequestNotFound": "Esta solicitud ya no existe."
     }
   },
   "ascentForm": {
@@ -774,7 +796,7 @@
         "country": "País",
         "countryPlaceholder": "Sin país",
         "visibility": "Visibilidad del perfil",
-        "visibilityHelp": "Un perfil privado devuelve una página de «no encontrado» a cualquier visitante, y tus ascensiones públicas dejan de verse.",
+        "visibilityHelp": "Un perfil privado sigue apareciendo en la búsqueda con tu nombre y tu avatar, pero solo tus seguidores aceptados ven tus ascensiones, tu biografía y tus estadísticas. Al pasarlo a público, las solicitudes pendientes se aceptan solas.",
         "confirmPrivateTitle": "¿Poner tu perfil en privado?",
         "confirmPrivateBody": "Quien abra tu dirección pública verá una página de «no encontrado», y tus ascensiones públicas dejarán de verse. Puedes deshacerlo cuando quieras.",
         "confirmPrivateAction": "Ponerlo en privado",
@@ -830,6 +852,107 @@
         "body": "Descarga todo lo que Peaker guarda sobre ti: tu cuenta, tu perfil, tus colecciones y todas tus ascensiones con sus fotos.",
         "download": "Descargar mis datos"
       }
+    }
+  },
+  "social": {
+    "card": {
+      "private": "Perfil privado",
+      "unavailable": "Montañero no disponible"
+    },
+    "counts": {
+      "label": "Seguidores y seguidos",
+      "followers": "{count, plural, one {# seguidor} other {# seguidores}}",
+      "following": "{count, plural, one {# seguido} other {# seguidos}}"
+    },
+    "follow": {
+      "state": {
+        "follow": "Seguir",
+        "request": "Solicitar seguir",
+        "requested": "Solicitado",
+        "following": "Siguiendo"
+      },
+      "followsYou": "Te sigue",
+      "confirm": {
+        "unfollow": {
+          "title": "¿Dejar de seguir a {name}?",
+          "description": "Si su perfil es privado, tendrás que volver a solicitarlo para ver su contenido.",
+          "action": "Dejar de seguir"
+        },
+        "cancel": {
+          "title": "¿Cancelar tu solicitud a {name}?",
+          "description": "La solicitud desaparecerá de su bandeja.",
+          "action": "Cancelar solicitud"
+        }
+      }
+    },
+    "search": {
+      "title": "Montañeros",
+      "intro": "Encuentra a otros montañeros por su nombre o por la dirección de su perfil.",
+      "label": "Buscar montañeros",
+      "placeholder": "Nombre o dirección del perfil",
+      "help": "Escribe al menos 2 caracteres.",
+      "results": "{count, plural, =0 {Ningún resultado} one {# montañero} other {# montañeros}}",
+      "empty": "Nadie coincide con «{query}»",
+      "emptyHint": "Prueba con otra grafía o con la dirección de su perfil."
+    },
+    "lists": {
+      "tabsLabel": "Seguidores y seguidos",
+      "tabs": {
+        "followers": "Seguidores",
+        "following": "Seguidos"
+      },
+      "back": "Volver al perfil de {name}",
+      "heading": {
+        "followers": "Seguidores de {name}",
+        "following": "Montañeros a los que sigue {name}"
+      },
+      "empty": {
+        "followers": "Aún no tiene seguidores.",
+        "following": "Aún no sigue a nadie."
+      },
+      "cardsUnavailable": "No hemos podido cargar los nombres de esta lista.",
+      "removeFollower": {
+        "action": "Retirar",
+        "accessibleName": "Retirar a {name} de tus seguidores",
+        "title": "¿Retirar a {name} de tus seguidores?",
+        "description": "Dejará de seguirte sin recibir ningún aviso. Si tu perfil es público, podrá volver a seguirte."
+      },
+      "unfollow": {
+        "action": "Dejar de seguir",
+        "accessibleName": "Dejar de seguir a {name}",
+        "title": "¿Dejar de seguir a {name}?",
+        "description": "Si su perfil es privado, tendrás que volver a solicitarlo para ver su contenido."
+      }
+    },
+    "requests": {
+      "title": "Solicitudes de seguimiento",
+      "intro": "Quien solicita seguirte no ve tus ascensiones ni tu biografía hasta que aceptas.",
+      "tabsLabel": "Solicitudes",
+      "tabs": {
+        "received": "Recibidas",
+        "sent": "Enviadas"
+      },
+      "accept": "Aceptar",
+      "reject": "Rechazar",
+      "cancel": "Cancelar solicitud",
+      "acceptLabel": "Aceptar la solicitud de {name}",
+      "rejectLabel": "Rechazar la solicitud de {name}",
+      "cancelLabel": "Cancelar tu solicitud a {name}",
+      "cancelConfirm": {
+        "title": "¿Cancelar tu solicitud a {name}?",
+        "description": "Desaparecerá de su bandeja. Podrás volver a solicitarlo cuando quieras."
+      },
+      "empty": {
+        "received": {
+          "title": "No tienes solicitudes pendientes",
+          "description": "Solo llegan solicitudes si tu perfil es privado: a un perfil público se le sigue directamente."
+        },
+        "sent": {
+          "title": "No tienes solicitudes enviadas",
+          "description": "Cuando solicites seguir a un perfil privado, la solicitud aparecerá aquí hasta que responda."
+        }
+      },
+      "cardsUnavailable": "No hemos podido cargar los nombres de las solicitudes."
     }
   }
 }

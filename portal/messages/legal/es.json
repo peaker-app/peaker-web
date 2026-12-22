@@ -63,8 +63,9 @@
           "heading": "2. Qué datos tratamos y para qué",
           "body": [
             "Cuenta: correo electrónico, nombre de usuario y contraseña, esta última guardada siempre cifrada de forma irreversible. Finalidad: crear y mantener tu cuenta. Base jurídica: ejecución del contrato (art. 6.1.b del RGPD).",
-            "Perfil: nombre a mostrar, dirección de tu perfil, biografía, país y foto de perfil, si los rellenas. Finalidad: mostrar tu perfil público de montañero. Base jurídica: ejecución del contrato.",
+            "Perfil: nombre a mostrar, dirección de tu perfil, biografía, país y foto de perfil, si los rellenas. Finalidad: mostrar tu perfil de montañero. Base jurídica: ejecución del contrato. Tu nombre a mostrar, la dirección de tu perfil, tu foto y tus recuentos de seguidores y seguidos son siempre públicos y aparecen en el buscador de montañeros, también si tu perfil es privado. Con el perfil privado, tu biografía, tu país, tus estadísticas, tus ascensiones y tus listas de seguidores y seguidos solo los ven tú y tus seguidores aceptados.",
             "Ascensiones: fecha, acompañantes, notas de ruta, condiciones, visibilidad y fotografías. Finalidad: registrar y mostrar tus ascensiones según la visibilidad que elijas. Base jurídica: ejecución del contrato.",
+            "Actividad social: a quién sigues, quién te sigue y las solicitudes de seguimiento que envías y recibes, con su fecha. Finalidad: ofrecerte la funcionalidad social. Base jurídica: ejecución del contrato. Tus listas de seguidores y seguidos son visibles para otros usuarios según la visibilidad de tu perfil; una solicitud solo la ven quien la envía y quien la recibe.",
             "Seguridad: registramos los intentos fallidos de inicio de sesión y los envíos de correo, pero guardamos solo un resumen criptográfico del identificador y de la dirección IP, nunca su valor. Finalidad: evitar el abuso y la fuerza bruta. Base jurídica: interés legítimo (art. 6.1.f)."
           ]
         },
@@ -84,13 +85,13 @@
           "body": [
             "Tu cuenta y tu contenido, mientras la cuenta esté activa.",
             "Los registros de seguridad, treinta días. Las sesiones cerradas, noventa días. Los enlaces de confirmación y de recuperación ya usados o caducados, treinta días.",
-            "Al darte de baja borramos tu perfil, tus ascensiones y tus fotografías, y sustituimos tu correo por un seudónimo irreversible. Conservamos esa fila seudonimizada de forma indefinida por un motivo concreto: impedir que otra persona se registre con tu correo o con tu nombre de usuario."
+            "Al darte de baja borramos tu perfil, tus ascensiones, tus fotografías, tus seguimientos en los dos sentidos y tus solicitudes de seguimiento, y sustituimos tu correo por un seudónimo irreversible. Conservamos esa fila seudonimizada de forma indefinida por un motivo concreto: impedir que otra persona se registre con tu correo o con tu nombre de usuario."
           ]
         },
         {
           "heading": "5. Tus derechos",
           "body": [
-            "Puedes acceder a tus datos y descargarlos en un fichero desde Ajustes de cuenta, rectificarlos desde tu perfil, y suprimirlos dándote de baja. También puedes limitar quién ve tu contenido marcando tu perfil o cada ascensión como privados.",
+            "Puedes acceder a tus datos y descargarlos en un fichero desde Ajustes de cuenta, incluida tu actividad social, rectificarlos desde tu perfil, y suprimirlos dándote de baja. También puedes limitar quién ve tu contenido marcando tu perfil o cada ascensión como privados, y retirar a cualquiera de tus seguidores.",
             "Si consideras que no atendemos correctamente tus derechos, puedes reclamar ante la Agencia Española de Protección de Datos (www.aepd.es)."
           ]
         },

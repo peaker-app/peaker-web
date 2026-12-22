@@ -205,7 +205,7 @@ test.describe("SC-05 · perfil público", () => {
     await expect(page.getByRole("link", { name: /Aneto/ })).toBeVisible();
   });
 
-  test("un perfil privado es indistinguible de uno inexistente", async ({
+  test("un perfil inexistente es un 404", async ({
     page,
   }) => {
     await page.goto("/en/climbers/missing");

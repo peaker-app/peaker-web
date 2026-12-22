@@ -10,6 +10,7 @@ interface PersonalDataExport {
   account: unknown;
   profile: unknown;
   ascents: unknown;
+  social: unknown;
 }
 
 const fileName = (): string =>
@@ -30,10 +31,11 @@ const collectProfile = async (): Promise<unknown> => {
 };
 
 const collect = async (): Promise<PersonalDataExport> => {
-  const [account, profile, ascents] = await Promise.all([
+  const [account, profile, ascents, social] = await Promise.all([
     serverFetch<unknown>(endpoints.auth.exportMyData, { authenticated: true }),
     collectProfile(),
     serverFetch<unknown>(endpoints.ascents.myExport, { authenticated: true }),
+    serverFetch<unknown>(endpoints.social.myExport, { authenticated: true }),
   ]);
 
   return {
@@ -41,6 +43,7 @@ const collect = async (): Promise<PersonalDataExport> => {
     account,
     profile,
     ascents,
+    social,
   };
 };
 
