@@ -197,6 +197,14 @@
       "search": "Rechercher",
       "searchLabel": "Rechercher avec ces filtres"
     },
+    "sort": {
+      "label": "Trier par",
+      "recommended": "Recommandé",
+      "altitudeDesc": "Les plus hauts d'abord",
+      "altitudeAsc": "Les plus bas d'abord",
+      "nameDesc": "Nom Z-A",
+      "prominenceDesc": "Plus grande proéminence"
+    },
     "map": {
       "label": "Carte des sommets",
       "textualAlternative": "La carte est décorative : chaque sommet est listé ci-dessous avec ses coordonnées.",

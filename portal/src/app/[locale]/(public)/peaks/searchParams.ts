@@ -5,7 +5,20 @@ export interface PeakQuery {
   region: string;
   minAltitude: string;
   maxAltitude: string;
+  sort: string;
 }
+
+export const peakSortCodes = [
+  "altitude-desc",
+  "altitude-asc",
+  "name-desc",
+  "prominence-desc",
+] as const;
+
+export type PeakSortCode = (typeof peakSortCodes)[number];
+
+const knownSort = (value: string): string =>
+  (peakSortCodes as readonly string[]).includes(value) ? value : "";
 
 export const pageSize = 24;
 export const minAltitudeBound = 0;
@@ -29,6 +42,7 @@ export const parsePeakQuery = (params: RawSearchParams): PeakQuery => ({
   region: single(params.region),
   minAltitude: single(params.minAltitude),
   maxAltitude: single(params.maxAltitude),
+  sort: knownSort(single(params.sort)),
 });
 
 export const activeFilterCount = (query: PeakQuery): number =>
@@ -47,6 +61,7 @@ export const toQueryString = (
     ["region", query.region],
     ["minAltitude", query.minAltitude],
     ["maxAltitude", query.maxAltitude],
+    ["sort", query.sort],
     ["page", resetPage ? undefined : query.page],
   ];
 

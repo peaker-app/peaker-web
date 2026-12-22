@@ -197,6 +197,14 @@
       "search": "بحث",
       "searchLabel": "البحث بهذه المرشحات"
     },
+    "sort": {
+      "label": "الترتيب حسب",
+      "recommended": "مقترح",
+      "altitudeDesc": "الأعلى أولًا",
+      "altitudeAsc": "الأدنى أولًا",
+      "nameDesc": "الاسم ي-أ",
+      "prominenceDesc": "الأكثر بروزًا"
+    },
     "map": {
       "label": "خريطة القمم",
       "textualAlternative": "الخريطة للتزيين فقط: كل قمة مذكورة أدناه مع إحداثياتها.",
