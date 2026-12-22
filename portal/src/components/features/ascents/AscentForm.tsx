@@ -11,7 +11,7 @@ import { Link } from "@/i18n/navigation";
 import { maxPhotos, type PhotoCandidate } from "@/lib/ascents/photos";
 import type { SubmitProgressState } from "@/lib/ascents/submitAscent";
 import { todayAsDateOnly } from "@/lib/format";
-import type { Visibility } from "@/types/api";
+import type { AscentVisibility } from "@/types/api";
 import { ConditionsPicker, type ConditionsValue } from "./ConditionsPicker";
 import { PeakSearchCombobox, type SelectedPeak } from "./PeakSearchCombobox";
 import { PhotoUploader } from "./PhotoUploader";
@@ -36,7 +36,7 @@ export interface AscentFormValues {
   companions: string;
   routeNotes: string;
   conditions: ConditionsValue;
-  visibility: Visibility;
+  visibility: AscentVisibility;
   photos: PhotoCandidate[];
 }
 

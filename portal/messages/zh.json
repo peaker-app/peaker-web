@@ -87,8 +87,10 @@
   "visibility": {
     "label": "可见性",
     "Public": "公开",
+    "FollowersOnly": "仅关注者",
     "Private": "私密",
-    "publicHint": "任何人都可以在你的公开主页上看到。",
+    "publicHint": "任何人都可以在你的公开主页上看到。如果你的主页是私密的，则仅你的关注者可见。",
+    "followersOnlyHint": "仅你已接受的关注者可见，即使你的主页是公开的。",
     "privateHint": "只有你自己可以看到。"
   },
   "conditions": {
