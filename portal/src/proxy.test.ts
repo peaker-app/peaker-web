@@ -345,6 +345,45 @@ describe("vista con sesion de la ascension publica", () => {
   });
 });
 
+describe("home con sesion", () => {
+  it("proxy_homeWithoutSession_servesTheLanding", async () => {
+    const response = await proxy(request("/es"));
+
+    expect(rewriteTarget(response)).toBeUndefined();
+    expect(rotateTokens).not.toHaveBeenCalled();
+  });
+
+  it.each(["/es", "/es/"])("proxy_homeWithUsableToken_%s_rewritesToTheFeed", async (path) => {
+    const response = await proxy(request(path, { cookies: { peaker_at: usableToken() } }));
+
+    expect(rewriteTarget(response)).toMatch(/^\/es\/dashboard\/feed\/?$/);
+    expect(response.headers.get("location")).toBeNull();
+  });
+
+  it("proxy_homeWithExpiredToken_rotatesAndRewrites", async () => {
+    const response = await proxy(request("/en", expiredSession()));
+
+    expect(rotateTokens).toHaveBeenCalledWith("current-rt");
+    expect(rewriteTarget(response)).toBe("/en/dashboard/feed");
+  });
+
+  it("proxy_homeWithRejectedRefresh_servesTheLandingAndClearsCookies", async () => {
+    rotateTokens.mockResolvedValue({ status: "rejected" });
+
+    const response = await proxy(request("/en", expiredSession()));
+
+    expect(rewriteTarget(response)).toBeUndefined();
+    expect(response.headers.get("location")).toBeNull();
+    expect(setCookies(response)).toContain("Max-Age=0");
+  });
+
+  it("proxy_otherPublicPages_areNotRewritten", async () => {
+    const response = await proxy(request("/es/peaks", { cookies: { peaker_at: usableToken() } }));
+
+    expect(rewriteTarget(response)).toBeUndefined();
+  });
+});
+
 describe("matcher", () => {
   it("config_matcher_excludesApiRoutesAndStaticAssets", () => {
     expect(config.matcher).toEqual(["/((?!api|_next|_vercel|.*\\..*).*)"]);

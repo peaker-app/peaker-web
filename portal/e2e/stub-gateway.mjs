@@ -207,6 +207,57 @@ const followersOnlyAscent = {
 const followersOnlyAscentFor = (url, request) =>
   isSignedIn(request) ? followersOnlyAscent : notFound("Ascent.NotFound");
 
+const feedItem = (ascentId, peakName, visibility, registeredAtUtc) => ({
+  ascentId,
+  userId: fixtures.followerId,
+  peakId: peak.id,
+  peakName,
+  peakAltitudeMeters: peak.altitudeMeters,
+  ascentDate: "2026-07-20",
+  visibility,
+  registeredAtUtc,
+  kudosCount: 0,
+  commentCount: 0,
+  hasKudoed: false,
+});
+
+const feedFirstPage = {
+  items: [
+    feedItem(fixtures.ascentId, peak.name, "Public", "2026-12-22T10:00:00Z"),
+    feedItem(fixtures.followersOnlyAscentId, peak.name, "FollowersOnly", "2026-12-21T10:00:00Z"),
+    feedItem(fixtures.feedOmittedAscentId, peak.name, "Public", "2026-12-20T10:00:00Z"),
+  ],
+  nextCursor: "page-2",
+};
+
+const feedSecondPage = {
+  items: [feedItem(fixtures.feedOlderAscentId, fixtures.feedOlderPeakName, "Public", "2026-12-01T10:00:00Z")],
+  nextCursor: null,
+};
+
+const socialFeed = (url, request) => {
+  if (!isSignedIn(request)) {
+    return { status: 401, body: { title: "Unauthorized" } };
+  }
+
+  return url.searchParams.get("cursor") === "page-2" ? feedSecondPage : feedFirstPage;
+};
+
+const ascentSummaries = (url) =>
+  url.searchParams
+    .getAll("ids")
+    .filter((id) => id !== fixtures.feedOmittedAscentId)
+    .map((id) => ({
+      id,
+      userId: fixtures.followerId,
+      peakId: peak.id,
+      peakName: id === fixtures.feedOlderAscentId ? fixtures.feedOlderPeakName : peak.name,
+      peakAltitudeMeters: peak.altitudeMeters,
+      ascentDate: "2026-07-20",
+      visibility: id === fixtures.followersOnlyAscentId ? "FollowersOnly" : "Public",
+      thumbnailUrl: null,
+    }));
+
 const notFound = (title) => ({ status: 404, body: { title } });
 const problem = (status, title) => ({ status, body: { title } });
 
@@ -359,6 +410,8 @@ const methodRoutes = [
   ["GET", /^\/api\/social\/follow-requests$/, () => paged([followItem], 20)],
   ["GET", /^\/api\/social\/me\/export$/, () => ({ userId: fixtures.userId })],
   ["GET", /^\/api\/social\/blocks$/, () => paged([blockItem], 20)],
+  ["GET", /^\/api\/social\/feed$/, socialFeed],
+  ["GET", /^\/api\/ascents\/summaries$/, ascentSummaries],
   ["GET", new RegExp(`^/api/ascents/${fixtures.followersOnlyAscentId}$`), followersOnlyAscentFor],
   ["POST", /^\/api\/social\/blocks$/, block],
   ["DELETE", /^\/api\/social\/blocks\/[0-9a-f-]{36}$/, noContent],

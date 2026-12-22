@@ -47,6 +47,7 @@
   },
   "nav": {
     "label": "主导航",
+    "feed": "动态",
     "openMenu": "打开菜单",
     "closeMenu": "关闭菜单",
     "home": "首页",
@@ -664,7 +665,8 @@
       "ProfileNotVisible": "未找到该登顶记录。",
       "PhotoUploadFailed": "图片保存失败，请重试。",
       "PeakCatalogUnavailable": "山峰目录无响应，请稍后再试。",
-      "ProfileDirectoryUnavailable": "个人资料服务无响应，请稍后再试。"
+      "ProfileDirectoryUnavailable": "个人资料服务无响应，请稍后再试。",
+      "SummaryTooManyIds": "一次最多只能请求 100 条登顶记录。"
     },
     "Collection": {
       "NameRequired": "请为收藏输入名称。",
@@ -703,6 +705,10 @@
       "Self": "你不能屏蔽自己。",
       "AlreadyExists": "你已屏蔽该登山者。",
       "NotFound": "你已不再屏蔽该登山者。"
+    },
+    "Feed": {
+      "CursorInvalid": "无法继续加载动态，已从头重新加载。",
+      "SizeOutOfRange": "动态每页可显示 1 到 50 条。"
     }
   },
   "ascentForm": {
@@ -995,6 +1001,22 @@
         "description": "你可以在登山者主页的“更多操作”菜单中屏蔽对方。"
       },
       "cardsUnavailable": "无法加载此列表中的名称。"
+    }
+  },
+  "feed": {
+    "title": "动态",
+    "intro": "你关注的人的登顶记录，按时间从新到旧排列。",
+    "loadMore": "加载更多",
+    "loadingMore": "加载中…",
+    "loaded": "{count, plural, =0 {没有新条目} other {# 条新条目}}",
+    "item": {
+      "title": "{name} 登顶了 {peak}",
+      "thumbnailAlt": "{name} 登顶 {peak} 的照片"
+    },
+    "empty": {
+      "title": "你的动态还是空的",
+      "description": "关注其他登山者，就能在这里看到他们的登顶记录。",
+      "action": "查找登山者"
     }
   }
 }

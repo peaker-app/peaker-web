@@ -109,6 +109,36 @@ export interface FollowUserRequest {
   userId: string;
 }
 
+export interface CursorPage<T> {
+  items: T[];
+  nextCursor: string | null;
+}
+
+export interface FeedItemResponse {
+  ascentId: string;
+  userId: string;
+  peakId: string;
+  peakName: string;
+  peakAltitudeMeters: number;
+  ascentDate: string;
+  visibility: AscentVisibility;
+  registeredAtUtc: string;
+  kudosCount: number;
+  commentCount: number;
+  hasKudoed: boolean;
+}
+
+export interface AscentFeedSummaryResponse {
+  id: string;
+  userId: string;
+  peakId: string;
+  peakName: string;
+  peakAltitudeMeters: number;
+  ascentDate: string;
+  visibility: AscentVisibility;
+  thumbnailUrl: string | null;
+}
+
 export interface BlockUserRequest {
   userId: string;
 }

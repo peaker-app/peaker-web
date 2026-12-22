@@ -47,6 +47,7 @@
   },
   "nav": {
     "label": "Navegación principal",
+    "feed": "Feed",
     "openMenu": "Abrir menú",
     "closeMenu": "Cerrar menú",
     "home": "Inicio",
@@ -664,7 +665,8 @@
       "ProfileNotVisible": "No hemos encontrado esta ascensión.",
       "PhotoUploadFailed": "No hemos podido guardar la imagen. Inténtalo de nuevo.",
       "PeakCatalogUnavailable": "El catálogo de picos no responde. Inténtalo en unos instantes.",
-      "ProfileDirectoryUnavailable": "El servicio de perfiles no responde. Inténtalo en unos instantes."
+      "ProfileDirectoryUnavailable": "El servicio de perfiles no responde. Inténtalo en unos instantes.",
+      "SummaryTooManyIds": "Se pueden pedir como mucho 100 ascensiones a la vez."
     },
     "Collection": {
       "NameRequired": "Escribe un nombre para la colección.",
@@ -703,6 +705,10 @@
       "Self": "No puedes bloquearte a ti mismo.",
       "AlreadyExists": "Ya has bloqueado a este montañero.",
       "NotFound": "Ya no tienes bloqueado a este montañero."
+    },
+    "Feed": {
+      "CursorInvalid": "No se pudo continuar el feed. Lo hemos recargado desde el principio.",
+      "SizeOutOfRange": "El feed admite entre 1 y 50 entradas por página."
     }
   },
   "ascentForm": {
@@ -995,6 +1001,22 @@
         "description": "Puedes bloquear a un montañero desde el menú «Más acciones» de su perfil."
       },
       "cardsUnavailable": "No hemos podido cargar los nombres de esta lista."
+    }
+  },
+  "feed": {
+    "title": "Feed",
+    "intro": "Las ascensiones de las personas que sigues, de la más reciente a la más antigua.",
+    "loadMore": "Cargar más",
+    "loadingMore": "Cargando…",
+    "loaded": "{count, plural, =0 {No hay entradas nuevas} one {# entrada nueva} other {# entradas nuevas}}",
+    "item": {
+      "title": "{name} subió {peak}",
+      "thumbnailAlt": "Foto de la ascensión de {name} a {peak}"
+    },
+    "empty": {
+      "title": "Tu feed está vacío",
+      "description": "Sigue a otros montañeros para ver aquí sus ascensiones.",
+      "action": "Buscar montañeros"
     }
   }
 }

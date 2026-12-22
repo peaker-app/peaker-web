@@ -7,7 +7,7 @@ const signIn = async (page: Page) => {
   await page.getByLabel("Email or username", { exact: true }).fill(fixtures.validUsername);
   await page.getByLabel("Password", { exact: true }).fill(fixtures.validPassword);
   await page.getByRole("button", { name: "Sign in" }).click();
-  await expect(page).toHaveURL(/\/en\/dashboard$/);
+  await expect(page).toHaveURL(/\/en$/);
 };
 
 test.beforeEach(async ({ context }) => acceptCookies(context));

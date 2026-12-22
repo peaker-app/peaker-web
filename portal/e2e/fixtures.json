@@ -37,5 +37,8 @@
   "followerId": "dddddddd-dddd-dddd-dddd-dddddddddddd",
   "followerSlug": "bea",
   "followerName": "Bea Ríos",
-  "followersOnlyAscentId": "eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee"
+  "followersOnlyAscentId": "eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee",
+  "feedOmittedAscentId": "abababab-abab-abab-abab-abababababab",
+  "feedOlderAscentId": "cdcdcdcd-cdcd-cdcd-cdcd-cdcdcdcdcdcd",
+  "feedOlderPeakName": "Monte Perdido"
 }

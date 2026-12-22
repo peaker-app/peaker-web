@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ForgotPasswordForm } from "@/components/features/auth/ForgotPasswordForm";
 import { redirect } from "@/i18n/navigation";
-import { dashboardPath } from "@/lib/auth/nextPath";
+import { memberHomePath } from "@/lib/auth/nextPath";
 import { getSession } from "@/lib/auth/session";
 import { noIndex } from "@/lib/seo";
 
@@ -26,7 +26,7 @@ export default async function ForgotPasswordPage({
   setRequestLocale(locale);
 
   if (await getSession()) {
-    redirect({ href: dashboardPath, locale });
+    redirect({ href: memberHomePath, locale });
   }
 
   const t = await getTranslations("auth.forgotPassword");
