@@ -197,6 +197,14 @@
       "search": "Buscar",
       "searchLabel": "Buscar con estos filtros"
     },
+    "sort": {
+      "label": "Ordenar por",
+      "recommended": "Recomendado",
+      "altitudeDesc": "Más altos primero",
+      "altitudeAsc": "Más bajos primero",
+      "nameDesc": "Nombre Z-A",
+      "prominenceDesc": "Mayor prominencia"
+    },
     "map": {
       "label": "Mapa de picos",
       "textualAlternative": "El mapa es decorativo: todos los picos aparecen abajo con sus coordenadas.",

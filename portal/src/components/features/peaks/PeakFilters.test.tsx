@@ -17,6 +17,7 @@ const emptyQuery: PeakQuery = {
   region: "",
   minAltitude: "",
   maxAltitude: "",
+  sort: "",
 };
 
 afterEach(() => {

@@ -13,6 +13,7 @@ const emptyQuery: PeakQuery = {
   region: "",
   minAltitude: "",
   maxAltitude: "",
+  sort: "",
 };
 
 describe("parsePeakQuery", () => {
@@ -29,6 +30,7 @@ describe("parsePeakQuery", () => {
         region: "Pirineos",
         minAltitude: "2000",
         maxAltitude: "3500",
+        sort: "altitude-desc",
       }),
     ).toEqual({
       q: "aneto",
@@ -37,6 +39,7 @@ describe("parsePeakQuery", () => {
       region: "Pirineos",
       minAltitude: "2000",
       maxAltitude: "3500",
+      sort: "altitude-desc",
     });
   });
 
@@ -48,6 +51,13 @@ describe("parsePeakQuery", () => {
     "parsePeakQuery_invalidPage_%s_fallsBackToOne",
     (page) => {
       expect(parsePeakQuery({ page }).page).toBe(1);
+    },
+  );
+
+  it.each(["height", "ALTITUDE", "altitude"])(
+    "parsePeakQuery_unknownSort_%s_fallsBackToTheDefaultOrder",
+    (sort) => {
+      expect(parsePeakQuery({ sort }).sort).toBe("");
     },
   );
 
@@ -63,6 +73,10 @@ describe("activeFilterCount", () => {
 
   it("activeFilterCount_searchTermAlone_isNotCountedAsAFilter", () => {
     expect(activeFilterCount({ ...emptyQuery, q: "aneto" })).toBe(0);
+  });
+
+  it("activeFilterCount_sortAlone_isNotCountedAsAFilter", () => {
+    expect(activeFilterCount({ ...emptyQuery, sort: "altitude-desc" })).toBe(0);
   });
 
   it("activeFilterCount_countryAndAltitude_countsBoth", () => {
@@ -100,5 +114,11 @@ describe("toQueryString", () => {
         minAltitude: "2000",
       }),
     ).toBe("?q=aneto&country=ES&minAltitude=2000");
+  });
+
+  it("toQueryString_sortAndFilters_travelTogether", () => {
+    expect(
+      toQueryString({ ...emptyQuery, country: "ES", sort: "altitude-desc", page: 5 }),
+    ).toBe("?country=ES&sort=altitude-desc");
   });
 });

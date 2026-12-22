@@ -42,29 +42,50 @@ describe("Pagination", () => {
     expect(container).toBeEmptyDOMElement();
   });
 
-  it("pagination_inTheMiddle_showsTheElevenNearestPagesWithTheCurrentOneMarked", () => {
+  it("pagination_inTheMiddle_showsTheSevenNearestPagesWithTheCurrentOneMarked", () => {
     render(<Pagination page={25} totalPages={40} onPageChange={noop} />, {
       wrapper: IntlWrapper,
     });
 
-    expect(pageNumbers()).toEqual(range(20, 30));
+    expect(pageNumbers()).toEqual(range(22, 28));
     expect(screen.getByRole("button", { name: "Page 25" })).toHaveAttribute("aria-current", "page");
     expect(screen.getByText("Page 25 of 40")).toBeInTheDocument();
   });
 
-  it("pagination_onNarrowScreens_keepsOnlyTheFiveNearestPages", () => {
+  it("pagination_byScreenWidth_showsThreeFiveOrSevenPages", () => {
     render(<Pagination page={25} totalPages={40} onPageChange={noop} />, {
       wrapper: IntlWrapper,
     });
 
-    const wideOnly = pageNumbers().filter((value) =>
-      screen.getByRole("button", { name: `Page ${value}` }).classList.contains("hidden"),
-    );
+    const visibleFrom = (breakpoint: string) =>
+      pageNumbers().filter((value) =>
+        screen.getByRole("button", { name: `Page ${value}` }).classList.contains(`${breakpoint}:inline-flex`),
+      );
 
-    expect(wideOnly).toEqual([20, 21, 22, 28, 29, 30]);
+    expect(visibleFrom("sm")).toEqual([23, 27]);
+    expect(visibleFrom("lg")).toEqual([22, 28]);
   });
 
-  it("pagination_currentPageClicked_reportsNothing", async () => {
+  it("pagination_nearTheStart_keepsSevenPagesByShiftingTheWindow", () => {
+    render(<Pagination page={2} totalPages={40} onPageChange={noop} />, {
+      wrapper: IntlWrapper,
+    });
+
+    expect(pageNumbers()).toEqual(range(1, 7));
+  });
+
+  it("pagination_longPageNumbers_growTheButtonInsteadOfOverflowing", () => {
+    render(<Pagination page={21056} totalPages={21056} onPageChange={noop} />, {
+      wrapper: IntlWrapper,
+    });
+
+    const button = screen.getByRole("button", { name: "Page 21056" });
+
+    expect(button).toHaveClass("min-w-9", "px-2");
+    expect(button).not.toHaveClass("size-9");
+  });
+
+    it("pagination_currentPageClicked_reportsNothing", async () => {
     const onPageChange = vi.fn();
     render(<Pagination page={25} totalPages={40} onPageChange={onPageChange} />, {
       wrapper: IntlWrapper,
@@ -99,7 +120,7 @@ describe("Pagination", () => {
     ["Previous page", 24],
     ["First page", 1],
     ["Last page", 40],
-    ["Page 28", 28],
+    ["Page 27", 27],
   ])("pagination_%sClicked_reportsThatPage", async (name, expected) => {
     const onPageChange = vi.fn();
     render(<Pagination page={25} totalPages={40} onPageChange={onPageChange} />, {

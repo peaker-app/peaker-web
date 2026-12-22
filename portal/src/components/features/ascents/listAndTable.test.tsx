@@ -114,7 +114,19 @@ describe("MyAscentsList", () => {
     expect(screen.getAllByText("Private").length).toBeGreaterThan(0);
   });
 
-  it("myAscentsList_noSortingOrFilterControlsAreOffered", () => {
+  it("myAscentsList_ascentWithoutPhoto_showsThePeakImage", () => {
+    const { container } = render(
+      <MyAscentsList
+        ascents={paged([ascent("a", "Aneto")])}
+        peakImages={{ "peak-a": "https://img/aneto.jpg" }}
+      />,
+      { wrapper: IntlWrapper },
+    );
+
+    expect(container.querySelector('img[src="https://img/aneto.jpg"]')).not.toBeNull();
+  });
+
+    it("myAscentsList_noSortingOrFilterControlsAreOffered", () => {
     render(<MyAscentsList ascents={paged([ascent("a", "Aneto")])} />, {
       wrapper: IntlWrapper,
     });

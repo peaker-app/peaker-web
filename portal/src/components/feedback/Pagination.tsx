@@ -18,9 +18,11 @@ export interface PaginationProps {
   className?: string;
 }
 
-const wideRadius = 5;
-const narrowRadius = 2;
-const buttonSize = "size-9";
+const monitorRadius = 3;
+const tabletRadius = 2;
+const phoneRadius = 1;
+const stepButtonSize = "size-9 min-h-9";
+const pageButtonSize = "h-9 min-h-9 min-w-9 px-2 py-0 tabular-nums";
 
 export const pageWindow = (
   page: number,
@@ -45,7 +47,7 @@ const StepButton = ({ label, target, disabled, onPageChange, children }: StepBut
   <Button
     variant="outline"
     size="icon"
-    className={buttonSize}
+    className={stepButtonSize}
     aria-label={label}
     disabled={disabled}
     onClick={() => onPageChange(target)}
@@ -54,21 +56,33 @@ const StepButton = ({ label, target, disabled, onPageChange, children }: StepBut
   </Button>
 );
 
+const visibilityFrom = (
+  value: number,
+  phone: ReadonlySet<number>,
+  tablet: ReadonlySet<number>,
+): string | undefined => {
+  if (phone.has(value)) {
+    return undefined;
+  }
+
+  return tablet.has(value) ? "hidden sm:inline-flex" : "hidden lg:inline-flex";
+};
+
 interface PageButtonProps {
   value: number;
   current: boolean;
-  onlyWide: boolean;
+  visibility: string | undefined;
   onPageChange: (page: number) => void;
 }
 
-const PageButton = ({ value, current, onlyWide, onPageChange }: PageButtonProps) => {
+const PageButton = ({ value, current, visibility, onPageChange }: PageButtonProps) => {
   const t = useTranslations("common.pagination");
 
   return (
     <Button
       variant={current ? "primary" : "outline"}
-      size="icon"
-      className={cn(buttonSize, onlyWide && "hidden sm:inline-flex")}
+      size="sm"
+      className={cn(pageButtonSize, visibility)}
       aria-label={t("page", { page: value })}
       aria-current={current ? "page" : undefined}
       onClick={current ? undefined : () => onPageChange(value)}
@@ -90,7 +104,8 @@ export const Pagination = ({
     return null;
   }
 
-  const narrow = new Set(pageWindow(page, totalPages, narrowRadius));
+  const phone = new Set(pageWindow(page, totalPages, phoneRadius));
+  const tablet = new Set(pageWindow(page, totalPages, tabletRadius));
   const atStart = page <= 1;
   const atEnd = page >= totalPages;
 
@@ -106,12 +121,12 @@ export const Pagination = ({
         <StepButton label={t("previous")} target={page - 1} disabled={atStart} onPageChange={onPageChange}>
           <ChevronLeftIcon aria-hidden className="rtl:-scale-x-100" />
         </StepButton>
-        {pageWindow(page, totalPages, wideRadius).map((value) => (
+        {pageWindow(page, totalPages, monitorRadius).map((value) => (
           <PageButton
             key={value}
             value={value}
             current={value === page}
-            onlyWide={!narrow.has(value)}
+            visibility={visibilityFrom(value, phone, tablet)}
             onPageChange={onPageChange}
           />
         ))}
