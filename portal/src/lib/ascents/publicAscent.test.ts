@@ -101,7 +101,21 @@ describe("publicAscent", () => {
       ascent,
       author: undefined,
       peak: undefined,
+      kudos: null,
     });
+  });
+
+  it("loadPublicAscentData_carriesTheKudoSummaryWithTheSameAudience", async () => {
+    respond({
+      "ascents/a1": ascent,
+      "profiles/u1": author,
+      "social/ascents/a1/kudos?page=1&size=1": { count: 3, hasKudoed: true, users: { items: [] } },
+    });
+
+    const data = await loadPublicAscentData("a1", "viewer");
+
+    expect(data?.kudos).toEqual({ count: 3, hasKudoed: true });
+    expect(serverFetch).toHaveBeenCalledWith("social/ascents/a1/kudos?page=1&size=1", { authenticated: true });
   });
 
   it("loadPublicAscentData_hiddenAscent_isUndefined", async () => {

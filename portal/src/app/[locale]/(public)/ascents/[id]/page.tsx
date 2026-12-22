@@ -28,5 +28,5 @@ export default async function PublicAscentPage({ params }: AscentPageProps) {
     notFound();
   }
 
-  return <PublicAscentView {...data} locale={locale as Locale} />;
+  return <PublicAscentView {...data} locale={locale as Locale} kudoMode="anonymous" />;
 }

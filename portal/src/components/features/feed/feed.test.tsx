@@ -69,7 +69,7 @@ afterEach(() => {
 
 describe("FeedItem", () => {
   it("feedItem_isAnArticleNamedAfterWhoClimbedWhat", () => {
-    render(<FeedItem entry={entry("a1")} />, { wrapper: IntlWrapper });
+    render(<FeedItem entry={entry("a1")} />, { wrapper: Wrapper });
 
     expect(screen.getByRole("article", { name: "Ana Peña climbed Aneto" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Ana Peña climbed Aneto" })).toHaveAttribute("href", "/ascents/a1");
@@ -77,25 +77,25 @@ describe("FeedItem", () => {
   });
 
   it("feedItem_followersOnly_isBadged", () => {
-    render(<FeedItem entry={entry("a1", { visibility: "FollowersOnly" })} />, { wrapper: IntlWrapper });
+    render(<FeedItem entry={entry("a1", { visibility: "FollowersOnly" })} />, { wrapper: Wrapper });
 
     expect(screen.getByText("Followers only")).toBeInTheDocument();
   });
 
   it("feedItem_public_hasNoBadge", () => {
-    render(<FeedItem entry={entry("a1")} />, { wrapper: IntlWrapper });
+    render(<FeedItem entry={entry("a1")} />, { wrapper: Wrapper });
 
     expect(screen.queryByText("Public")).toBeNull();
   });
 
   it("feedItem_withAPhoto_describesIt", () => {
-    render(<FeedItem entry={{ ...entry("a1"), thumbnailUrl: "https://img/a1" }} />, { wrapper: IntlWrapper });
+    render(<FeedItem entry={{ ...entry("a1"), thumbnailUrl: "https://img/a1" }} />, { wrapper: Wrapper });
 
     expect(screen.getByAltText("Photo of Ana Peña's ascent of Aneto")).toHaveAttribute("src", "https://img/a1");
   });
 
   it("feedItem_withoutTheAuthorCard_usesTheFallbackName", () => {
-    render(<FeedItem entry={{ ...entry("a1"), author: undefined }} />, { wrapper: IntlWrapper });
+    render(<FeedItem entry={{ ...entry("a1"), author: undefined }} />, { wrapper: Wrapper });
 
     expect(screen.getByRole("article", { name: "Climber unavailable climbed Aneto" })).toBeInTheDocument();
   });

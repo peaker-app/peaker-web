@@ -7,8 +7,6 @@ export type ProfileAction = "removeFollower" | "block";
 
 export const blocksKey = ["social", "blocks"] as const;
 
-export const blockedSettingsHref = "/dashboard/settings/blocked";
-
 export const profileActionsFor = (relationship: Relationship): readonly ProfileAction[] =>
   relationship === "FollowsYou" ? ["removeFollower", "block"] : ["block"];
 

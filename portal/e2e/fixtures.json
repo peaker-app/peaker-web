@@ -40,5 +40,8 @@
   "followersOnlyAscentId": "eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee",
   "feedOmittedAscentId": "abababab-abab-abab-abab-abababababab",
   "feedOlderAscentId": "cdcdcdcd-cdcd-cdcd-cdcd-cdcdcdcdcdcd",
-  "feedOlderPeakName": "Monte Perdido"
+  "feedOlderPeakName": "Monte Perdido",
+  "blockedSlug": "dani",
+  "blockedUserId": "e1e1e1e1-e1e1-e1e1-e1e1-e1e1e1e1e1e1",
+  "blockedName": "Dani Ruiz"
 }

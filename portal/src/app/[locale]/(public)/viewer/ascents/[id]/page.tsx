@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { PublicAscentView } from "@/components/features/ascents/PublicAscentView";
 import type { Locale } from "@/i18n/config";
 import { loadPublicAscentData, publicAscentMetadata } from "@/lib/ascents/publicAscent";
+import { getSession } from "@/lib/auth/session";
+import { kudoModeFor } from "@/lib/social/kudos";
 
 export const dynamic = "force-dynamic";
 
@@ -27,5 +29,13 @@ export default async function ViewerAscentPage({ params }: ViewerAscentPageProps
     notFound();
   }
 
-  return <PublicAscentView {...data} locale={locale as Locale} />;
+  const session = await getSession();
+
+  return (
+    <PublicAscentView
+      {...data}
+      locale={locale as Locale}
+      kudoMode={kudoModeFor(data.ascent.userId, session?.userId)}
+    />
+  );
 }

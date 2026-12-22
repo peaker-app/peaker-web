@@ -95,6 +95,8 @@ export const socialErrorCodes = [
   "Block.Self",
   "Block.AlreadyExists",
   "Block.NotFound",
+  "Social.AscentNotFound",
+  "Kudo.OwnAscent",
   "Feed.CursorInvalid",
   "Feed.SizeOutOfRange",
 ] as const;

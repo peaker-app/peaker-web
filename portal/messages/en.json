@@ -763,7 +763,8 @@
     },
     "Social": {
       "UserNotFound": "This climber doesn't exist or is no longer available.",
-      "AccountDeleted": "Your account has been deleted."
+      "AccountDeleted": "Your account has been deleted.",
+      "AscentNotFound": "This ascent doesn't exist or is no longer available."
     },
     "Follow": {
       "SelfFollow": "You can't follow your own profile.",
@@ -776,6 +777,9 @@
       "Self": "You can't block yourself.",
       "AlreadyExists": "You've already blocked this climber.",
       "NotFound": "You no longer have this climber blocked."
+    },
+    "Kudo": {
+      "OwnAscent": "You can't give kudos to yourself."
     },
     "Feed": {
       "CursorInvalid": "The feed couldn't continue. We've reloaded it from the start.",
@@ -1001,6 +1005,23 @@
         "description": "You can block a climber from the “More actions” menu on their profile."
       },
       "cardsUnavailable": "We couldn't load the names in this list."
+    },
+    "kudos": {
+      "action": "Kudos",
+      "toggleLabel": "Give kudos to this ascent",
+      "signIn": "Sign in to give kudos to this ascent",
+      "ownHint": "You can't give kudos to yourself",
+      "count": "{count, plural, =0 {No kudos} one {# kudo} other {# kudos}}",
+      "listTitle": "Who gave kudos",
+      "listDescription": "Climbers who gave kudos to this ascent, newest first.",
+      "empty": "Nobody has given kudos to this ascent yet.",
+      "hiddenAccount": "Peaker account"
+    },
+    "blockedProfile": {
+      "title": "You've blocked this account",
+      "description": "You don't see {name}'s activity and {name} can't see yours.",
+      "unblock": "Unblock",
+      "unblocked": "You've unblocked {name}."
     }
   },
   "feed": {

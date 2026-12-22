@@ -152,6 +152,23 @@ describe("ClimberProfileView", () => {
     expect(screen.getByRole("button", { name: "Follow" })).toBeInTheDocument();
   });
 
+  it("climberProfileView_someoneIBlocked_showsOnlyTheCardAndTheWayToUnblock", () => {
+    render(
+      <ClimberProfileView
+        profile={{ ...closedProfile, blockedByViewer: true }}
+        summary={undefined}
+        audience="viewer"
+      />,
+      { wrapper: Wrapper },
+    );
+
+    expect(screen.getByRole("heading", { level: 1, name: closedProfile.displayName })).toBeInTheDocument();
+    expect(screen.getByText("You've blocked this account")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Unblock" })).toBeInTheDocument();
+    expect(screen.queryByText("This profile is private")).toBeNull();
+    expect(screen.queryByRole("button", { name: /More actions/ })).toBeNull();
+  });
+
   it("climberProfileView_ownProfile_hasNoFollowButton", () => {
     render(
       <ClimberProfileView profile={fullProfile} summary={summary(null)} audience="viewer" />,

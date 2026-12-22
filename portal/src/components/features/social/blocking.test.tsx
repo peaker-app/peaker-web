@@ -108,7 +108,7 @@ describe("ProfileActionsMenu", () => {
     expect(screen.queryByRole("button", { name: "Remove follower" })).toBeNull();
   });
 
-  it("profileActionsMenu_block_explainsTheEffectThenLeavesForTheBlockedList", async () => {
+  it("profileActionsMenu_block_explainsTheEffectThenShowsTheBlockedCardInPlace", async () => {
     render(<ProfileActionsMenu userId="u2" displayName="Ana Peña" relationship="Following" />, {
       wrapper: Wrapper,
     });
@@ -119,7 +119,8 @@ describe("ProfileActionsMenu", () => {
     expect(await screen.findByText(/neither of you will be able to see/)).toBeInTheDocument();
     await confirm("Block");
 
-    await waitFor(() => expect(push).toHaveBeenCalledWith("/dashboard/settings/blocked"));
+    await waitFor(() => expect(refresh).toHaveBeenCalled());
+    expect(push).not.toHaveBeenCalled();
     expect(apiFetch).toHaveBeenCalledWith("social/blocks", {
       method: "POST",
       body: JSON.stringify({ userId: "u2" }),
@@ -127,7 +128,7 @@ describe("ProfileActionsMenu", () => {
     expect(toastSuccess).toHaveBeenCalledWith("You've blocked Ana Peña.");
   });
 
-  it("profileActionsMenu_alreadyBlocked_leavesAsIfItHadJustWorked", async () => {
+  it("profileActionsMenu_alreadyBlocked_refreshesAsIfItHadJustWorked", async () => {
     apiFetch.mockRejectedValue(problem(409, "Block.AlreadyExists"));
     render(<ProfileActionsMenu userId="u2" displayName="Ana Peña" relationship="None" />, {
       wrapper: Wrapper,
@@ -137,7 +138,7 @@ describe("ProfileActionsMenu", () => {
     await userEvent.click(await screen.findByRole("button", { name: "Block" }));
     await confirm("Block");
 
-    await waitFor(() => expect(push).toHaveBeenCalledWith("/dashboard/settings/blocked"));
+    await waitFor(() => expect(refresh).toHaveBeenCalled());
     expect(toastError).not.toHaveBeenCalled();
   });
 
@@ -156,7 +157,7 @@ describe("ProfileActionsMenu", () => {
         "This climber doesn't exist or is no longer available.",
       ),
     );
-    expect(push).not.toHaveBeenCalled();
+    expect(refresh).not.toHaveBeenCalled();
   });
 
   it("profileActionsMenu_followsYou_removesTheFollowerAfterConfirming", async () => {
@@ -227,13 +228,13 @@ describe("BlockedUsersPage", () => {
     );
   };
 
-  it("blockedUsersPage_listsUnlinkedCardsWithWhenTheyWereBlocked", async () => {
+  it("blockedUsersPage_listsLinkedCardsWithWhenTheyWereBlocked", async () => {
     withBlocks();
     render(<BlockedUsersPage />, { wrapper: Wrapper });
 
     expect(await screen.findByText("Ana Peña")).toBeInTheDocument();
     expect(screen.getByText("Blocked 1 day ago")).toBeInTheDocument();
-    expect(screen.queryByRole("link", { name: "Ana Peña" })).toBeNull();
+    expect(screen.getByRole("link", { name: "Ana Peña" })).toHaveAttribute("href", "/climbers/ana");
     expect(apiFetch).toHaveBeenCalledWith("social/blocks?page=1&size=20", undefined);
   });
 

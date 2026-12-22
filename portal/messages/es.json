@@ -692,7 +692,8 @@
     },
     "Social": {
       "UserNotFound": "Este montañero no existe o ya no está disponible.",
-      "AccountDeleted": "Tu cuenta se ha dado de baja."
+      "AccountDeleted": "Tu cuenta se ha dado de baja.",
+      "AscentNotFound": "Esta ascensión no existe o ya no está disponible."
     },
     "Follow": {
       "SelfFollow": "No puedes seguir tu propio perfil.",
@@ -705,6 +706,9 @@
       "Self": "No puedes bloquearte a ti mismo.",
       "AlreadyExists": "Ya has bloqueado a este montañero.",
       "NotFound": "Ya no tienes bloqueado a este montañero."
+    },
+    "Kudo": {
+      "OwnAscent": "No puedes darte kudo a ti mismo."
     },
     "Feed": {
       "CursorInvalid": "No se pudo continuar el feed. Lo hemos recargado desde el principio.",
@@ -1001,6 +1005,23 @@
         "description": "Puedes bloquear a un montañero desde el menú «Más acciones» de su perfil."
       },
       "cardsUnavailable": "No hemos podido cargar los nombres de esta lista."
+    },
+    "kudos": {
+      "action": "Kudo",
+      "toggleLabel": "Dar kudo a esta ascensión",
+      "signIn": "Entra para dar kudo a esta ascensión",
+      "ownHint": "No puedes darte kudo a ti mismo",
+      "count": "{count, plural, =0 {Sin kudos} one {# kudo} other {# kudos}}",
+      "listTitle": "Quién ha dado kudos",
+      "listDescription": "Montañeros que han dado kudo a esta ascensión, del más reciente al más antiguo.",
+      "empty": "Aún nadie ha dado kudo a esta ascensión.",
+      "hiddenAccount": "Cuenta de Peaker"
+    },
+    "blockedProfile": {
+      "title": "Has bloqueado esta cuenta",
+      "description": "No ves la actividad de {name} y {name} no puede ver la tuya.",
+      "unblock": "Desbloquear",
+      "unblocked": "Has desbloqueado a {name}."
     }
   },
   "feed": {

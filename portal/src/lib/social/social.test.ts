@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { ApiError } from "@/lib/api/client";
 import type { PublicProfileResponse } from "@/types/api";
 import { isAlreadyBlocked, profileActionsFor } from "./blocks";
+import { kudoModeFor, kudosListPath, toggled } from "./kudos";
 import {
   climberSearchHref,
   isSearchable,
@@ -178,5 +179,22 @@ describe("blocks", () => {
     expect(isAlreadyBlocked(new ApiError({ status: 409, title: "Block.AlreadyExists" }))).toBe(true);
     expect(isAlreadyBlocked(new ApiError({ status: 404, title: "Social.UserNotFound" }))).toBe(false);
     expect(isAlreadyBlocked(new Error("Block.AlreadyExists"))).toBe(false);
+  });
+});
+
+describe("kudos", () => {
+  it("kudoModeFor_dependsOnWhoIsLooking", () => {
+    expect(kudoModeFor("owner", undefined)).toBe("anonymous");
+    expect(kudoModeFor("owner", "owner")).toBe("own");
+    expect(kudoModeFor("owner", "someone")).toBe("member");
+  });
+
+  it("toggled_flipsTheKudoAndMovesTheCount", () => {
+    expect(toggled({ count: 2, hasKudoed: false })).toEqual({ count: 3, hasKudoed: true });
+    expect(toggled({ count: 3, hasKudoed: true })).toEqual({ count: 2, hasKudoed: false });
+  });
+
+  it("kudosListPath_pagesByTwenty", () => {
+    expect(kudosListPath("a1", 2)).toBe("social/ascents/a1/kudos?page=2&size=20");
   });
 });

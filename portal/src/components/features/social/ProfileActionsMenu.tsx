@@ -12,7 +12,6 @@ import { useProblemToast } from "@/hooks/useProblemToast";
 import { useRouter } from "@/i18n/navigation";
 import { ApiError } from "@/lib/api/client";
 import {
-  blockedSettingsHref,
   blocksKey,
   blockUser,
   isAlreadyBlocked,
@@ -37,16 +36,16 @@ const useBlockMutation = ({ userId, displayName }: ProfileActionsMenuProps) => {
   const queryClient = useQueryClient();
   const showProblem = useProblemToast();
 
-  const leave = () => {
+  const showBlockedCard = () => {
     void queryClient.invalidateQueries({ queryKey: blocksKey });
     toast.success(t("done", { name: displayName }));
-    router.push(blockedSettingsHref);
+    router.refresh();
   };
 
   return useMutation({
     mutationFn: () => blockUser(userId),
-    onSuccess: leave,
-    onError: (error) => (isAlreadyBlocked(error) ? leave() : showProblem(error)),
+    onSuccess: showBlockedCard,
+    onError: (error) => (isAlreadyBlocked(error) ? showBlockedCard() : showProblem(error)),
   });
 };
 
