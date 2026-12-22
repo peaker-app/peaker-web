@@ -102,6 +102,20 @@ export interface FollowUserRequest {
   userId: string;
 }
 
+export interface BlockUserRequest {
+  userId: string;
+}
+
+export interface BlockResponse {
+  userId: string;
+  blockedAtUtc: string;
+}
+
+export interface BlockListItemResponse {
+  userId: string;
+  blockedAtUtc: string;
+}
+
 export interface AvatarResponse {
   avatarUrl: string;
 }

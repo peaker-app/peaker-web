@@ -12,16 +12,33 @@ export interface ProfileCardProps {
   meta?: ReactNode;
   actions?: ReactNode;
   as?: "li" | "div";
+  linked?: boolean;
 }
 
 const cardShell =
   "relative flex min-w-0 flex-col gap-3 rounded-md border border-border bg-card p-4 sm:flex-row sm:items-center";
+
+const CardName = ({ card, linked }: { card: ProfileCardResponse; linked: boolean }) =>
+  linked ? (
+    <Link
+      href={`/climbers/${card.slug}`}
+      dir="auto"
+      className="wrap-break-word text-start font-medium outline-none after:absolute after:inset-0"
+    >
+      {card.displayName}
+    </Link>
+  ) : (
+    <span dir="auto" className="wrap-break-word text-start font-medium">
+      {card.displayName}
+    </span>
+  );
 
 export const ProfileCard = ({
   card,
   meta,
   actions,
   as: Element = "li",
+  linked = true,
 }: ProfileCardProps) => {
   const t = useTranslations("social.card");
 
@@ -29,7 +46,8 @@ export const ProfileCard = ({
     <Element
       className={cn(
         cardShell,
-        "hover:border-primary hover:bg-accent focus-within:ring-2 focus-within:ring-ring",
+        linked &&
+          "hover:border-primary hover:bg-accent focus-within:ring-2 focus-within:ring-ring",
       )}
     >
       <div className="flex min-w-0 flex-1 items-center gap-3">
@@ -40,13 +58,7 @@ export const ProfileCard = ({
           size="sm"
         />
         <div className="flex min-w-0 flex-col">
-          <Link
-            href={`/climbers/${card.slug}`}
-            dir="auto"
-            className="wrap-break-word text-start font-medium outline-none after:absolute after:inset-0"
-          >
-            {card.displayName}
-          </Link>
+          <CardName card={card} linked={linked} />
           <span className="flex items-center gap-1 text-sm leading-relaxed text-muted-foreground">
             <span dir="ltr">{slugHandle(card.slug)}</span>
             {card.visibility === "Private" ? (

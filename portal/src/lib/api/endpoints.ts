@@ -57,6 +57,8 @@ export const endpoints = {
     followers: (userId: string) => `social/users/${userId}/followers`,
     following: (userId: string) => `social/users/${userId}/following`,
     summary: (userId: string) => `social/users/${userId}/summary`,
+    blocks: "social/blocks",
+    block: (userId: string) => `social/blocks/${userId}`,
     myExport: "social/me/export",
   },
 } as const;

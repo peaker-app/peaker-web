@@ -114,12 +114,22 @@ const followerCard = {
   visibility: "Public",
 };
 
+const followerProfile = {
+  ...followerCard,
+  bio: null,
+  countryCode: null,
+  stats: { ...profile.stats, totalAscents: 4, distinctPeaks: 3 },
+};
+
 const followItem = {
   userId: fixtures.followerId,
   sinceUtc: "2026-12-20T10:00:00Z",
 };
 
 const isSignedIn = (request) => Boolean(request.headers.authorization);
+
+const viewerRelationship = (userId) =>
+  userId === fixtures.followerId ? "FollowsYou" : "None";
 
 const summary = (url, request) => {
   const userId = url.pathname.split("/")[4];
@@ -128,8 +138,19 @@ const summary = (url, request) => {
     userId,
     followersCount: 3,
     followingCount: 2,
-    relationship: isSignedIn(request) ? "None" : null,
+    relationship: isSignedIn(request) ? viewerRelationship(userId) : null,
   };
+};
+
+const blockItem = {
+  userId: fixtures.followerId,
+  blockedAtUtc: "2026-12-21T10:00:00Z",
+};
+
+const block = async (url, request) => {
+  const body = await readBody(request);
+
+  return { status: 201, body: { userId: body.userId, blockedAtUtc: new Date().toISOString() } };
 };
 
 const followList = (url, request) =>
@@ -321,6 +342,9 @@ const methodRoutes = [
   ["GET", /^\/api\/social\/follow-requests\/sent$/, () => paged([], 20)],
   ["GET", /^\/api\/social\/follow-requests$/, () => paged([followItem], 20)],
   ["GET", /^\/api\/social\/me\/export$/, () => ({ userId: fixtures.userId })],
+  ["GET", /^\/api\/social\/blocks$/, () => paged([blockItem], 20)],
+  ["POST", /^\/api\/social\/blocks$/, block],
+  ["DELETE", /^\/api\/social\/blocks\/[0-9a-f-]{36}$/, noContent],
   ["POST", /^\/api\/collections\/[0-9a-f-]{36}\/peaks$/, addCollectionPeak],
   ["DELETE", /^\/api\/collections\/[0-9a-f-]{36}\/peaks\/[0-9a-f-]{36}$/, () => ({
     status: 204,
@@ -413,6 +437,7 @@ const routes = [
   [/^\/api\/profiles\/search/, profileSearch],
   [/^\/api\/profiles\/cards/, () => [followerCard]],
   [new RegExp(`^/api/profiles/by-slug/${fixtures.privateSlug}`), () => privateProfile],
+  [new RegExp(`^/api/profiles/by-slug/${fixtures.followerSlug}$`), () => followerProfile],
   [new RegExp(`^/api/ascents/by-user/${fixtures.privateUserId}`), () => notFound("Ascent.ProfileNotVisible")],
   [/^\/api\/profiles\/by-slug\/missing/, () => notFound("Profile.NotFound")],
   [/^\/api\/profiles\/by-slug\//, () => profile],

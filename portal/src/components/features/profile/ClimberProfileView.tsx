@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { FollowButton } from "@/components/features/social/FollowButton";
 import { FollowCounts } from "@/components/features/social/FollowCounts";
 import { FollowSignInLink } from "@/components/features/social/FollowSignInLink";
+import { ProfileActionsMenu } from "@/components/features/social/ProfileActionsMenu";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/Alert";
 import { Badge } from "@/components/ui/Badge";
 import { Skeleton } from "@/components/ui/Skeleton";
@@ -40,12 +41,19 @@ const FollowAction = ({
 
   return (
     <div className="flex flex-col items-center gap-2 md:items-end">
-      <FollowButton
-        userId={profile.userId}
-        displayName={profile.displayName}
-        visibility={profile.visibility}
-        relationship={summary.relationship}
-      />
+      <div className="flex items-start gap-2">
+        <FollowButton
+          userId={profile.userId}
+          displayName={profile.displayName}
+          visibility={profile.visibility}
+          relationship={summary.relationship}
+        />
+        <ProfileActionsMenu
+          userId={profile.userId}
+          displayName={profile.displayName}
+          relationship={summary.relationship}
+        />
+      </div>
       {summary.relationship === "FollowsYou" ? (
         <Badge variant="neutral">{t("followsYou")}</Badge>
       ) : null}

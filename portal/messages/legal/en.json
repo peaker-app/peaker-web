@@ -65,7 +65,7 @@
             "Account: email address, username and password, the latter always stored irreversibly hashed. Purpose: to create and maintain your account. Legal basis: performance of the contract (GDPR art. 6.1.b).",
             "Profile: display name, profile address, bio, country and profile picture, if you fill them in. Purpose: to show your climber profile. Legal basis: performance of the contract. Your display name, profile address, picture and follower and following counts are always public and appear in the climber search, even if your profile is private. With a private profile, your bio, country, stats, ascents and follower and following lists are only visible to you and your approved followers.",
             "Ascents: date, companions, route notes, conditions, visibility and photographs. Purpose: to record and display your ascents according to the visibility you choose. Legal basis: performance of the contract.",
-            "Social activity: who you follow, who follows you and the follow requests you send and receive, with their dates. Purpose: to provide the social features. Legal basis: performance of the contract. Your follower and following lists are visible to other users according to your profile's visibility; a request is only visible to the person who sends it and the person who receives it.",
+            "Social activity: who you follow, who follows you, the follow requests you send and receive, and who you have blocked, with their dates. Purpose: to provide the social features and let you cut off contact with another user. Legal basis: performance of the contract. Your follower and following lists are visible to other users according to your profile's visibility; a request is only visible to the person who sends it and the person who receives it. Only you can see your blocked list: the people you block aren't notified, although they stop seeing your profile while signed in.",
             "Security: we record failed sign-in attempts and email dispatches, but we store only a cryptographic digest of the identifier and the IP address, never their value. Purpose: to prevent abuse and brute force. Legal basis: legitimate interest (art. 6.1.f)."
           ]
         },
@@ -85,13 +85,13 @@
           "body": [
             "Your account and your content, for as long as the account is active.",
             "Security records, thirty days. Closed sessions, ninety days. Confirmation and recovery links already used or expired, thirty days.",
-            "When you close your account we delete your profile, your ascents, your photographs, your follows in both directions and your follow requests, and replace your email with an irreversible pseudonym. We keep that pseudonymised row indefinitely for one specific reason: to stop anyone else from signing up with your email or your username."
+            "When you close your account we delete your profile, your ascents, your photographs, your follows in both directions, your follow requests and the blocks you have made or received, and replace your email with an irreversible pseudonym. We keep that pseudonymised row indefinitely for one specific reason: to stop anyone else from signing up with your email or your username."
           ]
         },
         {
           "heading": "5. Your rights",
           "body": [
-            "You can access and download your data as a file from Account settings, including your social activity, correct it from your profile, and erase it by closing your account. You can also restrict who sees your content by marking your profile or each ascent as private, and remove any of your followers.",
+            "You can access and download your data as a file from Account settings, including your social activity, correct it from your profile, and erase it by closing your account. You can also restrict who sees your content by marking your profile or each ascent as private, and remove any of your followers or block any user.",
             "If you believe we are not handling your rights properly, you may complain to the Spanish Data Protection Agency (www.aepd.es)."
           ]
         },

@@ -59,6 +59,7 @@
     "profile": "Perfil",
     "publicProfile": "Perfil público",
     "account": "Cuenta",
+    "blocked": "Bloqueados",
     "signIn": "Entrar",
     "signUp": "Crear cuenta",
     "signOut": "Cerrar sesión",
@@ -695,6 +696,11 @@
       "PendingLimitReached": "Tienes demasiadas solicitudes pendientes. Espera a que te respondan o cancela alguna.",
       "NotFound": "Ya no sigues a este montañero.",
       "RequestNotFound": "Esta solicitud ya no existe."
+    },
+    "Block": {
+      "Self": "No puedes bloquearte a ti mismo.",
+      "AlreadyExists": "Ya has bloqueado a este montañero.",
+      "NotFound": "Ya no tienes bloqueado a este montañero."
     }
   },
   "ascentForm": {
@@ -953,6 +959,40 @@
         }
       },
       "cardsUnavailable": "No hemos podido cargar los nombres de las solicitudes."
+    },
+    "actions": {
+      "trigger": "Más acciones sobre {name}",
+      "block": {
+        "menuItem": "Bloquear",
+        "title": "¿Bloquear a {name}?",
+        "description": "Dejaréis de seguiros en los dos sentidos y, con la sesión iniciada, ninguno podrá ver el perfil ni las listas del otro. No recibirá ningún aviso. Puedes deshacerlo en Bloqueados.",
+        "action": "Bloquear",
+        "done": "Has bloqueado a {name}."
+      },
+      "removeFollower": {
+        "menuItem": "Retirar seguidor",
+        "title": "¿Retirar a {name} de tus seguidores?",
+        "description": "Dejará de seguirte sin recibir ningún aviso. Si tu perfil es público, podrá volver a seguirte.",
+        "action": "Retirar",
+        "done": "{name} ya no te sigue."
+      }
+    },
+    "blocked": {
+      "title": "Bloqueados",
+      "intro": "Quien está en esta lista no puede seguirte ni ver tu perfil con la sesión iniciada, y tú tampoco el suyo. No recibe ningún aviso.",
+      "since": "Bloqueado {when}",
+      "unblock": "Desbloquear",
+      "unblockLabel": "Desbloquear a {name}",
+      "confirm": {
+        "title": "¿Desbloquear a {name}?",
+        "description": "Volveréis a ver vuestros perfiles. El seguimiento que hubiera entre vosotros no se restaura: tendréis que volver a seguiros."
+      },
+      "unblocked": "Has desbloqueado a {name}.",
+      "empty": {
+        "title": "No has bloqueado a nadie",
+        "description": "Puedes bloquear a un montañero desde el menú «Más acciones» de su perfil."
+      },
+      "cardsUnavailable": "No hemos podido cargar los nombres de esta lista."
     }
   }
 }

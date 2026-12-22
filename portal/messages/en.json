@@ -59,6 +59,7 @@
     "profile": "Profile",
     "publicProfile": "Public profile",
     "account": "Account",
+    "blocked": "Blocked",
     "signIn": "Sign in",
     "signUp": "Create account",
     "signOut": "Sign out",
@@ -766,6 +767,11 @@
       "PendingLimitReached": "You have too many pending requests. Wait for answers or cancel some.",
       "NotFound": "You no longer follow this climber.",
       "RequestNotFound": "This request no longer exists."
+    },
+    "Block": {
+      "Self": "You can't block yourself.",
+      "AlreadyExists": "You've already blocked this climber.",
+      "NotFound": "You no longer have this climber blocked."
     }
   },
   "settings": {
@@ -953,6 +959,40 @@
         }
       },
       "cardsUnavailable": "We couldn't load the names of these requests."
+    },
+    "actions": {
+      "trigger": "More actions for {name}",
+      "block": {
+        "menuItem": "Block",
+        "title": "Block {name}?",
+        "description": "You'll both stop following each other, and while signed in neither of you will be able to see the other's profile or lists. They won't be notified. You can undo this in Blocked.",
+        "action": "Block",
+        "done": "You've blocked {name}."
+      },
+      "removeFollower": {
+        "menuItem": "Remove follower",
+        "title": "Remove {name} from your followers?",
+        "description": "They'll stop following you without being notified. If your profile is public, they can follow you again.",
+        "action": "Remove",
+        "done": "{name} no longer follows you."
+      }
+    },
+    "blocked": {
+      "title": "Blocked",
+      "intro": "People on this list can't follow you or see your profile while signed in, and you can't see theirs. They aren't notified.",
+      "since": "Blocked {when}",
+      "unblock": "Unblock",
+      "unblockLabel": "Unblock {name}",
+      "confirm": {
+        "title": "Unblock {name}?",
+        "description": "You'll be able to see each other's profiles again. Any follow between you isn't restored: you'll need to follow each other again."
+      },
+      "unblocked": "You've unblocked {name}.",
+      "empty": {
+        "title": "You haven't blocked anyone",
+        "description": "You can block a climber from the “More actions” menu on their profile."
+      },
+      "cardsUnavailable": "We couldn't load the names in this list."
     }
   }
 }
