@@ -692,7 +692,8 @@
     },
     "Social": {
       "UserNotFound": "Ce grimpeur n'existe pas ou n'est plus disponible.",
-      "AccountDeleted": "Votre compte a été supprimé."
+      "AccountDeleted": "Votre compte a été supprimé.",
+      "AscentNotFound": "Cette ascension n'existe pas ou n'est plus disponible."
     },
     "Follow": {
       "SelfFollow": "Vous ne pouvez pas suivre votre propre profil.",
@@ -705,6 +706,9 @@
       "Self": "Vous ne pouvez pas vous bloquer vous-même.",
       "AlreadyExists": "Vous avez déjà bloqué ce grimpeur.",
       "NotFound": "Ce grimpeur n'est plus bloqué."
+    },
+    "Kudo": {
+      "OwnAscent": "Vous ne pouvez pas vous féliciter vous-même."
     },
     "Feed": {
       "CursorInvalid": "Impossible de poursuivre le fil. Nous l'avons rechargé depuis le début.",
@@ -1001,6 +1005,23 @@
         "description": "Vous pouvez bloquer un grimpeur depuis le menu « Plus d'actions » de son profil."
       },
       "cardsUnavailable": "Impossible de charger les noms de cette liste."
+    },
+    "kudos": {
+      "action": "Bravo",
+      "toggleLabel": "Féliciter pour cette ascension",
+      "signIn": "Connectez-vous pour féliciter cette ascension",
+      "ownHint": "Vous ne pouvez pas vous féliciter vous-même",
+      "count": "{count, plural, =0 {Aucun bravo} one {# bravo} other {# bravos}}",
+      "listTitle": "Qui a félicité",
+      "listDescription": "Les grimpeurs qui ont félicité cette ascension, du plus récent au plus ancien.",
+      "empty": "Personne n'a encore félicité cette ascension.",
+      "hiddenAccount": "Compte Peaker"
+    },
+    "blockedProfile": {
+      "title": "Vous avez bloqué ce compte",
+      "description": "Vous ne voyez pas l'activité de {name} et {name} ne voit pas la vôtre.",
+      "unblock": "Débloquer",
+      "unblocked": "Vous avez débloqué {name}."
     }
   },
   "feed": {

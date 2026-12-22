@@ -74,6 +74,7 @@ export interface PublicProfileResponse {
   countryCode: string | null;
   visibility: Visibility;
   stats: ProfileStatsResponse | null;
+  blockedByViewer?: boolean;
 }
 
 export interface ProfileCardResponse {
@@ -137,6 +138,17 @@ export interface AscentFeedSummaryResponse {
   ascentDate: string;
   visibility: AscentVisibility;
   thumbnailUrl: string | null;
+}
+
+export interface KudoGiverResponse {
+  userId: string | null;
+  givenAtUtc: string;
+}
+
+export interface KudosResponse {
+  count: number;
+  hasKudoed: boolean;
+  users: PagedResponse<KudoGiverResponse>;
 }
 
 export interface BlockUserRequest {

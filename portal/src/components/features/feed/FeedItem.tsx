@@ -3,6 +3,7 @@ import { useFormatter, useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
 import { VisibilityBadge } from "@/components/features/ascents/VisibilityBadge";
 import { ProfileAvatar } from "@/components/features/profile/ProfileAvatar";
+import { KudosButton } from "@/components/features/social/KudosButton";
 import type { Locale } from "@/i18n/config";
 import { Link } from "@/i18n/navigation";
 import type { FeedEntry } from "@/lib/feed/feedPage";
@@ -71,6 +72,11 @@ export const FeedItem = ({ entry }: { entry: FeedEntry }) => {
           {date ? format.dateTime(date, { dateStyle: "long" }) : item.ascentDate}
         </p>
         <AuthorLine entry={entry} name={name} />
+        <KudosButton
+          ascentId={item.ascentId}
+          initial={{ count: item.kudosCount, hasKudoed: item.hasKudoed }}
+          mode="member"
+        />
       </div>
       {item.visibility === "Public" ? null : <VisibilityBadge value={item.visibility} />}
     </article>

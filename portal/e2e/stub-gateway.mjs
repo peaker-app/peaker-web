@@ -258,6 +258,35 @@ const ascentSummaries = (url) =>
       thumbnailUrl: null,
     }));
 
+const ascentKudos = (url) => {
+  const ascentId = url.pathname.split("/")[4];
+  const items =
+    ascentId === fixtures.ascentId
+      ? [
+          { userId: fixtures.followerId, givenAtUtc: "2026-12-22T09:00:00Z" },
+          { userId: null, givenAtUtc: "2026-12-21T09:00:00Z" },
+        ]
+      : [];
+
+  return {
+    count: items.length,
+    hasKudoed: false,
+    users: { items, page: 1, size: 20, totalCount: items.length, totalPages: items.length === 0 ? 0 : 1 },
+  };
+};
+
+const blockedProfile = (url, request) => ({
+  userId: fixtures.blockedUserId,
+  displayName: fixtures.blockedName,
+  slug: fixtures.blockedSlug,
+  bio: null,
+  avatarUrl: null,
+  countryCode: null,
+  visibility: "Public",
+  stats: null,
+  blockedByViewer: isSignedIn(request),
+});
+
 const notFound = (title) => ({ status: 404, body: { title } });
 const problem = (status, title) => ({ status, body: { title } });
 
@@ -411,6 +440,10 @@ const methodRoutes = [
   ["GET", /^\/api\/social\/me\/export$/, () => ({ userId: fixtures.userId })],
   ["GET", /^\/api\/social\/blocks$/, () => paged([blockItem], 20)],
   ["GET", /^\/api\/social\/feed$/, socialFeed],
+  ["GET", /^\/api\/social\/ascents\/[0-9a-f-]{36}\/kudos$/, ascentKudos],
+  ["PUT", /^\/api\/social\/ascents\/[0-9a-f-]{36}\/kudos$/, noContent],
+  ["DELETE", /^\/api\/social\/ascents\/[0-9a-f-]{36}\/kudos$/, noContent],
+  ["GET", new RegExp(`^/api/profiles/by-slug/${fixtures.blockedSlug}$`), blockedProfile],
   ["GET", /^\/api\/ascents\/summaries$/, ascentSummaries],
   ["GET", new RegExp(`^/api/ascents/${fixtures.followersOnlyAscentId}$`), followersOnlyAscentFor],
   ["POST", /^\/api\/social\/blocks$/, block],

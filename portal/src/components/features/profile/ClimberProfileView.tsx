@@ -1,6 +1,7 @@
 import { LockIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Suspense } from "react";
+import { BlockedProfileNotice } from "@/components/features/social/BlockedProfileNotice";
 import { FollowButton } from "@/components/features/social/FollowButton";
 import { FollowCounts } from "@/components/features/social/FollowCounts";
 import { FollowSignInLink } from "@/components/features/social/FollowSignInLink";
@@ -114,6 +115,15 @@ const FullProfileSections = ({
 
 export const ClimberProfileView = (props: ClimberProfileViewProps) => {
   const { profile, summary, audience } = props;
+
+  if (profile.blockedByViewer) {
+    return (
+      <div className="mx-auto flex w-full max-w-4xl flex-col gap-6 px-4 py-8">
+        <ProfileHeader profile={profile} />
+        <BlockedProfileNotice userId={profile.userId} displayName={profile.displayName} />
+      </div>
+    );
+  }
 
   return (
     <div className="mx-auto flex w-full max-w-4xl flex-col gap-6 px-4 py-8">

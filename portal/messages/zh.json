@@ -692,7 +692,8 @@
     },
     "Social": {
       "UserNotFound": "该登山者不存在或已不可用。",
-      "AccountDeleted": "你的账户已注销。"
+      "AccountDeleted": "你的账户已注销。",
+      "AscentNotFound": "这次登顶不存在或已不可用。"
     },
     "Follow": {
       "SelfFollow": "你不能关注自己的主页。",
@@ -705,6 +706,9 @@
       "Self": "你不能屏蔽自己。",
       "AlreadyExists": "你已屏蔽该登山者。",
       "NotFound": "你已不再屏蔽该登山者。"
+    },
+    "Kudo": {
+      "OwnAscent": "不能给自己点赞。"
     },
     "Feed": {
       "CursorInvalid": "无法继续加载动态，已从头重新加载。",
@@ -1001,6 +1005,23 @@
         "description": "你可以在登山者主页的“更多操作”菜单中屏蔽对方。"
       },
       "cardsUnavailable": "无法加载此列表中的名称。"
+    },
+    "kudos": {
+      "action": "点赞",
+      "toggleLabel": "为这次登顶点赞",
+      "signIn": "登录后为这次登顶点赞",
+      "ownHint": "不能给自己点赞",
+      "count": "{count, plural, =0 {暂无点赞} other {# 个赞}}",
+      "listTitle": "谁点了赞",
+      "listDescription": "为这次登顶点赞的登山者，按时间从新到旧排列。",
+      "empty": "还没有人为这次登顶点赞。",
+      "hiddenAccount": "Peaker 账户"
+    },
+    "blockedProfile": {
+      "title": "你已屏蔽此账户",
+      "description": "你看不到 {name} 的动态，{name} 也看不到你的。",
+      "unblock": "取消屏蔽",
+      "unblocked": "你已取消屏蔽 {name}。"
     }
   },
   "feed": {

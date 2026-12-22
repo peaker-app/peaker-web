@@ -60,7 +60,7 @@ export const BlockedUserRow = ({ item, card, onUnblock }: BlockedUserRowProps) =
   );
 
   return card ? (
-    <ProfileCard card={card} linked={false} meta={meta} actions={actions} />
+    <ProfileCard card={card} meta={meta} actions={actions} />
   ) : (
     <ProfileCardFallback meta={meta} actions={actions} />
   );

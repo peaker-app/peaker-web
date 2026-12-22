@@ -121,7 +121,7 @@ test.describe("SC-32 · solicitudes", () => {
 });
 
 test.describe("SC-05 · acciones del perfil ajeno", () => {
-  test("bloquear explica el efecto y lleva a la lista de bloqueados", async ({ page }) => {
+  test("bloquear explica el efecto y se queda en el perfil", async ({ page }) => {
     await signIn(page);
     await page.goto(`/en/climbers/${fixtures.privateSlug}`);
 
@@ -133,8 +133,8 @@ test.describe("SC-05 · acciones del perfil ajeno", () => {
     await expect(dialog).toContainText("neither of you will be able to see");
     await dialog.getByRole("button", { name: "Block" }).click();
 
-    await expect(page).toHaveURL(/\/en\/dashboard\/settings\/blocked$/);
     await expect(page.getByText(`You've blocked ${fixtures.privateClimberName}.`)).toBeVisible();
+    await expect(page).toHaveURL(new RegExp(`/en/climbers/${fixtures.privateSlug}$`));
   });
 
   test("a quien te sigue se le puede retirar desde el menu", async ({ page }) => {
@@ -163,8 +163,10 @@ test.describe("SC-34 · bloqueados", () => {
     await page.goto("/en/dashboard/settings/blocked");
 
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Blocked");
-    await expect(page.getByText(fixtures.followerName)).toBeVisible();
-    await expect(page.getByRole("link", { name: fixtures.followerName })).toHaveCount(0);
+    await expect(page.getByRole("link", { name: fixtures.followerName })).toHaveAttribute(
+      "href",
+      `/en/climbers/${fixtures.followerSlug}`,
+    );
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
 
     await page.getByRole("button", { name: `Unblock ${fixtures.followerName}` }).click();

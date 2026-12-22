@@ -25,7 +25,7 @@ export const legalEntity: LegalEntity = {
 
 export const termsVersion = "2026-08-11";
 
-export const lastUpdated = "2026-12-22";
+export const lastUpdated = "2026-12-23";
 
 export const authoritativeLocale = "es";
 

@@ -11,8 +11,10 @@ import {
   isNotFound,
   type ClimberAudience,
 } from "@/lib/social/climberProfile";
+import type { KudoSummary } from "@/lib/social/kudos";
 import type {
   AscentResponse,
+  KudosResponse,
   PeakDetailResponse,
   PublicProfileResponse,
 } from "@/types/api";
@@ -21,6 +23,7 @@ export interface PublicAscentData {
   ascent: AscentResponse;
   author: PublicProfileResponse | undefined;
   peak: PeakDetailResponse | undefined;
+  kudos: KudoSummary | null;
 }
 
 export const loadPublicAscent = async (
@@ -62,6 +65,22 @@ const loadAscentPeak = async (id: string): Promise<PeakDetailResponse | undefine
   }
 };
 
+export const loadKudoSummary = async (
+  ascentId: string,
+  audience: ClimberAudience,
+): Promise<KudoSummary | null> => {
+  try {
+    const kudos = await serverFetch<KudosResponse>(
+      `${endpoints.social.kudos(ascentId)}?page=1&size=1`,
+      fetchOptionsFor(audience),
+    );
+
+    return { count: kudos.count, hasKudoed: kudos.hasKudoed };
+  } catch {
+    return null;
+  }
+};
+
 export const loadPublicAscentData = async (
   id: string,
   audience: ClimberAudience,
@@ -72,12 +91,13 @@ export const loadPublicAscentData = async (
     return undefined;
   }
 
-  const [author, peak] = await Promise.all([
+  const [author, peak, kudos] = await Promise.all([
     loadAscentAuthor(ascent.userId, audience),
     loadAscentPeak(ascent.peakId),
+    loadKudoSummary(ascent.id, audience),
   ]);
 
-  return { ascent, author, peak };
+  return { ascent, author, peak, kudos };
 };
 
 export const publicAscentMetadata = async (

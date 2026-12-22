@@ -5,6 +5,7 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/Alert";
 import { Button } from "@/components/ui/Button";
 import { ConditionsSummary } from "@/components/features/ascents/ConditionsSummary";
 import { PhotoManager } from "@/components/features/ascents/PhotoManager";
+import { KudosButton } from "@/components/features/social/KudosButton";
 import { VisibilityBadge } from "@/components/features/ascents/VisibilityBadge";
 import {
   PeakLinkCard,
@@ -16,6 +17,7 @@ import { Link } from "@/i18n/navigation";
 import { ApiError } from "@/lib/api/client";
 import { endpoints } from "@/lib/api/endpoints";
 import { serverFetch } from "@/lib/api/server";
+import { loadKudoSummary } from "@/lib/ascents/publicAscent";
 import { formatAltitude, parseDateOnly } from "@/lib/format";
 import { noIndex } from "@/lib/seo";
 import type { AscentResponse, PeakDetailResponse } from "@/types/api";
@@ -76,7 +78,7 @@ export default async function AscentDetailPage({
     notFound();
   }
 
-  const peak = await loadPeak(ascent.peakId);
+  const [peak, kudos] = await Promise.all([loadPeak(ascent.peakId), loadKudoSummary(ascent.id, "viewer")]);
   const pendingPhotos = failedCount((await searchParams).photosFailed);
   const t = await getTranslations("ascents.detail");
   const nav = await getTranslations("nav");
@@ -129,6 +131,8 @@ export default async function AscentDetailPage({
           </div>
         </Alert>
       ) : null}
+
+      {kudos ? <KudosButton ascentId={ascent.id} initial={kudos} mode="own" /> : null}
 
       <PhotoManager
         ascentId={ascent.id}

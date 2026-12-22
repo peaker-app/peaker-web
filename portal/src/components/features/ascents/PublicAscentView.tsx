@@ -9,12 +9,15 @@ import {
 import { Breadcrumb } from "@/components/layout/Breadcrumb";
 import type { Locale } from "@/i18n/config";
 import { Link } from "@/i18n/navigation";
+import { KudosButton } from "@/components/features/social/KudosButton";
 import type { PublicAscentData } from "@/lib/ascents/publicAscent";
+import type { KudoMode } from "@/lib/social/kudos";
 import { formatAltitude, parseDateOnly } from "@/lib/format";
 import type { AscentResponse } from "@/types/api";
 
 interface PublicAscentViewProps extends PublicAscentData {
   locale: Locale;
+  kudoMode: KudoMode;
 }
 
 const AscentNotesColumn = async ({ ascent }: { ascent: AscentResponse }) => {
@@ -47,7 +50,7 @@ const AscentNotesColumn = async ({ ascent }: { ascent: AscentResponse }) => {
   );
 };
 
-export const PublicAscentView = async ({ ascent, author, peak, locale }: PublicAscentViewProps) => {
+export const PublicAscentView = async ({ ascent, author, peak, kudos, locale, kudoMode }: PublicAscentViewProps) => {
   const t = await getTranslations("ascents.public");
   const header = await getTranslations("ascents.header");
   const units = await getTranslations("units");
@@ -77,6 +80,15 @@ export const PublicAscentView = async ({ ascent, author, peak, locale }: PublicA
       </header>
 
       <PhotoGallery photos={ascent.photos} peakName={ascent.peakName} />
+
+      {kudos ? (
+        <KudosButton
+          ascentId={ascent.id}
+          initial={kudos}
+          mode={kudoMode}
+          signInNext={`/ascents/${ascent.id}`}
+        />
+      ) : null}
 
       <div className="grid gap-6 md:grid-cols-2">
         <AscentNotesColumn ascent={ascent} />
