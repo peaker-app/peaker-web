@@ -140,7 +140,13 @@
     },
     "featured": {
       "heading": "Sommets à découvrir",
-      "seeAll": "Voir tout le catalogue"
+      "seeAll": "Voir tout le catalogue",
+      "nearbyHeading": "Sommets à découvrir près de chez vous",
+      "useMyArea": "Voir ceux de ma région",
+      "locating": "Localisation en cours…",
+      "locationUnavailable": "Impossible d'obtenir votre position ; nous conservons cette sélection.",
+      "nearbyEmpty": "Aucun sommet près de chez vous ; nous conservons cette sélection.",
+      "nearbyFailed": "Impossible de charger les sommets de votre région. Réessayez plus tard."
     },
     "cta": {
       "heading": "Prêt pour votre prochain sommet ?",

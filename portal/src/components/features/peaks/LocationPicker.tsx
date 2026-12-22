@@ -6,46 +6,28 @@ import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { Label } from "@/components/ui/Label";
+import { useCurrentPosition, type Origin } from "@/hooks/useCurrentPosition";
 import { isLatitude, isLongitude } from "@/lib/map";
 
-export interface Origin {
-  latitude: number;
-  longitude: number;
-}
+export type { Origin } from "@/hooks/useCurrentPosition";
 
 export interface LocationPickerProps {
   origin?: Origin;
   onChange: (origin: Origin) => void;
 }
 
-type LocateStatus = "idle" | "locating" | "denied" | "unsupported" | "located";
-
 export const LocationPicker = ({ origin, onChange }: LocationPickerProps) => {
   const t = useTranslations("peaks.nearby");
-  const [status, setStatus] = useState<LocateStatus>("idle");
+  const { status, locate: requestPosition } = useCurrentPosition();
   const [latitude, setLatitude] = useState(origin?.latitude.toString() ?? "");
   const [longitude, setLongitude] = useState(origin?.longitude.toString() ?? "");
 
-  const locate = () => {
-    if (!navigator.geolocation) {
-      setStatus("unsupported");
-      return;
-    }
-
-    setStatus("locating");
-    navigator.geolocation.getCurrentPosition(
-      (position) => {
-        setStatus("located");
-        setLatitude(position.coords.latitude.toString());
-        setLongitude(position.coords.longitude.toString());
-        onChange({
-          latitude: position.coords.latitude,
-          longitude: position.coords.longitude,
-        });
-      },
-      () => setStatus("denied"),
-    );
-  };
+  const locate = () =>
+    requestPosition((located) => {
+      setLatitude(located.latitude.toString());
+      setLongitude(located.longitude.toString());
+      onChange(located);
+    });
 
   const manualLatitude = Number(latitude);
   const manualLongitude = Number(longitude);

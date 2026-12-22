@@ -140,7 +140,13 @@
     },
     "featured": {
       "heading": "Featured peaks",
-      "seeAll": "See the whole catalogue"
+      "seeAll": "See the whole catalogue",
+      "nearbyHeading": "Featured peaks in your area",
+      "useMyArea": "Show peaks in my area",
+      "locating": "Finding your location…",
+      "locationUnavailable": "We couldn't get your location, so we're keeping this selection.",
+      "nearbyEmpty": "There are no peaks near you, so we're keeping this selection.",
+      "nearbyFailed": "We couldn't load the peaks in your area. Please try again later."
     },
     "cta": {
       "heading": "Ready for your next summit?",
