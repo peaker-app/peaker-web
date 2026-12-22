@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  dashboardPath,
+  memberHomePath,
   resolveNextPath,
   sanitizeNextPath,
   stripLocalePrefix,
@@ -63,10 +63,10 @@ describe("resolveNextPath", () => {
   });
 
   it("resolveNextPath_openRedirect_fallsBackToTheDashboard", () => {
-    expect(resolveNextPath("//evil.com", "en")).toBe(dashboardPath);
+    expect(resolveNextPath("//evil.com", "en")).toBe(memberHomePath);
   });
 
   it("resolveNextPath_noDestination_fallsBackToTheDashboard", () => {
-    expect(resolveNextPath(undefined, "en")).toBe(dashboardPath);
+    expect(resolveNextPath(undefined, "en")).toBe(memberHomePath);
   });
 });

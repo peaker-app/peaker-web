@@ -56,12 +56,13 @@ afterEach(() => {
 });
 
 describe("Sidebar", () => {
-  it("sidebar_withoutAProfileYet_listsTheSevenSections", async () => {
+  it("sidebar_withoutAProfileYet_listsTheEightSections", async () => {
     pathname.mockReturnValue("/dashboard");
     render(<Sidebar />, { wrapper: Wrapper });
 
     await waitFor(() => expect(apiFetch).toHaveBeenCalledWith("profiles/me"));
     expect(screen.getAllByRole("link").map((link) => link.textContent)).toEqual([
+      "Feed",
       "My activity",
       "My ascents",
       "Collections",
@@ -81,6 +82,7 @@ describe("Sidebar", () => {
       expect(
         screen.getAllByRole("link").map((link) => link.textContent),
       ).toEqual([
+        "Feed",
         "My activity",
         "My ascents",
         "Collections",
@@ -163,6 +165,14 @@ describe("Sidebar", () => {
     expect(screen.getByRole("link", { name: "Account" })).not.toHaveAttribute(
       "aria-current",
     );
+  });
+
+  it.each(["/", "/dashboard/feed"])("sidebar_feedOrTheHome_%s_marksFeedAsCurrent", (path) => {
+    pathname.mockReturnValue(path);
+    render(<Sidebar />, { wrapper: Wrapper });
+
+    expect(screen.getByRole("link", { name: "Feed" })).toHaveAttribute("aria-current", "page");
+    expect(screen.getByRole("link", { name: "My activity" })).not.toHaveAttribute("aria-current");
   });
 
   it("sidebar_navigation_hasAnAccessibleName", () => {

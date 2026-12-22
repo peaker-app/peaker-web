@@ -3,7 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Alert, AlertDescription } from "@/components/ui/Alert";
 import { LoginForm } from "@/components/features/auth/LoginForm";
 import { redirect } from "@/i18n/navigation";
-import { dashboardPath, sanitizeNextPath } from "@/lib/auth/nextPath";
+import { memberHomePath, sanitizeNextPath } from "@/lib/auth/nextPath";
 import { getSession } from "@/lib/auth/session";
 import { noIndex } from "@/lib/seo";
 
@@ -32,7 +32,7 @@ export default async function LoginPage({
   setRequestLocale(locale);
 
   if (await getSession()) {
-    redirect({ href: dashboardPath, locale });
+    redirect({ href: memberHomePath, locale });
   }
 
   const query = await searchParams;

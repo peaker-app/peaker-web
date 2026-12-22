@@ -47,6 +47,7 @@
   },
   "nav": {
     "label": "Main navigation",
+    "feed": "Feed",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "home": "Home",
@@ -735,7 +736,8 @@
       "ProfileNotVisible": "We couldn't find this ascent.",
       "PhotoUploadFailed": "We couldn't save the image. Try again.",
       "PeakCatalogUnavailable": "The peak catalogue isn't responding. Try again in a moment.",
-      "ProfileDirectoryUnavailable": "The profile service isn't responding. Try again in a moment."
+      "ProfileDirectoryUnavailable": "The profile service isn't responding. Try again in a moment.",
+      "SummaryTooManyIds": "You can request at most 100 ascents at once."
     },
     "Collection": {
       "NameRequired": "Enter a name for the collection.",
@@ -774,6 +776,10 @@
       "Self": "You can't block yourself.",
       "AlreadyExists": "You've already blocked this climber.",
       "NotFound": "You no longer have this climber blocked."
+    },
+    "Feed": {
+      "CursorInvalid": "The feed couldn't continue. We've reloaded it from the start.",
+      "SizeOutOfRange": "The feed allows between 1 and 50 entries per page."
     }
   },
   "settings": {
@@ -995,6 +1001,22 @@
         "description": "You can block a climber from the “More actions” menu on their profile."
       },
       "cardsUnavailable": "We couldn't load the names in this list."
+    }
+  },
+  "feed": {
+    "title": "Feed",
+    "intro": "Ascents by the people you follow, newest first.",
+    "loadMore": "Load more",
+    "loadingMore": "Loading…",
+    "loaded": "{count, plural, =0 {No new entries} one {# new entry} other {# new entries}}",
+    "item": {
+      "title": "{name} climbed {peak}",
+      "thumbnailAlt": "Photo of {name}'s ascent of {peak}"
+    },
+    "empty": {
+      "title": "Your feed is empty",
+      "description": "Follow other climbers to see their ascents here.",
+      "action": "Find climbers"
     }
   }
 }

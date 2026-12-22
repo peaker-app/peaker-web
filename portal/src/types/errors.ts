@@ -62,6 +62,7 @@ export const ascentErrorCodes = [
   "Ascent.PhotoUploadFailed",
   "Ascent.PeakCatalogUnavailable",
   "Ascent.ProfileDirectoryUnavailable",
+  "Ascent.SummaryTooManyIds",
 ] as const;
 
 export const collectionErrorCodes = [
@@ -94,6 +95,8 @@ export const socialErrorCodes = [
   "Block.Self",
   "Block.AlreadyExists",
   "Block.NotFound",
+  "Feed.CursorInvalid",
+  "Feed.SizeOutOfRange",
 ] as const;
 
 export const paginationErrorCodes = [

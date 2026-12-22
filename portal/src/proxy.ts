@@ -77,21 +77,34 @@ const redirectToLogin = (request: NextRequest): NextResponse => {
   return NextResponse.redirect(target);
 };
 
+const homePattern = new RegExp(`^/(${locales.join("|")})/?$`);
 const climberProfilePattern = /^\/([^/]+)\/climbers\/([^/]+)\/?$/;
 const climberListPattern = /^\/[^/]+\/climbers\/[^/]+\/(followers|following)\/?$/;
 const publicAscentPattern = /^\/([^/]+)\/ascents\/([^/]+)\/?$/;
 
-const viewerRoutes = [
-  { pattern: climberProfilePattern, segment: "climbers" },
-  { pattern: publicAscentPattern, segment: "ascents" },
-] as const;
+interface ViewerRoute {
+  pattern: RegExp;
+  target: (match: RegExpExecArray) => string;
+}
+
+const viewerRoutes: readonly ViewerRoute[] = [
+  { pattern: homePattern, target: ([, locale]) => `/${locale}/dashboard/feed` },
+  {
+    pattern: climberProfilePattern,
+    target: ([, locale, slug]) => `/${locale}/viewer/climbers/${slug}`,
+  },
+  {
+    pattern: publicAscentPattern,
+    target: ([, locale, id]) => `/${locale}/viewer/ascents/${id}`,
+  },
+];
 
 const viewerPathFor = (pathname: string): string | undefined => {
-  for (const { pattern, segment } of viewerRoutes) {
+  for (const { pattern, target } of viewerRoutes) {
     const match = pattern.exec(pathname);
 
     if (match) {
-      return `/${match[1]}/viewer/${segment}/${match[2]}`;
+      return target(match);
     }
   }
 

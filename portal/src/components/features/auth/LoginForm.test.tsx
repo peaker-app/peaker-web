@@ -71,13 +71,13 @@ describe("LoginForm", () => {
     });
   });
 
-  it("loginForm_success_navigatesToTheDashboardByDefault", async () => {
+  it("loginForm_success_navigatesHomeWhereTheFeedIsByDefault", async () => {
     respondWith(204);
     render(<LoginForm />, { wrapper: IntlWrapper });
 
     await signIn();
 
-    await waitFor(() => expect(replace).toHaveBeenCalledWith("/dashboard"));
+    await waitFor(() => expect(replace).toHaveBeenCalledWith("/"));
   });
 
   it("loginForm_success_dropsTheUnconfirmedMarkOfWhoeverUsedTheBrowserBefore", async () => {

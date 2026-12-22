@@ -6,6 +6,7 @@ import {
   InboxIcon,
   ListChecksIcon,
   MountainIcon,
+  NewspaperIcon,
   SettingsIcon,
   UserIcon,
   UserRoundSearchIcon,
@@ -28,6 +29,7 @@ import type {
 interface SidebarItem {
   href: string;
   labelKey:
+    | "feed"
     | "dashboard"
     | "myAscents"
     | "collections"
@@ -39,7 +41,10 @@ interface SidebarItem {
   Icon: ComponentType<{ className?: string }>;
 }
 
+const feedHref = "/dashboard/feed";
+
 const sections = (publicProfileHref?: string): readonly SidebarItem[] => [
+  { href: feedHref, labelKey: "feed", Icon: NewspaperIcon },
   { href: "/dashboard", labelKey: "dashboard", Icon: ActivityIcon },
   { href: "/dashboard/ascents", labelKey: "myAscents", Icon: MountainIcon },
   {
@@ -74,8 +79,13 @@ const sections = (publicProfileHref?: string): readonly SidebarItem[] => [
   },
 ];
 
-const isActive = (pathname: string, href: string): boolean =>
-  href === "/dashboard" ? pathname === href : pathname.startsWith(href);
+const isActive = (pathname: string, href: string): boolean => {
+  if (href === feedHref) {
+    return pathname === "/" || pathname.startsWith(feedHref);
+  }
+
+  return href === "/dashboard" ? pathname === href : pathname.startsWith(href);
+};
 
 const usePublicProfileHref = (): string | undefined => {
   const { data } = useQuery({

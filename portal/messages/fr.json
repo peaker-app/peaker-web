@@ -47,6 +47,7 @@
   },
   "nav": {
     "label": "Navigation principale",
+    "feed": "Fil",
     "openMenu": "Ouvrir le menu",
     "closeMenu": "Fermer le menu",
     "home": "Accueil",
@@ -664,7 +665,8 @@
       "ProfileNotVisible": "Nous n'avons pas trouvé cette ascension.",
       "PhotoUploadFailed": "Nous n'avons pas pu enregistrer l'image. Réessayez.",
       "PeakCatalogUnavailable": "Le catalogue des sommets ne répond pas. Réessayez dans un instant.",
-      "ProfileDirectoryUnavailable": "Le service des profils ne répond pas. Réessayez dans un instant."
+      "ProfileDirectoryUnavailable": "Le service des profils ne répond pas. Réessayez dans un instant.",
+      "SummaryTooManyIds": "Vous pouvez demander au maximum 100 ascensions à la fois."
     },
     "Collection": {
       "NameRequired": "Saisissez un nom pour la collection.",
@@ -703,6 +705,10 @@
       "Self": "Vous ne pouvez pas vous bloquer vous-même.",
       "AlreadyExists": "Vous avez déjà bloqué ce grimpeur.",
       "NotFound": "Ce grimpeur n'est plus bloqué."
+    },
+    "Feed": {
+      "CursorInvalid": "Impossible de poursuivre le fil. Nous l'avons rechargé depuis le début.",
+      "SizeOutOfRange": "Le fil accepte entre 1 et 50 entrées par page."
     }
   },
   "ascentForm": {
@@ -995,6 +1001,22 @@
         "description": "Vous pouvez bloquer un grimpeur depuis le menu « Plus d'actions » de son profil."
       },
       "cardsUnavailable": "Impossible de charger les noms de cette liste."
+    }
+  },
+  "feed": {
+    "title": "Fil",
+    "intro": "Les ascensions des personnes que vous suivez, de la plus récente à la plus ancienne.",
+    "loadMore": "Charger plus",
+    "loadingMore": "Chargement…",
+    "loaded": "{count, plural, =0 {Aucune nouvelle entrée} one {# nouvelle entrée} other {# nouvelles entrées}}",
+    "item": {
+      "title": "{name} a gravi {peak}",
+      "thumbnailAlt": "Photo de l'ascension de {peak} par {name}"
+    },
+    "empty": {
+      "title": "Votre fil est vide",
+      "description": "Suivez d'autres grimpeurs pour voir leurs ascensions ici.",
+      "action": "Trouver des grimpeurs"
     }
   }
 }

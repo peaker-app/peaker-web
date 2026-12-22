@@ -18,6 +18,8 @@ export const sanitizeNextPath = (
 
 export const dashboardPath = "/dashboard";
 
+export const memberHomePath = "/";
+
 export const stripLocalePrefix = (path: string, locale: string): string => {
   const prefix = `/${locale}`;
 
@@ -34,5 +36,5 @@ export const resolveNextPath = (
 ): string => {
   const safe = sanitizeNextPath(value);
 
-  return safe ? stripLocalePrefix(safe, locale) : dashboardPath;
+  return safe ? stripLocalePrefix(safe, locale) : memberHomePath;
 };
