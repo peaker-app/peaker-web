@@ -56,7 +56,7 @@ afterEach(() => {
 });
 
 describe("Sidebar", () => {
-  it("sidebar_withoutAProfileYet_listsTheSixSections", async () => {
+  it("sidebar_withoutAProfileYet_listsTheSevenSections", async () => {
     pathname.mockReturnValue("/dashboard");
     render(<Sidebar />, { wrapper: Wrapper });
 
@@ -68,6 +68,7 @@ describe("Sidebar", () => {
       "Requests",
       "Profile",
       "Account",
+      "Blocked",
     ]);
   });
 
@@ -87,6 +88,7 @@ describe("Sidebar", () => {
         "Profile",
         "Public profile",
         "Account",
+        "Blocked",
       ]),
     );
     expect(
@@ -142,6 +144,23 @@ describe("Sidebar", () => {
       "page",
     );
     expect(screen.getByRole("link", { name: "Profile" })).not.toHaveAttribute(
+      "aria-current",
+    );
+  });
+
+  it("sidebar_blockedRoute_marksOnlyBlockedAsCurrent", () => {
+    pathname.mockReturnValue("/dashboard/settings/blocked");
+    render(<Sidebar />, { wrapper: Wrapper });
+
+    expect(screen.getByRole("link", { name: "Blocked" })).toHaveAttribute(
+      "href",
+      "/dashboard/settings/blocked",
+    );
+    expect(screen.getByRole("link", { name: "Blocked" })).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
+    expect(screen.getByRole("link", { name: "Account" })).not.toHaveAttribute(
       "aria-current",
     );
   });

@@ -119,3 +119,60 @@ test.describe("SC-32 · solicitudes", () => {
     await expect(page.getByText("You have no sent requests")).toBeVisible();
   });
 });
+
+test.describe("SC-05 · acciones del perfil ajeno", () => {
+  test("bloquear explica el efecto y lleva a la lista de bloqueados", async ({ page }) => {
+    await signIn(page);
+    await page.goto(`/en/climbers/${fixtures.privateSlug}`);
+
+    await page
+      .getByRole("button", { name: `More actions for ${fixtures.privateClimberName}` })
+      .click();
+    await page.getByRole("button", { name: "Block", exact: true }).click();
+    const dialog = page.getByRole("alertdialog");
+    await expect(dialog).toContainText("neither of you will be able to see");
+    await dialog.getByRole("button", { name: "Block" }).click();
+
+    await expect(page).toHaveURL(/\/en\/dashboard\/settings\/blocked$/);
+    await expect(page.getByText(`You've blocked ${fixtures.privateClimberName}.`)).toBeVisible();
+  });
+
+  test("a quien te sigue se le puede retirar desde el menu", async ({ page }) => {
+    await signIn(page);
+    await page.goto(`/en/climbers/${fixtures.followerSlug}`);
+
+    await expect(page.getByText("Follows you")).toBeVisible();
+    await page.getByRole("button", { name: `More actions for ${fixtures.followerName}` }).click();
+    await page.getByRole("button", { name: "Remove follower" }).click();
+    await page.getByRole("alertdialog").getByRole("button", { name: "Remove" }).click();
+
+    await expect(page.getByText(`${fixtures.followerName} no longer follows you.`)).toBeVisible();
+  });
+
+  test("un visitante no ve el menu de acciones", async ({ page }) => {
+    await page.goto(`/en/climbers/${fixtures.followerSlug}`);
+
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(fixtures.followerName);
+    await expect(page.getByRole("button", { name: /More actions/ })).toHaveCount(0);
+  });
+});
+
+test.describe("SC-34 · bloqueados", () => {
+  test("desbloquear pide confirmacion, quita la fila y lo anuncia", async ({ page }) => {
+    await signIn(page);
+    await page.goto("/en/dashboard/settings/blocked");
+
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Blocked");
+    await expect(page.getByText(fixtures.followerName)).toBeVisible();
+    await expect(page.getByRole("link", { name: fixtures.followerName })).toHaveCount(0);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+
+    await page.getByRole("button", { name: `Unblock ${fixtures.followerName}` }).click();
+    await page.getByRole("alertdialog").getByRole("button", { name: "Unblock" }).click();
+
+    await expect(
+      page.getByRole("status").filter({ hasText: `You've unblocked ${fixtures.followerName}.` }),
+    ).toBeVisible();
+    await expect(page.getByRole("button", { name: `Unblock ${fixtures.followerName}` })).toHaveCount(0);
+  });
+});

@@ -59,6 +59,7 @@
     "profile": "Profil",
     "publicProfile": "Profil public",
     "account": "Compte",
+    "blocked": "Bloqués",
     "signIn": "Se connecter",
     "signUp": "Créer un compte",
     "signOut": "Se déconnecter",
@@ -695,6 +696,11 @@
       "PendingLimitReached": "Vous avez trop de demandes en attente. Attendez les réponses ou annulez-en.",
       "NotFound": "Vous ne suivez plus ce grimpeur.",
       "RequestNotFound": "Cette demande n'existe plus."
+    },
+    "Block": {
+      "Self": "Vous ne pouvez pas vous bloquer vous-même.",
+      "AlreadyExists": "Vous avez déjà bloqué ce grimpeur.",
+      "NotFound": "Ce grimpeur n'est plus bloqué."
     }
   },
   "ascentForm": {
@@ -953,6 +959,40 @@
         }
       },
       "cardsUnavailable": "Nous n'avons pas pu charger les noms de ces demandes."
+    },
+    "actions": {
+      "trigger": "Plus d'actions pour {name}",
+      "block": {
+        "menuItem": "Bloquer",
+        "title": "Bloquer {name} ?",
+        "description": "Vous cesserez de vous suivre mutuellement et, une fois connectés, aucun de vous ne pourra voir le profil ni les listes de l'autre. Cette personne ne sera pas prévenue. Vous pourrez annuler depuis Bloqués.",
+        "action": "Bloquer",
+        "done": "Vous avez bloqué {name}."
+      },
+      "removeFollower": {
+        "menuItem": "Retirer l'abonné",
+        "title": "Retirer {name} de vos abonnés ?",
+        "description": "Cette personne cessera de vous suivre sans être prévenue. Si votre profil est public, elle pourra vous suivre à nouveau.",
+        "action": "Retirer",
+        "done": "{name} ne vous suit plus."
+      }
+    },
+    "blocked": {
+      "title": "Bloqués",
+      "intro": "Les personnes de cette liste ne peuvent ni vous suivre ni voir votre profil une fois connectées, et vous ne voyez pas le leur. Elles ne sont pas prévenues.",
+      "since": "Bloqué {when}",
+      "unblock": "Débloquer",
+      "unblockLabel": "Débloquer {name}",
+      "confirm": {
+        "title": "Débloquer {name} ?",
+        "description": "Vous pourrez de nouveau voir vos profils respectifs. L'abonnement qui existait entre vous n'est pas rétabli : vous devrez vous suivre à nouveau."
+      },
+      "unblocked": "Vous avez débloqué {name}.",
+      "empty": {
+        "title": "Vous n'avez bloqué personne",
+        "description": "Vous pouvez bloquer un grimpeur depuis le menu « Plus d'actions » de son profil."
+      },
+      "cardsUnavailable": "Impossible de charger les noms de cette liste."
     }
   }
 }

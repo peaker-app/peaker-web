@@ -119,6 +119,7 @@ describe("ClimberProfileView", () => {
     );
 
     expect(screen.getByText("This profile is private")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /More actions/ })).toBeNull();
     expect(screen.getByRole("link", { name: "Request to follow" }).getAttribute("href")).toContain(
       "/login",
     );
@@ -133,6 +134,7 @@ describe("ClimberProfileView", () => {
     );
 
     expect(screen.getByRole("button", { name: "Following" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "More actions for Ana Peña" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "4 followers" })).toHaveAttribute(
       "href",
       "/climbers/ana/followers",
@@ -157,6 +159,7 @@ describe("ClimberProfileView", () => {
     );
 
     expect(screen.queryByRole("button", { name: /follow/i })).toBeNull();
+    expect(screen.queryByRole("button", { name: /More actions/ })).toBeNull();
   });
 
   it("climberProfileView_socialUnavailable_hidesCountsButKeepsTheProfile", () => {

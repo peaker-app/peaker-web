@@ -59,6 +59,7 @@
     "profile": "个人资料",
     "publicProfile": "公开主页",
     "account": "账户",
+    "blocked": "已屏蔽",
     "signIn": "登录",
     "signUp": "创建账户",
     "signOut": "退出登录",
@@ -695,6 +696,11 @@
       "PendingLimitReached": "你的待处理申请过多。请等待回复或撤回部分申请。",
       "NotFound": "你已不再关注该登山者。",
       "RequestNotFound": "该请求已不存在。"
+    },
+    "Block": {
+      "Self": "你不能屏蔽自己。",
+      "AlreadyExists": "你已屏蔽该登山者。",
+      "NotFound": "你已不再屏蔽该登山者。"
     }
   },
   "ascentForm": {
@@ -953,6 +959,40 @@
         }
       },
       "cardsUnavailable": "无法加载这些请求的名称。"
+    },
+    "actions": {
+      "trigger": "对 {name} 的更多操作",
+      "block": {
+        "menuItem": "屏蔽",
+        "title": "要屏蔽 {name} 吗？",
+        "description": "你们将互相取消关注，登录后双方都无法查看对方的主页和列表。对方不会收到通知。你可以在“已屏蔽”中撤销。",
+        "action": "屏蔽",
+        "done": "你已屏蔽 {name}。"
+      },
+      "removeFollower": {
+        "menuItem": "移除关注者",
+        "title": "将 {name} 从你的关注者中移除？",
+        "description": "对方将不再关注你，且不会收到通知。如果你的主页是公开的，对方可以再次关注你。",
+        "action": "移除",
+        "done": "{name} 已不再关注你。"
+      }
+    },
+    "blocked": {
+      "title": "已屏蔽",
+      "intro": "此列表中的人在登录后无法关注你或查看你的主页，你也无法查看他们的主页。对方不会收到通知。",
+      "since": "{when}屏蔽",
+      "unblock": "取消屏蔽",
+      "unblockLabel": "取消屏蔽 {name}",
+      "confirm": {
+        "title": "要取消屏蔽 {name} 吗？",
+        "description": "你们将可以再次查看彼此的主页。之前的关注关系不会恢复，需要重新关注。"
+      },
+      "unblocked": "你已取消屏蔽 {name}。",
+      "empty": {
+        "title": "你还没有屏蔽任何人",
+        "description": "你可以在登山者主页的“更多操作”菜单中屏蔽对方。"
+      },
+      "cardsUnavailable": "无法加载此列表中的名称。"
     }
   }
 }

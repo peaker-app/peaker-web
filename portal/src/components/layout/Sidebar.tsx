@@ -9,6 +9,7 @@ import {
   SettingsIcon,
   UserIcon,
   UserRoundSearchIcon,
+  UserXIcon,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { ComponentType } from "react";
@@ -33,7 +34,8 @@ interface SidebarItem {
     | "requests"
     | "profile"
     | "publicProfile"
-    | "account";
+    | "account"
+    | "blocked";
   Icon: ComponentType<{ className?: string }>;
 }
 
@@ -64,6 +66,11 @@ const sections = (publicProfileHref?: string): readonly SidebarItem[] => [
     href: "/dashboard/settings/account",
     labelKey: "account",
     Icon: SettingsIcon,
+  },
+  {
+    href: "/dashboard/settings/blocked",
+    labelKey: "blocked",
+    Icon: UserXIcon,
   },
 ];
 

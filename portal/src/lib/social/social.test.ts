@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
+import { ApiError } from "@/lib/api/client";
 import type { PublicProfileResponse } from "@/types/api";
+import { isAlreadyBlocked, profileActionsFor } from "./blocks";
 import {
   climberSearchHref,
   isSearchable,
@@ -158,5 +160,23 @@ describe("followRequests", () => {
   it("badgeCount_capsAtNinePlus", () => {
     expect(badgeCount(9)).toBe("9");
     expect(badgeCount(10)).toBe("9+");
+  });
+});
+
+describe("blocks", () => {
+  it("profileActionsFor_followsYou_offersToRemoveTheFollowerBeforeBlocking", () => {
+    expect(profileActionsFor("FollowsYou")).toEqual(["removeFollower", "block"]);
+  });
+
+  it("profileActionsFor_anyOtherRelationship_offersOnlyToBlock", () => {
+    expect(profileActionsFor("None")).toEqual(["block"]);
+    expect(profileActionsFor("Following")).toEqual(["block"]);
+    expect(profileActionsFor("Requested")).toEqual(["block"]);
+  });
+
+  it("isAlreadyBlocked_recognisesOnlyTheConflictOfAnExistingBlock", () => {
+    expect(isAlreadyBlocked(new ApiError({ status: 409, title: "Block.AlreadyExists" }))).toBe(true);
+    expect(isAlreadyBlocked(new ApiError({ status: 404, title: "Social.UserNotFound" }))).toBe(false);
+    expect(isAlreadyBlocked(new Error("Block.AlreadyExists"))).toBe(false);
   });
 });

@@ -91,6 +91,9 @@ export const socialErrorCodes = [
   "Follow.PendingLimitReached",
   "Follow.NotFound",
   "Follow.RequestNotFound",
+  "Block.Self",
+  "Block.AlreadyExists",
+  "Block.NotFound",
 ] as const;
 
 export const paginationErrorCodes = [
