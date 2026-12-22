@@ -13,8 +13,10 @@ import type { AscentSummaryResponse, PagedResponse } from "@/types/api";
 
 export const MyAscentsList = ({
   ascents,
+  peakImages = {},
 }: {
   ascents: PagedResponse<AscentSummaryResponse>;
+  peakImages?: Readonly<Record<string, string | null>>;
 }) => {
   const t = useTranslations("ascents.mine.view");
   const router = useRouter();
@@ -62,6 +64,7 @@ export const MyAscentsList = ({
             ascent={ascent}
             href={`/dashboard/ascents/${ascent.id}`}
             showVisibility
+            peakImageUrl={peakImages[ascent.peakId]}
           />
         ))}
       </ul>

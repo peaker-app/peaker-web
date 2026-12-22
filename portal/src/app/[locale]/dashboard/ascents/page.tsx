@@ -7,10 +7,23 @@ import { Button } from "@/components/ui/Button";
 import { Link } from "@/i18n/navigation";
 import { endpoints } from "@/lib/api/endpoints";
 import { serverFetch } from "@/lib/api/server";
+import { loadPeaksByIds } from "@/lib/peaks/loadPeaksByIds";
 import { noIndex } from "@/lib/seo";
 import type { AscentSummaryResponse, PagedResponse } from "@/types/api";
 
 const pageSize = 20;
+const peakImageRevalidateSeconds = 3600;
+
+const loadPeakImages = async (
+  ascents: PagedResponse<AscentSummaryResponse> | undefined,
+): Promise<Record<string, string | null>> => {
+  const peaks = await loadPeaksByIds(
+    ascents?.items.map((ascent) => ascent.peakId) ?? [],
+    peakImageRevalidateSeconds,
+  );
+
+  return Object.fromEntries([...peaks].map(([id, peak]) => [id, peak.imageUrl]));
+};
 
 interface MyAscentsPageProps {
   params: Promise<{ locale: string }>;
@@ -55,6 +68,8 @@ export default async function MyAscentsPage({
     ascents = undefined;
   }
 
+  const peakImages = await loadPeakImages(ascents);
+
   return (
     <div className="flex flex-col gap-6">
       <header className="flex flex-wrap items-center justify-between gap-4">
@@ -79,7 +94,7 @@ export default async function MyAscentsPage({
           }
         />
       ) : (
-        <MyAscentsList ascents={ascents} />
+        <MyAscentsList ascents={ascents} peakImages={peakImages} />
       )}
     </div>
   );
