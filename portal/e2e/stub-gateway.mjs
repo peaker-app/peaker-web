@@ -182,6 +182,13 @@ const ascentSummary = {
   thumbnailUrl: null,
 };
 
+const followersOnlySummary = {
+  ...ascentSummary,
+  id: fixtures.followersOnlyAscentId,
+  ascentDate: "2026-06-02",
+  visibility: "FollowersOnly",
+};
+
 const ascent = {
   ...ascentSummary,
   userId: profile.userId,
@@ -190,6 +197,15 @@ const ascent = {
   conditions: { snow: "Patchy", wind: "Moderate", trail: null },
   photos: [],
 };
+
+const followersOnlyAscent = {
+  ...ascent,
+  id: fixtures.followersOnlyAscentId,
+  visibility: "FollowersOnly",
+};
+
+const followersOnlyAscentFor = (url, request) =>
+  isSignedIn(request) ? followersOnlyAscent : notFound("Ascent.NotFound");
 
 const notFound = (title) => ({ status: 404, body: { title } });
 const problem = (status, title) => ({ status, body: { title } });
@@ -343,6 +359,7 @@ const methodRoutes = [
   ["GET", /^\/api\/social\/follow-requests$/, () => paged([followItem], 20)],
   ["GET", /^\/api\/social\/me\/export$/, () => ({ userId: fixtures.userId })],
   ["GET", /^\/api\/social\/blocks$/, () => paged([blockItem], 20)],
+  ["GET", new RegExp(`^/api/ascents/${fixtures.followersOnlyAscentId}$`), followersOnlyAscentFor],
   ["POST", /^\/api\/social\/blocks$/, block],
   ["DELETE", /^\/api\/social\/blocks\/[0-9a-f-]{36}$/, noContent],
   ["POST", /^\/api\/collections\/[0-9a-f-]{36}\/peaks$/, addCollectionPeak],
@@ -411,7 +428,7 @@ const routes = [
     countryCode: "ES",
     visibility: "Public",
   })],
-  [/^\/api\/ascents$/, () => paged([ascentSummary], 20)],
+  [/^\/api\/ascents$/, () => paged([ascentSummary, followersOnlySummary], 20)],
   [/^\/api\/auth\/email\/resend/, () => ({ status: 204, body: null })],
   [/^\/api\/auth\/logout/, () => ({ status: 204, body: null })],
   [

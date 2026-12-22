@@ -3,12 +3,18 @@
 import { useTranslations } from "next-intl";
 import { useId } from "react";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/RadioGroup";
-import { visibilityValues, type Visibility } from "@/types/api";
+import { ascentVisibilityValues, type AscentVisibility } from "@/types/api";
 
 export interface VisibilityRadioGroupProps {
-  value: Visibility;
-  onChange: (value: Visibility) => void;
+  value: AscentVisibility;
+  onChange: (value: AscentVisibility) => void;
 }
+
+const hintKeys = {
+  Public: "publicHint",
+  FollowersOnly: "followersOnlyHint",
+  Private: "privateHint",
+} as const satisfies Record<AscentVisibility, string>;
 
 export const VisibilityRadioGroup = ({
   value,
@@ -25,9 +31,9 @@ export const VisibilityRadioGroup = ({
       </legend>
       <RadioGroup
         value={value}
-        onValueChange={(next) => onChange(next as Visibility)}
+        onValueChange={(next) => onChange(next as AscentVisibility)}
       >
-        {visibilityValues.map((option) => (
+        {ascentVisibilityValues.map((option) => (
           <div key={option} className="flex items-start gap-3">
             <RadioGroupItem
               value={option}
@@ -37,7 +43,7 @@ export const VisibilityRadioGroup = ({
             <label htmlFor={`${groupId}-${option}`} className="text-start">
               <span className="block font-medium">{t(option)}</span>
               <span className="block text-sm leading-relaxed text-muted-foreground">
-                {t(option === "Public" ? "publicHint" : "privateHint")}
+                {t(hintKeys[option])}
               </span>
             </label>
           </div>

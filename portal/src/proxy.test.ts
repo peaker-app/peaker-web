@@ -313,6 +313,38 @@ describe("vista con sesion del perfil publico", () => {
   });
 });
 
+describe("vista con sesion de la ascension publica", () => {
+  it("proxy_publicAscentWithoutSession_servesTheCachedPage", async () => {
+    const response = await proxy(request("/es/ascents/a1"));
+
+    expect(rewriteTarget(response)).toBeUndefined();
+    expect(rotateTokens).not.toHaveBeenCalled();
+  });
+
+  it("proxy_publicAscentWithUsableToken_rewritesToTheViewerVariant", async () => {
+    const response = await proxy(
+      request("/es/ascents/a1", { cookies: { peaker_at: usableToken() } }),
+    );
+
+    expect(rewriteTarget(response)).toBe("/es/viewer/ascents/a1");
+  });
+
+  it("proxy_publicAscentWithExpiredToken_rotatesAndRewrites", async () => {
+    const response = await proxy(request("/es/ascents/a1", expiredSession()));
+
+    expect(rotateTokens).toHaveBeenCalledWith("current-rt");
+    expect(rewriteTarget(response)).toBe("/es/viewer/ascents/a1");
+  });
+
+  it("proxy_ownAscentInTheDashboard_isNotRewritten", async () => {
+    const response = await proxy(
+      request("/es/dashboard/ascents/a1", { cookies: { peaker_at: usableToken() } }),
+    );
+
+    expect(rewriteTarget(response)).toBeUndefined();
+  });
+});
+
 describe("matcher", () => {
   it("config_matcher_excludesApiRoutesAndStaticAssets", () => {
     expect(config.matcher).toEqual(["/((?!api|_next|_vercel|.*\\..*).*)"]);

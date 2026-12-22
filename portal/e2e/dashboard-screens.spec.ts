@@ -54,6 +54,14 @@ test.describe("SC-12 · listado", () => {
     await expect(page.getByRole("searchbox")).toHaveCount(0);
   });
 
+  test("el listado marca las ascensiones solo para seguidores", async ({ page }) => {
+    await page.goto("/en/dashboard/ascents");
+
+    await expect(
+      page.getByRole("main").getByText("Followers only", { exact: true }).first(),
+    ).toBeVisible();
+  });
+
   test("la vista de tabla declara su orden fijo por fecha", async ({
     page,
     isMobile,
@@ -117,6 +125,18 @@ test.describe("SC-13 · registrar cumbre", () => {
     await page.goto(`/en/dashboard/ascents/new?peakId=${fixtures.peakId}`);
 
     await expect(page.getByRole("radio", { name: /Public/ })).toBeChecked();
+  });
+
+  test("se puede registrar solo para seguidores", async ({ page }) => {
+    await page.goto(`/en/dashboard/ascents/new?peakId=${fixtures.peakId}`);
+    await page.getByRole("radio", { name: /Followers only/ }).check();
+
+    const submitted = page.waitForRequest(
+      (request) => request.method() === "POST" && request.url().endsWith("/api/bff/ascents"),
+    );
+    await page.getByRole("button", { name: "Save ascent" }).click();
+
+    expect((await submitted).postDataJSON()).toMatchObject({ visibility: "FollowersOnly" });
   });
 });
 

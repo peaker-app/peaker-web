@@ -176,3 +176,28 @@ test.describe("SC-34 · bloqueados", () => {
     await expect(page.getByRole("button", { name: `Unblock ${fixtures.followerName}` })).toHaveCount(0);
   });
 });
+
+test.describe("SC-06 · ascension solo para seguidores", () => {
+  test("sin sesion es un 404", async ({ page }) => {
+    await page.goto(`/en/ascents/${fixtures.followersOnlyAscentId}`);
+
+    await expect(page.getByRole("heading", { name: "This page doesn't exist" })).toBeVisible();
+  });
+
+  test("con sesion se ve, marcada y sin indexar", async ({ page }) => {
+    await signIn(page);
+    await page.goto(`/en/ascents/${fixtures.followersOnlyAscentId}`);
+
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(fixtures.peakName);
+    await expect(page.getByText("Followers only", { exact: true })).toBeVisible();
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+    await expect(page).toHaveURL(new RegExp(`/en/ascents/${fixtures.followersOnlyAscentId}$`));
+  });
+
+  test("una ascension publica sigue indexable sin sesion", async ({ page }) => {
+    await page.goto(`/en/ascents/${fixtures.ascentId}`);
+
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(fixtures.peakName);
+    await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+  });
+});

@@ -79,15 +79,27 @@ const redirectToLogin = (request: NextRequest): NextResponse => {
 
 const climberProfilePattern = /^\/([^/]+)\/climbers\/([^/]+)\/?$/;
 const climberListPattern = /^\/[^/]+\/climbers\/[^/]+\/(followers|following)\/?$/;
+const publicAscentPattern = /^\/([^/]+)\/ascents\/([^/]+)\/?$/;
+
+const viewerRoutes = [
+  { pattern: climberProfilePattern, segment: "climbers" },
+  { pattern: publicAscentPattern, segment: "ascents" },
+] as const;
 
 const viewerPathFor = (pathname: string): string | undefined => {
-  const match = climberProfilePattern.exec(pathname);
+  for (const { pattern, segment } of viewerRoutes) {
+    const match = pattern.exec(pathname);
 
-  return match ? `/${match[1]}/viewer/climbers/${match[2]}` : undefined;
+    if (match) {
+      return `/${match[1]}/viewer/${segment}/${match[2]}`;
+    }
+  }
+
+  return undefined;
 };
 
 const isSessionAwareRoute = (pathname: string): boolean =>
-  climberProfilePattern.test(pathname) || climberListPattern.test(pathname);
+  viewerPathFor(pathname) !== undefined || climberListPattern.test(pathname);
 
 type Continuation = (request: NextRequest) => NextResponse;
 

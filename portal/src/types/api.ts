@@ -12,6 +12,13 @@ export type WindCondition = "Calm" | "Moderate" | "Strong" | "Storm";
 export type TrailCondition = "Good" | "Muddy" | "Icy" | "Blocked";
 
 export const visibilityValues: readonly Visibility[] = ["Public", "Private"];
+
+export type AscentVisibility = "Public" | "FollowersOnly" | "Private";
+export const ascentVisibilityValues: readonly AscentVisibility[] = [
+  "Public",
+  "FollowersOnly",
+  "Private",
+];
 export const snowValues: readonly SnowCondition[] = [
   "None",
   "Patchy",
@@ -203,7 +210,7 @@ export interface AscentResponse {
   companions: string | null;
   routeNotes: string | null;
   conditions: AscentConditionsResponse;
-  visibility: Visibility;
+  visibility: AscentVisibility;
   photos: AscentPhotoResponse[];
 }
 
@@ -220,7 +227,7 @@ export interface AscentSummaryResponse {
   peakName: string;
   peakAltitudeMeters: number;
   ascentDate: string;
-  visibility: Visibility;
+  visibility: AscentVisibility;
   thumbnailUrl: string | null;
 }
 
@@ -266,7 +273,7 @@ export interface RegisterAscentRequest {
   snow: SnowCondition | null;
   wind: WindCondition | null;
   trail: TrailCondition | null;
-  visibility: Visibility | null;
+  visibility: AscentVisibility | null;
 }
 
 export type UpdateAscentRequest = Omit<RegisterAscentRequest, "peakId">;

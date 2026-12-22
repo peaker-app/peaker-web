@@ -87,8 +87,10 @@
   "visibility": {
     "label": "Visibility",
     "Public": "Public",
+    "FollowersOnly": "Followers only",
     "Private": "Private",
-    "publicHint": "Anyone can see it on your public profile.",
+    "publicHint": "Anyone can see it on your public profile. If your profile is private, only your followers.",
+    "followersOnlyHint": "Only your accepted followers, even if your profile is public.",
     "privateHint": "Only you can see it."
   },
   "conditions": {
