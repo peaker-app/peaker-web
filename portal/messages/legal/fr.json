@@ -63,8 +63,9 @@
           "heading": "2. Quelles données et pour quoi faire",
           "body": [
             "Compte : adresse électronique, nom d'utilisateur et mot de passe, ce dernier toujours stocké de façon irréversible. Finalité : créer et maintenir votre compte. Base juridique : exécution du contrat (art. 6.1.b du RGPD).",
-            "Profil : nom affiché, adresse de votre profil, biographie, pays et photo de profil, si vous les renseignez. Finalité : afficher votre profil public. Base juridique : exécution du contrat.",
+            "Profil : nom affiché, adresse de votre profil, biographie, pays et photo de profil, si vous les renseignez. Finalité : afficher votre profil de grimpeur. Base juridique : exécution du contrat. Votre nom affiché, l'adresse de votre profil, votre photo et vos nombres d'abonnés et d'abonnements sont toujours publics et apparaissent dans la recherche de grimpeurs, même si votre profil est privé. Avec un profil privé, votre biographie, votre pays, vos statistiques, vos ascensions et vos listes d'abonnés et d'abonnements ne sont visibles que par vous et vos abonnés acceptés.",
             "Ascensions : date, compagnons, notes d'itinéraire, conditions, visibilité et photographies. Finalité : enregistrer et afficher vos ascensions selon la visibilité choisie. Base juridique : exécution du contrat.",
+            "Activité sociale : les personnes que vous suivez, celles qui vous suivent et les demandes d'abonnement que vous envoyez et recevez, avec leur date. Finalité : vous offrir les fonctionnalités sociales. Base juridique : exécution du contrat. Vos listes d'abonnés et d'abonnements sont visibles par les autres utilisateurs selon la visibilité de votre profil ; une demande n'est visible que par la personne qui l'envoie et celle qui la reçoit.",
             "Sécurité : nous enregistrons les tentatives de connexion échouées et les envois de courriels, mais nous ne conservons qu'une empreinte cryptographique de l'identifiant et de l'adresse IP, jamais leur valeur. Finalité : prévenir les abus et la force brute. Base juridique : intérêt légitime (art. 6.1.f)."
           ]
         },
@@ -84,13 +85,13 @@
           "body": [
             "Votre compte et votre contenu, tant que le compte est actif.",
             "Les journaux de sécurité, trente jours. Les sessions fermées, quatre-vingt-dix jours. Les liens de confirmation et de récupération déjà utilisés ou expirés, trente jours.",
-            "À la clôture du compte nous supprimons votre profil, vos ascensions et vos photographies, et remplaçons votre courriel par un pseudonyme irréversible. Nous conservons cette ligne pseudonymisée indéfiniment pour une raison précise : empêcher qu'une autre personne s'inscrive avec votre courriel ou votre nom d'utilisateur."
+            "À la clôture du compte nous supprimons votre profil, vos ascensions, vos photographies, vos abonnements dans les deux sens et vos demandes d'abonnement, et remplaçons votre courriel par un pseudonyme irréversible. Nous conservons cette ligne pseudonymisée indéfiniment pour une raison précise : empêcher qu'une autre personne s'inscrive avec votre courriel ou votre nom d'utilisateur."
           ]
         },
         {
           "heading": "5. Vos droits",
           "body": [
-            "Vous pouvez accéder à vos données et les télécharger depuis les Paramètres du compte, les rectifier depuis votre profil et les supprimer en clôturant votre compte. Vous pouvez aussi limiter qui voit votre contenu en rendant privé votre profil ou chaque ascension.",
+            "Vous pouvez accéder à vos données, y compris votre activité sociale, et les télécharger depuis les Paramètres du compte, les rectifier depuis votre profil et les supprimer en clôturant votre compte. Vous pouvez aussi limiter qui voit votre contenu en rendant privé votre profil ou chaque ascension, et retirer n'importe lequel de vos abonnés.",
             "Si vous estimez que vos droits ne sont pas respectés, vous pouvez saisir l'Agence espagnole de protection des données (www.aepd.es)."
           ]
         },

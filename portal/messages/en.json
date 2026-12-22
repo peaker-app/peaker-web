@@ -62,7 +62,10 @@
     "signIn": "Sign in",
     "signUp": "Create account",
     "signOut": "Sign out",
-    "accountMenu": "Account menu"
+    "accountMenu": "Account menu",
+    "climbers": "Climbers",
+    "requests": "Requests",
+    "pendingRequests": "{count, plural, one {# pending request} other {# pending requests}}"
   },
   "footer": {
     "tagline": "Search the world's mountains and log your ascents.",
@@ -286,11 +289,17 @@
       "metaDescription": "{name}'s public ascents on Peaker.",
       "ascentsHeading": "Public ascents",
       "empty": "This climber has no public ascents yet.",
-      "ascentsUnavailable": "We couldn't load the ascents right now."
+      "ascentsUnavailable": "We couldn't load the ascents right now.",
+      "ascentsHidden": "This profile's ascents aren't visible."
     },
     "header": {
       "avatarAlt": "{name}'s avatar",
-      "noBio": "This climber hasn't written a bio yet."
+      "noBio": "This climber hasn't written a bio yet.",
+      "private": "Private profile"
+    },
+    "closed": {
+      "title": "This profile is private",
+      "description": "Only approved followers can see their ascents, bio and stats."
     }
   },
   "ascents": {
@@ -694,7 +703,9 @@
       "AvatarFormatNotSupported": "Only JPEG, PNG and WebP images are supported.",
       "AvatarUploadFailed": "We couldn't save the image. Try again later.",
       "NotFound": "We couldn't find this profile.",
-      "AlreadyExists": "This profile already exists."
+      "AlreadyExists": "This profile already exists.",
+      "SearchQueryInvalid": "Searches must be between 2 and 60 characters.",
+      "CardsTooManyIds": "Too many profiles in a single request."
     },
     "Peak": {
       "NotFound": "We couldn't find this peak.",
@@ -744,6 +755,17 @@
     "Pagination": {
       "PageOutOfRange": "That page doesn't exist.",
       "SizeOutOfRange": "The page size must be between 1 and 100."
+    },
+    "Social": {
+      "UserNotFound": "This climber doesn't exist or is no longer available.",
+      "AccountDeleted": "Your account has been deleted."
+    },
+    "Follow": {
+      "SelfFollow": "You can't follow your own profile.",
+      "AlreadyExists": "You already follow this climber or have already asked to.",
+      "PendingLimitReached": "You have too many pending requests. Wait for answers or cancel some.",
+      "NotFound": "You no longer follow this climber.",
+      "RequestNotFound": "This request no longer exists."
     }
   },
   "settings": {
@@ -774,7 +796,7 @@
         "country": "Country",
         "countryPlaceholder": "No country",
         "visibility": "Profile visibility",
-        "visibilityHelp": "A private profile returns a not-found page to any visitor, and your public ascents stop being visible.",
+        "visibilityHelp": "A private profile still appears in search with your name and avatar, but only your approved followers see your ascents, bio and stats. When you make it public, pending requests are accepted automatically.",
         "confirmPrivateTitle": "Make your profile private?",
         "confirmPrivateBody": "Anyone opening your public address will get a not-found page, and your public ascents will stop being visible. You can undo this whenever you want.",
         "confirmPrivateAction": "Make it private",
@@ -830,6 +852,107 @@
         "body": "Download everything Peaker holds about you: your account, your profile, your collections and every ascent with its photos.",
         "download": "Download my data"
       }
+    }
+  },
+  "social": {
+    "card": {
+      "private": "Private profile",
+      "unavailable": "Climber unavailable"
+    },
+    "counts": {
+      "label": "Followers and following",
+      "followers": "{count, plural, one {# follower} other {# followers}}",
+      "following": "{count, plural, other {# following}}"
+    },
+    "follow": {
+      "state": {
+        "follow": "Follow",
+        "request": "Request to follow",
+        "requested": "Requested",
+        "following": "Following"
+      },
+      "followsYou": "Follows you",
+      "confirm": {
+        "unfollow": {
+          "title": "Unfollow {name}?",
+          "description": "If their profile is private, you'll need to request again to see their content.",
+          "action": "Unfollow"
+        },
+        "cancel": {
+          "title": "Cancel your request to {name}?",
+          "description": "The request will disappear from their inbox.",
+          "action": "Cancel request"
+        }
+      }
+    },
+    "search": {
+      "title": "Climbers",
+      "intro": "Find other climbers by name or by their profile address.",
+      "label": "Search climbers",
+      "placeholder": "Name or profile address",
+      "help": "Type at least 2 characters.",
+      "results": "{count, plural, =0 {No results} one {# climber} other {# climbers}}",
+      "empty": "No one matches “{query}”",
+      "emptyHint": "Try a different spelling or their profile address."
+    },
+    "lists": {
+      "tabsLabel": "Followers and following",
+      "tabs": {
+        "followers": "Followers",
+        "following": "Following"
+      },
+      "back": "Back to {name}'s profile",
+      "heading": {
+        "followers": "{name}'s followers",
+        "following": "Climbers {name} follows"
+      },
+      "empty": {
+        "followers": "No followers yet.",
+        "following": "Not following anyone yet."
+      },
+      "cardsUnavailable": "We couldn't load the names in this list.",
+      "removeFollower": {
+        "action": "Remove",
+        "accessibleName": "Remove {name} from your followers",
+        "title": "Remove {name} from your followers?",
+        "description": "They'll stop following you without being notified. If your profile is public, they can follow you again."
+      },
+      "unfollow": {
+        "action": "Unfollow",
+        "accessibleName": "Unfollow {name}",
+        "title": "Unfollow {name}?",
+        "description": "If their profile is private, you'll need to request again to see their content."
+      }
+    },
+    "requests": {
+      "title": "Follow requests",
+      "intro": "People who request to follow you can't see your ascents or bio until you accept.",
+      "tabsLabel": "Requests",
+      "tabs": {
+        "received": "Received",
+        "sent": "Sent"
+      },
+      "accept": "Accept",
+      "reject": "Decline",
+      "cancel": "Cancel request",
+      "acceptLabel": "Accept {name}'s request",
+      "rejectLabel": "Decline {name}'s request",
+      "cancelLabel": "Cancel your request to {name}",
+      "cancelConfirm": {
+        "title": "Cancel your request to {name}?",
+        "description": "It will disappear from their inbox. You can request again whenever you like."
+      },
+      "empty": {
+        "received": {
+          "title": "You have no pending requests",
+          "description": "Requests only arrive if your profile is private: a public profile is followed directly."
+        },
+        "sent": {
+          "title": "You have no sent requests",
+          "description": "When you request to follow a private profile, the request stays here until they answer."
+        }
+      },
+      "cardsUnavailable": "We couldn't load the names of these requests."
     }
   }
 }

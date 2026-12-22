@@ -20,6 +20,8 @@ export const endpoints = {
     myAvatar: "profiles/me/avatar",
     bySlug: (slug: string) => `profiles/by-slug/${encodeURIComponent(slug)}`,
     byUserId: (userId: string) => `profiles/${userId}`,
+    search: "profiles/search",
+    cards: "profiles/cards",
   },
   peaks: {
     list: "peaks",
@@ -42,6 +44,21 @@ export const endpoints = {
     peaks: (id: string) => `collections/${id}/peaks`,
     peak: (id: string, peakId: string) => `collections/${id}/peaks/${peakId}`,
   },
+  social: {
+    follows: "social/follows",
+    follow: (userId: string) => `social/follows/${userId}`,
+    followRequests: "social/follow-requests",
+    sentFollowRequests: "social/follow-requests/sent",
+    acceptRequest: (requesterId: string) =>
+      `social/follow-requests/${requesterId}/accept`,
+    rejectRequest: (requesterId: string) =>
+      `social/follow-requests/${requesterId}/reject`,
+    follower: (userId: string) => `social/followers/${userId}`,
+    followers: (userId: string) => `social/users/${userId}/followers`,
+    following: (userId: string) => `social/users/${userId}/following`,
+    summary: (userId: string) => `social/users/${userId}/summary`,
+    myExport: "social/me/export",
+  },
 } as const;
 
 export const allowedGatewayPrefixes = [
@@ -50,6 +67,7 @@ export const allowedGatewayPrefixes = [
   "peaks",
   "ascents",
   "collections",
+  "social",
 ] as const;
 
 export const isAllowedGatewayPath = (segments: readonly string[]): boolean => {

@@ -76,6 +76,7 @@ const profile = {
   bio: "Pirineos y Alpes.",
   avatarUrl: null,
   countryCode: "ES",
+  visibility: "Public",
   stats: {
     totalAscents: 12,
     distinctPeaks: 9,
@@ -85,6 +86,70 @@ const profile = {
     lastAscentDate: "2026-07-20",
   },
 };
+
+const privateProfile = {
+  userId: fixtures.privateUserId,
+  displayName: fixtures.privateClimberName,
+  slug: fixtures.privateSlug,
+  bio: null,
+  avatarUrl: null,
+  countryCode: null,
+  visibility: "Private",
+  stats: null,
+};
+
+const cardOf = (source) => ({
+  userId: source.userId,
+  displayName: source.displayName,
+  slug: source.slug,
+  avatarUrl: null,
+  visibility: source.visibility,
+});
+
+const followerCard = {
+  userId: fixtures.followerId,
+  displayName: fixtures.followerName,
+  slug: fixtures.followerSlug,
+  avatarUrl: null,
+  visibility: "Public",
+};
+
+const followItem = {
+  userId: fixtures.followerId,
+  sinceUtc: "2026-12-20T10:00:00Z",
+};
+
+const isSignedIn = (request) => Boolean(request.headers.authorization);
+
+const summary = (url, request) => {
+  const userId = url.pathname.split("/")[4];
+
+  return {
+    userId,
+    followersCount: 3,
+    followingCount: 2,
+    relationship: isSignedIn(request) ? "None" : null,
+  };
+};
+
+const followList = (url, request) =>
+  url.pathname.includes(fixtures.privateUserId) && !isSignedIn(request)
+    ? notFound("Social.UserNotFound")
+    : paged([followItem], 20);
+
+const follow = async (url, request) => {
+  const body = await readBody(request);
+  const status = body.userId === fixtures.privateUserId ? "Requested" : "Following";
+
+  return { status: status === "Following" ? 201 : 202, body: { userId: body.userId, status } };
+};
+
+const profileSearch = (url) =>
+  url.searchParams.get("q") === fixtures.emptyQuery
+    ? paged([], 20)
+    : paged([cardOf(profile), cardOf(privateProfile)], 20);
+
+const noContent = () => ({ status: 204, body: null });
 
 const ascentSummary = {
   id: fixtures.ascentId,
@@ -247,6 +312,15 @@ const addCollectionPeak = async (url, request) => {
 };
 
 const methodRoutes = [
+  ["GET", /^\/api\/social\/users\/[0-9a-f-]{36}\/summary$/, summary],
+  ["GET", /^\/api\/social\/users\/[0-9a-f-]{36}\/(followers|following)$/, followList],
+  ["POST", /^\/api\/social\/follows$/, follow],
+  ["DELETE", /^\/api\/social\/follows\/[0-9a-f-]{36}$/, noContent],
+  ["DELETE", /^\/api\/social\/followers\/[0-9a-f-]{36}$/, noContent],
+  ["POST", /^\/api\/social\/follow-requests\/[0-9a-f-]{36}\/(accept|reject)$/, noContent],
+  ["GET", /^\/api\/social\/follow-requests\/sent$/, () => paged([], 20)],
+  ["GET", /^\/api\/social\/follow-requests$/, () => paged([followItem], 20)],
+  ["GET", /^\/api\/social\/me\/export$/, () => ({ userId: fixtures.userId })],
   ["POST", /^\/api\/collections\/[0-9a-f-]{36}\/peaks$/, addCollectionPeak],
   ["DELETE", /^\/api\/collections\/[0-9a-f-]{36}\/peaks\/[0-9a-f-]{36}$/, () => ({
     status: 204,
@@ -336,6 +410,10 @@ const routes = [
   [new RegExp(`^/api/peaks/${fixtures.unnamedPeakId}`), () => unnamedDetail],
   [/^\/api\/peaks\/[0-9a-f-]{36}/, () => detail],
   [/^\/api\/peaks/, () => paged([peak])],
+  [/^\/api\/profiles\/search/, profileSearch],
+  [/^\/api\/profiles\/cards/, () => [followerCard]],
+  [new RegExp(`^/api/profiles/by-slug/${fixtures.privateSlug}`), () => privateProfile],
+  [new RegExp(`^/api/ascents/by-user/${fixtures.privateUserId}`), () => notFound("Ascent.ProfileNotVisible")],
   [/^\/api\/profiles\/by-slug\/missing/, () => notFound("Profile.NotFound")],
   [/^\/api\/profiles\/by-slug\//, () => profile],
   [/^\/api\/profiles\/[0-9a-f-]{36}/, () => profile],

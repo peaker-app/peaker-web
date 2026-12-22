@@ -3,6 +3,7 @@
 import { useQuery } from "@tanstack/react-query";
 import {
   ActivityIcon,
+  InboxIcon,
   ListChecksIcon,
   MountainIcon,
   SettingsIcon,
@@ -16,7 +17,12 @@ import { Link, usePathname } from "@/i18n/navigation";
 import { apiFetch } from "@/lib/api/client";
 import { endpoints } from "@/lib/api/endpoints";
 import { cn } from "@/lib/cn";
-import type { ProfileResponse } from "@/types/api";
+import { badgeCount, pendingRequestsCountKey } from "@/lib/social/followRequests";
+import type {
+  FollowListItemResponse,
+  PagedResponse,
+  ProfileResponse,
+} from "@/types/api";
 
 interface SidebarItem {
   href: string;
@@ -24,6 +30,7 @@ interface SidebarItem {
     | "dashboard"
     | "myAscents"
     | "collections"
+    | "requests"
     | "profile"
     | "publicProfile"
     | "account";
@@ -38,6 +45,7 @@ const sections = (publicProfileHref?: string): readonly SidebarItem[] => [
     labelKey: "collections",
     Icon: ListChecksIcon,
   },
+  { href: "/dashboard/requests", labelKey: "requests", Icon: InboxIcon },
   {
     href: "/dashboard/settings/profile",
     labelKey: "profile",
@@ -72,10 +80,33 @@ const usePublicProfileHref = (): string | undefined => {
   return data ? `/climbers/${data.slug}` : undefined;
 };
 
+const usePendingRequestsCount = (): number => {
+  const { data } = useQuery({
+    queryKey: pendingRequestsCountKey,
+    queryFn: () =>
+      apiFetch<PagedResponse<FollowListItemResponse>>(
+        `${endpoints.social.followRequests}?page=1&size=1`,
+      ),
+    refetchOnWindowFocus: true,
+    retry: shouldRetry,
+  });
+
+  return data?.totalCount ?? 0;
+};
+
+const PendingBadge = ({ count, label }: { count: number; label: string }) =>
+  count > 0 ? (
+    <span className="ms-auto rounded-full bg-primary px-2 text-xs leading-relaxed font-medium text-primary-foreground tabular-nums">
+      <span aria-hidden>{badgeCount(count)}</span>
+      <span className="sr-only">{label}</span>
+    </span>
+  ) : null;
+
 export const Sidebar = ({ className }: { className?: string }) => {
   const t = useTranslations("nav");
   const pathname = usePathname();
   const publicProfileHref = usePublicProfileHref();
+  const pendingRequests = usePendingRequestsCount();
 
   return (
     <nav aria-label={t("label")} className={cn("flex flex-col gap-1", className)}>
@@ -96,6 +127,12 @@ export const Sidebar = ({ className }: { className?: string }) => {
           >
             <Icon aria-hidden className="size-4 shrink-0" />
             {t(labelKey)}
+            {labelKey === "requests" ? (
+              <PendingBadge
+                count={pendingRequests}
+                label={t("pendingRequests", { count: pendingRequests })}
+              />
+            ) : null}
           </Link>
         );
       })}

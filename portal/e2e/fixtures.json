@@ -30,5 +30,11 @@
   "expiredToken": "expired-token",
   "validToken": "valid-token",
   "confirmedToken": "already-confirmed-token",
-  "takenUsername": "ocupado"
+  "takenUsername": "ocupado",
+  "privateSlug": "privada",
+  "privateUserId": "cccccccc-cccc-cccc-cccc-cccccccccccc",
+  "privateClimberName": "Clara Montes",
+  "followerId": "dddddddd-dddd-dddd-dddd-dddddddddddd",
+  "followerSlug": "bea",
+  "followerName": "Bea Ríos"
 }
