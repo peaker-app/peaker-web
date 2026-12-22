@@ -6,6 +6,7 @@ import { PeakCard } from "@/components/features/peaks/PeakCard";
 import { PeakFilters } from "@/components/features/peaks/PeakFilters";
 import { PeakPagination } from "@/components/features/peaks/PeakPagination";
 import { PeakSearchInput } from "@/components/features/peaks/PeakSearchInput";
+import { PeakSortSelect } from "@/components/features/peaks/PeakSortSelect";
 import type { Locale } from "@/i18n/config";
 import { ApiError } from "@/lib/api/client";
 import { endpoints } from "@/lib/api/endpoints";
@@ -38,7 +39,7 @@ export async function generateMetadata({
     title: t("title"),
     description: t("search.help"),
     alternates: alternatesFor(locale as Locale, "/peaks"),
-    ...(query.q || query.page > 1 ? { robots: noIndex() } : {}),
+    ...(query.q || query.sort || query.page > 1 ? { robots: noIndex() } : {}),
   };
 }
 
@@ -54,6 +55,7 @@ const loadPeaks = (query: PeakQuery) => {
     ["region", query.region],
     ["minAltitude", query.minAltitude],
     ["maxAltitude", query.maxAltitude],
+    ["sort", query.sort],
   ] as const) {
     if (value) {
       search.set(key, value);
@@ -114,9 +116,12 @@ export default async function PeaksPage({
             <ErrorState message={failure} />
           ) : (
             <>
-              <p aria-live="polite" className="text-sm leading-relaxed text-start">
-                {t("search.results", { count: results?.totalCount ?? 0 })}
-              </p>
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <p aria-live="polite" className="text-sm leading-relaxed text-start">
+                  {t("search.results", { count: results?.totalCount ?? 0 })}
+                </p>
+                <PeakSortSelect query={query} />
+              </div>
 
               {results && results.items.length > 0 ? (
                 <>

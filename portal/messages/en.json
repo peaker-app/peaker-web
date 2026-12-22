@@ -197,6 +197,14 @@
       "search": "Search",
       "searchLabel": "Search with these filters"
     },
+    "sort": {
+      "label": "Sort by",
+      "recommended": "Recommended",
+      "altitudeDesc": "Highest first",
+      "altitudeAsc": "Lowest first",
+      "nameDesc": "Name Z-A",
+      "prominenceDesc": "Most prominent"
+    },
     "map": {
       "label": "Map of peaks",
       "textualAlternative": "The map is decorative: every peak is listed below with its coordinates.",

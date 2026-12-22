@@ -197,6 +197,14 @@
       "search": "搜索",
       "searchLabel": "使用这些筛选条件搜索"
     },
+    "sort": {
+      "label": "排序方式",
+      "recommended": "推荐",
+      "altitudeDesc": "最高优先",
+      "altitudeAsc": "最低优先",
+      "nameDesc": "名称 Z-A",
+      "prominenceDesc": "突出度最高"
+    },
     "map": {
       "label": "山峰地图",
       "textualAlternative": "地图仅作装饰：下方列出了每座山峰及其坐标。",
