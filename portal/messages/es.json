@@ -140,7 +140,13 @@
     },
     "featured": {
       "heading": "Picos destacados",
-      "seeAll": "Ver el catálogo completo"
+      "seeAll": "Ver el catálogo completo",
+      "nearbyHeading": "Picos destacados de tu zona",
+      "useMyArea": "Ver los de mi zona",
+      "locating": "Buscando tu ubicación…",
+      "locationUnavailable": "No hemos podido obtener tu ubicación; seguimos mostrando esta selección.",
+      "nearbyEmpty": "No hay picos cerca de ti; seguimos mostrando esta selección.",
+      "nearbyFailed": "No hemos podido cargar los picos de tu zona. Inténtalo más tarde."
     },
     "cta": {
       "heading": "¿Listo para tu próxima cumbre?",
