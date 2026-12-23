@@ -726,6 +726,13 @@
     "Notification": {
       "CursorInvalid": "La lista ha cambiado. Vuelve a cargarla desde el principio.",
       "SizeOutOfRange": "El tamaño de página no es válido."
+    },
+    "Comment": {
+      "BodyEmpty": "El comentario no puede estar vacío.",
+      "BodyTooLong": "El comentario no puede superar 1000 caracteres.",
+      "NotFound": "Ese comentario ya no existe o no puedes modificarlo.",
+      "Hidden": "Un comentario oculto por moderación no se puede editar.",
+      "RateLimited": "Has escrito muchos comentarios en poco tiempo. Espera un minuto."
     }
   },
   "ascentForm": {
@@ -1048,7 +1055,8 @@
     "loaded": "{count, plural, =0 {No hay entradas nuevas} one {# entrada nueva} other {# entradas nuevas}}",
     "item": {
       "title": "{name} subió {peak}",
-      "thumbnailAlt": "Foto de la ascensión de {name} a {peak}"
+      "thumbnailAlt": "Foto de la ascensión de {name} a {peak}",
+      "comments": "{count, plural, =0 {Comentar} one {# comentario} other {# comentarios}}"
     },
     "empty": {
       "title": "Tu feed está vacío",
@@ -1074,7 +1082,8 @@
       "title": {
         "Ascent": "Denunciar esta ascensión",
         "Photo": "Denunciar esta foto",
-        "Profile": "Denunciar este perfil"
+        "Profile": "Denunciar este perfil",
+        "Comment": "Denunciar este comentario"
       },
       "description": "Lo revisaremos en un plazo de 72 horas. La persona denunciada no sabrá quién la ha denunciado.",
       "reasonLabel": "Motivo",
@@ -1086,7 +1095,8 @@
       "close": "Cerrar",
       "done": "Denuncia enviada. Gracias por avisarnos.",
       "alreadyFiled": "Ya habías denunciado este contenido. Lo estamos revisando.",
-      "rateLimited": "Has enviado muchas denuncias en poco tiempo. Inténtalo dentro de un rato."
+      "rateLimited": "Has enviado muchas denuncias en poco tiempo. Inténtalo dentro de un rato.",
+      "commentTrigger": "Denunciar"
     },
     "notice": {
       "title": "Notificar contenido ilegal",
@@ -1142,12 +1152,14 @@
         "Hide": {
           "Ascent": "Hemos ocultado una de tus ascensiones",
           "Photo": "Hemos ocultado una de tus fotos",
-          "Profile": "Hemos ocultado tu perfil"
+          "Profile": "Hemos ocultado tu perfil",
+          "Comment": "Hemos ocultado uno de tus comentarios"
         },
         "Restore": {
           "Ascent": "Hemos restaurado una de tus ascensiones",
           "Photo": "Hemos restaurado una de tus fotos",
-          "Profile": "Hemos restaurado tu perfil"
+          "Profile": "Hemos restaurado tu perfil",
+          "Comment": "Hemos restaurado uno de tus comentarios"
         }
       },
       "reason": "Motivo",
@@ -1161,7 +1173,8 @@
       "view": {
         "Ascent": "Ver la ascensión",
         "Photo": "Ver la ascensión de la foto",
-        "Profile": "Ver tu perfil"
+        "Profile": "Ver tu perfil",
+        "Comment": "Ver el comentario"
       },
       "respond": "Si no estás de acuerdo, puedes responder escribiendo a <email>{address}</email>, sin perjuicio de acudir a los tribunales."
     },
@@ -1177,5 +1190,37 @@
       "action": "Ver los motivos"
     },
     "hiddenBadge": "Oculta por moderación"
+  },
+  "comments": {
+    "thread": {
+      "heading": "{count, plural, =0 {Comentarios} one {# comentario} other {# comentarios}}",
+      "empty": "Todavía no hay comentarios.",
+      "loadMore": "Ver más comentarios",
+      "loadingMore": "Cargando…",
+      "signIn": "Entra para comentar",
+      "added": "Comentario publicado.",
+      "saved": "Comentario guardado.",
+      "deleted": "Comentario borrado."
+    },
+    "form": {
+      "label": "Escribe un comentario",
+      "submit": "Publicar",
+      "sending": "Enviando…",
+      "counter": "{count} de {max} caracteres",
+      "errors": {
+        "empty": "Escribe algo antes de publicar.",
+        "tooLong": "El comentario no puede superar {max} caracteres.",
+        "rateLimited": "Has escrito muchos comentarios en poco tiempo. Espera un minuto y vuelve a intentarlo."
+      }
+    },
+    "item": {
+      "edited": "editado",
+      "edit": "Editar",
+      "editLabel": "Edita tu comentario",
+      "save": "Guardar",
+      "delete": "Borrar",
+      "deleteTitle": "¿Borrar este comentario?",
+      "deleteDescription": "Se borrará para siempre. No se puede deshacer."
+    }
   }
 }

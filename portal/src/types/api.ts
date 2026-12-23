@@ -359,7 +359,7 @@ export interface AddCollectionPeakRequest {
   peakId: string;
 }
 
-export type ModerationTargetType = "Ascent" | "Photo" | "Profile";
+export type ModerationTargetType = "Ascent" | "Photo" | "Profile" | "Comment";
 
 export type ReportReason =
   | "Spam"
@@ -434,4 +434,20 @@ export interface NotificationResponse {
   payload: unknown;
   createdAtUtc: string;
   readAtUtc: string | null;
+}
+
+export interface CommentResponse {
+  id: string;
+  ascentId: string;
+  authorId: string;
+  body: string;
+  createdAtUtc: string;
+  editedAtUtc: string | null;
+  isHidden: boolean;
+  canDelete: boolean;
+  canEdit: boolean;
+}
+
+export interface CommentBodyRequest {
+  body: string;
 }

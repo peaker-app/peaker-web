@@ -5,6 +5,7 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/Alert";
 import { Button } from "@/components/ui/Button";
 import { ConditionsSummary } from "@/components/features/ascents/ConditionsSummary";
 import { PhotoManager } from "@/components/features/ascents/PhotoManager";
+import { CommentThread } from "@/components/features/comments/CommentThread";
 import { HiddenContentBanner } from "@/components/features/moderation/HiddenContentBanner";
 import { KudosButton } from "@/components/features/social/KudosButton";
 import { VisibilityBadge } from "@/components/features/ascents/VisibilityBadge";
@@ -176,6 +177,8 @@ export default async function AscentDetailPage({
           <ConditionsSummary conditions={ascent.conditions} />
         </div>
       </div>
+
+      <CommentThread ascentId={ascent.id} mode="member" />
     </div>
   );
 }

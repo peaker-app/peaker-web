@@ -237,6 +237,45 @@ const fileReport = async (url, request) => {
     : { status: 202, body: { reportId: crypto.randomUUID() } };
 };
 
+const stubComment = (id, ascentId, overrides = {}) => ({
+  id,
+  ascentId,
+  authorId: fixtures.followerId,
+  body: "Gran día en la cumbre.",
+  createdAtUtc: "2026-12-23T09:00:00Z",
+  editedAtUtc: null,
+  isHidden: false,
+  canDelete: false,
+  canEdit: false,
+  ...overrides,
+});
+
+const ascentComments = (url, request) => {
+  const ascentId = url.pathname.split("/")[4];
+  const items = {
+    [fixtures.foreignAscentId]: [stubComment(fixtures.foreignCommentId, ascentId, { body: fixtures.scriptComment })],
+    [fixtures.ascentId]: isSignedIn(request)
+      ? [stubComment(fixtures.ownAscentCommentId, ascentId, { canDelete: true })]
+      : [stubComment(fixtures.ownAscentCommentId, ascentId)],
+  }[ascentId] ?? [];
+
+  return { items, page: 1, size: 20, totalCount: items.length, totalPages: items.length === 0 ? 0 : 1 };
+};
+
+const addComment = async (url, request) => {
+  const body = await readBody(request);
+
+  return {
+    status: 201,
+    body: stubComment(crypto.randomUUID(), url.pathname.split("/")[4], {
+      authorId: fixtures.userId,
+      body: body.body,
+      canEdit: true,
+      canDelete: true,
+    }),
+  };
+};
+
 const submitNotice = () => ({ status: 202, body: { reference: fixtures.noticeReference } });
 
 const moderationNotifications = (url, request) =>
@@ -492,6 +531,10 @@ const methodRoutes = [
   ["POST", /^\/api\/social\/reports$/, fileReport],
   ["POST", /^\/api\/social\/notices$/, submitNotice],
   ["GET", /^\/api\/social\/notifications$/, moderationNotifications],
+  ["GET", /^\/api\/social\/ascents\/[0-9a-f-]{36}\/comments$/, ascentComments],
+  ["POST", /^\/api\/social\/ascents\/[0-9a-f-]{36}\/comments$/, addComment],
+  ["PUT", /^\/api\/social\/comments\/[0-9a-f-]{36}$/, noContent],
+  ["DELETE", /^\/api\/social\/comments\/[0-9a-f-]{36}$/, noContent],
   ["GET", new RegExp(`^/api/ascents/${fixtures.foreignAscentId}$`), () => foreignAscent],
   ["GET", new RegExp(`^/api/ascents/${fixtures.hiddenAscentId}$`), () => hiddenAscent],
   ["GET", /^\/api\/social\/users\/[0-9a-f-]{36}\/summary$/, summary],
