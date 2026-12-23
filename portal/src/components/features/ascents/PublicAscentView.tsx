@@ -9,6 +9,7 @@ import {
 import { Breadcrumb } from "@/components/layout/Breadcrumb";
 import type { Locale } from "@/i18n/config";
 import { Link } from "@/i18n/navigation";
+import { CommentThread } from "@/components/features/comments/CommentThread";
 import { HiddenContentBanner } from "@/components/features/moderation/HiddenContentBanner";
 import { ReportButton } from "@/components/features/moderation/ReportButton";
 import { KudosButton } from "@/components/features/social/KudosButton";
@@ -114,6 +115,12 @@ export const PublicAscentView = async ({ ascent, author, peak, kudos, locale, ku
           <ConditionsSummary conditions={ascent.conditions} />
         </div>
       </div>
+
+      <CommentThread
+        ascentId={ascent.id}
+        mode={kudoMode === "anonymous" ? "anonymous" : "member"}
+        signInNext={`/ascents/${ascent.id}`}
+      />
     </div>
   );
 };

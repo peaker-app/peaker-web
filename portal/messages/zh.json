@@ -726,6 +726,13 @@
     "Notification": {
       "CursorInvalid": "列表已发生变化，请从头重新加载。",
       "SizeOutOfRange": "每页数量无效。"
+    },
+    "Comment": {
+      "BodyEmpty": "评论不能为空。",
+      "BodyTooLong": "评论不能超过 1000 个字符。",
+      "NotFound": "该评论已不存在，或你无法修改它。",
+      "Hidden": "因审核而隐藏的评论无法编辑。",
+      "RateLimited": "你在短时间内发表了太多评论，请等一分钟。"
     }
   },
   "ascentForm": {
@@ -1048,7 +1055,8 @@
     "loaded": "{count, plural, =0 {没有新条目} other {# 条新条目}}",
     "item": {
       "title": "{name} 登顶了 {peak}",
-      "thumbnailAlt": "{name} 登顶 {peak} 的照片"
+      "thumbnailAlt": "{name} 登顶 {peak} 的照片",
+      "comments": "{count, plural, =0 {评论} other {# 条评论}}"
     },
     "empty": {
       "title": "你的动态还是空的",
@@ -1074,7 +1082,8 @@
       "title": {
         "Ascent": "举报此登顶记录",
         "Photo": "举报此照片",
-        "Profile": "举报此个人资料"
+        "Profile": "举报此个人资料",
+        "Comment": "举报此评论"
       },
       "description": "我们会在 72 小时内审核。被举报者不会知道是谁举报了他。",
       "reasonLabel": "原因",
@@ -1086,7 +1095,8 @@
       "close": "关闭",
       "done": "举报已提交，感谢你告诉我们。",
       "alreadyFiled": "你之前已经举报过此内容，我们正在审核。",
-      "rateLimited": "你在短时间内提交了太多举报，请稍后再试。"
+      "rateLimited": "你在短时间内提交了太多举报，请稍后再试。",
+      "commentTrigger": "举报"
     },
     "notice": {
       "title": "举报违法内容",
@@ -1142,12 +1152,14 @@
         "Hide": {
           "Ascent": "我们隐藏了你的一条登顶记录",
           "Photo": "我们隐藏了你的一张照片",
-          "Profile": "我们隐藏了你的个人资料"
+          "Profile": "我们隐藏了你的个人资料",
+          "Comment": "我们隐藏了你的一条评论"
         },
         "Restore": {
           "Ascent": "我们恢复了你的一条登顶记录",
           "Photo": "我们恢复了你的一张照片",
-          "Profile": "我们恢复了你的个人资料"
+          "Profile": "我们恢复了你的个人资料",
+          "Comment": "我们恢复了你的一条评论"
         }
       },
       "reason": "原因",
@@ -1161,7 +1173,8 @@
       "view": {
         "Ascent": "查看登顶记录",
         "Photo": "查看照片所属的登顶记录",
-        "Profile": "查看你的个人资料"
+        "Profile": "查看你的个人资料",
+        "Comment": "查看评论"
       },
       "respond": "如果你不同意，可以写信至 <email>{address}</email> 进行答复，这不影响你诉诸法院的权利。"
     },
@@ -1177,5 +1190,37 @@
       "action": "查看理由"
     },
     "hiddenBadge": "已因审核隐藏"
+  },
+  "comments": {
+    "thread": {
+      "heading": "{count, plural, =0 {评论} other {# 条评论}}",
+      "empty": "还没有评论。",
+      "loadMore": "查看更多评论",
+      "loadingMore": "正在加载…",
+      "signIn": "登录后发表评论",
+      "added": "评论已发布。",
+      "saved": "评论已保存。",
+      "deleted": "评论已删除。"
+    },
+    "form": {
+      "label": "写下评论",
+      "submit": "发布",
+      "sending": "正在发送…",
+      "counter": "{count} / {max} 个字符",
+      "errors": {
+        "empty": "发布前请先写点内容。",
+        "tooLong": "评论不能超过 {max} 个字符。",
+        "rateLimited": "你在短时间内发表了太多评论，请等一分钟再试。"
+      }
+    },
+    "item": {
+      "edited": "已编辑",
+      "edit": "编辑",
+      "editLabel": "编辑你的评论",
+      "save": "保存",
+      "delete": "删除",
+      "deleteTitle": "删除这条评论？",
+      "deleteDescription": "它将被永久删除，且无法撤销。"
+    }
   }
 }

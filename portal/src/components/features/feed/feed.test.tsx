@@ -76,6 +76,18 @@ describe("FeedItem", () => {
     expect(screen.getByRole("link", { name: "Ana Peña" })).toHaveAttribute("href", "/climbers/ana");
   });
 
+  it("feedItem_commentCount_linksToTheThread", () => {
+    render(<FeedItem entry={entry("a1", { commentCount: 3 })} />, { wrapper: Wrapper });
+
+    expect(screen.getByRole("link", { name: "3 comments" })).toHaveAttribute("href", "/ascents/a1#comments");
+  });
+
+  it("feedItem_withoutComments_invitesToComment", () => {
+    render(<FeedItem entry={entry("a1")} />, { wrapper: Wrapper });
+
+    expect(screen.getByRole("link", { name: "Comment" })).toHaveAttribute("href", "/ascents/a1#comments");
+  });
+
   it("feedItem_followersOnly_isBadged", () => {
     render(<FeedItem entry={entry("a1", { visibility: "FollowersOnly" })} />, { wrapper: Wrapper });
 

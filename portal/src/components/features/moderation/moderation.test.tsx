@@ -229,6 +229,15 @@ describe("NotificationsPage", () => {
     expect(apiFetch).toHaveBeenCalledWith("social/notifications?size=20", undefined);
   });
 
+  it("notificationsPage_hiddenComment_linksToTheThread", async () => {
+    const hiddenComment: ModerationDecisionPayload = { ...decision, targetType: "Comment", targetId: "c1", ascentId: "a3" };
+    apiFetch.mockResolvedValue(page([notification("n1", hiddenComment)]));
+    render(<NotificationsPage contactEmail="hola@peaker.es" />, { wrapper: Wrapper });
+
+    expect(await screen.findByRole("heading", { name: "We've hidden one of your comments" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "View the comment" })).toHaveAttribute("href", "/ascents/a3#comments");
+  });
+
   it("notificationsPage_nothingYet_showsTheEmptyState", async () => {
     apiFetch.mockResolvedValue(page([]));
     render(<NotificationsPage contactEmail="hola@peaker.es" />, { wrapper: Wrapper });

@@ -726,6 +726,13 @@
     "Notification": {
       "CursorInvalid": "La liste a changé. Rechargez-la depuis le début.",
       "SizeOutOfRange": "La taille de page n'est pas valide."
+    },
+    "Comment": {
+      "BodyEmpty": "Le commentaire ne peut pas être vide.",
+      "BodyTooLong": "Le commentaire ne peut pas dépasser 1000 caractères.",
+      "NotFound": "Ce commentaire n'existe plus ou vous ne pouvez pas le modifier.",
+      "Hidden": "Un commentaire masqué par la modération ne peut pas être modifié.",
+      "RateLimited": "Vous avez écrit beaucoup de commentaires en peu de temps. Attendez une minute."
     }
   },
   "ascentForm": {
@@ -1048,7 +1055,8 @@
     "loaded": "{count, plural, =0 {Aucune nouvelle entrée} one {# nouvelle entrée} other {# nouvelles entrées}}",
     "item": {
       "title": "{name} a gravi {peak}",
-      "thumbnailAlt": "Photo de l'ascension de {peak} par {name}"
+      "thumbnailAlt": "Photo de l'ascension de {peak} par {name}",
+      "comments": "{count, plural, =0 {Commenter} one {# commentaire} other {# commentaires}}"
     },
     "empty": {
       "title": "Votre fil est vide",
@@ -1074,7 +1082,8 @@
       "title": {
         "Ascent": "Signaler cette ascension",
         "Photo": "Signaler cette photo",
-        "Profile": "Signaler ce profil"
+        "Profile": "Signaler ce profil",
+        "Comment": "Signaler ce commentaire"
       },
       "description": "Nous l'examinerons sous 72 heures. La personne signalée ne saura pas qui l'a signalée.",
       "reasonLabel": "Motif",
@@ -1086,7 +1095,8 @@
       "close": "Fermer",
       "done": "Signalement envoyé. Merci de nous avoir prévenus.",
       "alreadyFiled": "Vous aviez déjà signalé ce contenu. Nous l'examinons.",
-      "rateLimited": "Vous avez envoyé beaucoup de signalements en peu de temps. Réessayez dans un moment."
+      "rateLimited": "Vous avez envoyé beaucoup de signalements en peu de temps. Réessayez dans un moment.",
+      "commentTrigger": "Signaler"
     },
     "notice": {
       "title": "Signaler un contenu illicite",
@@ -1142,12 +1152,14 @@
         "Hide": {
           "Ascent": "Nous avons masqué l'une de vos ascensions",
           "Photo": "Nous avons masqué l'une de vos photos",
-          "Profile": "Nous avons masqué votre profil"
+          "Profile": "Nous avons masqué votre profil",
+          "Comment": "Nous avons masqué l'un de vos commentaires"
         },
         "Restore": {
           "Ascent": "Nous avons rétabli l'une de vos ascensions",
           "Photo": "Nous avons rétabli l'une de vos photos",
-          "Profile": "Nous avons rétabli votre profil"
+          "Profile": "Nous avons rétabli votre profil",
+          "Comment": "Nous avons rétabli l'un de vos commentaires"
         }
       },
       "reason": "Motif",
@@ -1161,7 +1173,8 @@
       "view": {
         "Ascent": "Voir l'ascension",
         "Photo": "Voir l'ascension de la photo",
-        "Profile": "Voir votre profil"
+        "Profile": "Voir votre profil",
+        "Comment": "Voir le commentaire"
       },
       "respond": "Si vous n'êtes pas d'accord, vous pouvez répondre en écrivant à <email>{address}</email>, sans préjudice d'un recours devant les tribunaux."
     },
@@ -1177,5 +1190,37 @@
       "action": "Voir les motifs"
     },
     "hiddenBadge": "Masquée par la modération"
+  },
+  "comments": {
+    "thread": {
+      "heading": "{count, plural, =0 {Commentaires} one {# commentaire} other {# commentaires}}",
+      "empty": "Aucun commentaire pour l'instant.",
+      "loadMore": "Voir plus de commentaires",
+      "loadingMore": "Chargement…",
+      "signIn": "Connectez-vous pour commenter",
+      "added": "Commentaire publié.",
+      "saved": "Commentaire enregistré.",
+      "deleted": "Commentaire supprimé."
+    },
+    "form": {
+      "label": "Écrivez un commentaire",
+      "submit": "Publier",
+      "sending": "Envoi…",
+      "counter": "{count} sur {max} caractères",
+      "errors": {
+        "empty": "Écrivez quelque chose avant de publier.",
+        "tooLong": "Le commentaire ne peut pas dépasser {max} caractères.",
+        "rateLimited": "Vous avez écrit beaucoup de commentaires en peu de temps. Attendez une minute et réessayez."
+      }
+    },
+    "item": {
+      "edited": "modifié",
+      "edit": "Modifier",
+      "editLabel": "Modifiez votre commentaire",
+      "save": "Enregistrer",
+      "delete": "Supprimer",
+      "deleteTitle": "Supprimer ce commentaire ?",
+      "deleteDescription": "Il sera supprimé définitivement. Cette action est irréversible."
+    }
   }
 }

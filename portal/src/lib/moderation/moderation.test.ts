@@ -147,6 +147,8 @@ describe("notifications", () => {
     [{ targetType: "Photo", targetId: "p1", ascentId: "a2" }, "/dashboard/ascents/a2"],
     [{ targetType: "Photo", targetId: "p1", ascentId: null }, undefined],
     [{ targetType: "Profile", targetId: "u1", ascentId: null }, "/dashboard/settings/profile"],
+    [{ targetType: "Comment", targetId: "c1", ascentId: "a3" }, "/ascents/a3#comments"],
+    [{ targetType: "Comment", targetId: "c1", ascentId: null }, undefined],
   ] as const)("decisionTargetHref_%o", (target, expected) => {
     expect(decisionTargetHref({ ...decision, ...target })).toBe(expected);
   });

@@ -1,4 +1,4 @@
-import { ImageIcon } from "lucide-react";
+import { ImageIcon, MessageCircleIcon } from "lucide-react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
 import { VisibilityBadge } from "@/components/features/ascents/VisibilityBadge";
@@ -72,11 +72,20 @@ export const FeedItem = ({ entry }: { entry: FeedEntry }) => {
           {date ? format.dateTime(date, { dateStyle: "long" }) : item.ascentDate}
         </p>
         <AuthorLine entry={entry} name={name} />
-        <KudosButton
-          ascentId={item.ascentId}
-          initial={{ count: item.kudosCount, hasKudoed: item.hasKudoed }}
-          mode="member"
-        />
+        <div className="flex flex-wrap items-center gap-2">
+          <KudosButton
+            ascentId={item.ascentId}
+            initial={{ count: item.kudosCount, hasKudoed: item.hasKudoed }}
+            mode="member"
+          />
+          <Link
+            href={`/ascents/${item.ascentId}#comments`}
+            className="inline-flex min-h-11 items-center gap-1 px-1 text-sm text-muted-foreground hover:underline"
+          >
+            <MessageCircleIcon aria-hidden className="size-4" />
+            {t("comments", { count: item.commentCount })}
+          </Link>
+        </div>
       </div>
       {item.visibility === "Public" ? null : <VisibilityBadge value={item.visibility} />}
     </article>

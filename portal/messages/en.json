@@ -797,6 +797,13 @@
     "Notification": {
       "CursorInvalid": "The list has changed. Load it again from the start.",
       "SizeOutOfRange": "The page size isn't valid."
+    },
+    "Comment": {
+      "BodyEmpty": "The comment can't be empty.",
+      "BodyTooLong": "The comment can't be longer than 1000 characters.",
+      "NotFound": "That comment no longer exists or you can't change it.",
+      "Hidden": "A comment hidden by moderation can't be edited.",
+      "RateLimited": "You've written a lot of comments in a short time. Wait a minute."
     }
   },
   "settings": {
@@ -1048,7 +1055,8 @@
     "loaded": "{count, plural, =0 {No new entries} one {# new entry} other {# new entries}}",
     "item": {
       "title": "{name} climbed {peak}",
-      "thumbnailAlt": "Photo of {name}'s ascent of {peak}"
+      "thumbnailAlt": "Photo of {name}'s ascent of {peak}",
+      "comments": "{count, plural, =0 {Comment} one {# comment} other {# comments}}"
     },
     "empty": {
       "title": "Your feed is empty",
@@ -1074,7 +1082,8 @@
       "title": {
         "Ascent": "Report this ascent",
         "Photo": "Report this photo",
-        "Profile": "Report this profile"
+        "Profile": "Report this profile",
+        "Comment": "Report this comment"
       },
       "description": "We'll review it within 72 hours. The person you report won't know who reported them.",
       "reasonLabel": "Reason",
@@ -1086,7 +1095,8 @@
       "close": "Close",
       "done": "Report sent. Thanks for letting us know.",
       "alreadyFiled": "You'd already reported this content. We're reviewing it.",
-      "rateLimited": "You've sent a lot of reports in a short time. Try again in a while."
+      "rateLimited": "You've sent a lot of reports in a short time. Try again in a while.",
+      "commentTrigger": "Report"
     },
     "notice": {
       "title": "Report illegal content",
@@ -1142,12 +1152,14 @@
         "Hide": {
           "Ascent": "We've hidden one of your ascents",
           "Photo": "We've hidden one of your photos",
-          "Profile": "We've hidden your profile"
+          "Profile": "We've hidden your profile",
+          "Comment": "We've hidden one of your comments"
         },
         "Restore": {
           "Ascent": "We've restored one of your ascents",
           "Photo": "We've restored one of your photos",
-          "Profile": "We've restored your profile"
+          "Profile": "We've restored your profile",
+          "Comment": "We've restored one of your comments"
         }
       },
       "reason": "Reason",
@@ -1161,7 +1173,8 @@
       "view": {
         "Ascent": "View the ascent",
         "Photo": "View the photo's ascent",
-        "Profile": "View your profile"
+        "Profile": "View your profile",
+        "Comment": "View the comment"
       },
       "respond": "If you disagree, you can reply by writing to <email>{address}</email>, without prejudice to going to court."
     },
@@ -1177,5 +1190,37 @@
       "action": "See the reasons"
     },
     "hiddenBadge": "Hidden by moderation"
+  },
+  "comments": {
+    "thread": {
+      "heading": "{count, plural, =0 {Comments} one {# comment} other {# comments}}",
+      "empty": "No comments yet.",
+      "loadMore": "See more comments",
+      "loadingMore": "Loading…",
+      "signIn": "Sign in to comment",
+      "added": "Comment posted.",
+      "saved": "Comment saved.",
+      "deleted": "Comment deleted."
+    },
+    "form": {
+      "label": "Write a comment",
+      "submit": "Post",
+      "sending": "Sending…",
+      "counter": "{count} of {max} characters",
+      "errors": {
+        "empty": "Write something before posting.",
+        "tooLong": "The comment can't be longer than {max} characters.",
+        "rateLimited": "You've written a lot of comments in a short time. Wait a minute and try again."
+      }
+    },
+    "item": {
+      "edited": "edited",
+      "edit": "Edit",
+      "editLabel": "Edit your comment",
+      "save": "Save",
+      "delete": "Delete",
+      "deleteTitle": "Delete this comment?",
+      "deleteDescription": "It will be deleted for good. This can't be undone."
+    }
   }
 }
