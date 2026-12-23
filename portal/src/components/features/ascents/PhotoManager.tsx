@@ -7,6 +7,7 @@ import Image from "next/image";
 import { useId, useState } from "react";
 import { toast } from "sonner";
 import { ConfirmDialog } from "@/components/feedback/ConfirmDialog";
+import { HiddenBadge } from "@/components/features/moderation/HiddenBadge";
 import { Button } from "@/components/ui/Button";
 import { useProblemMessage } from "@/hooks/useProblemToast";
 import { useRouter } from "@/i18n/navigation";
@@ -92,6 +93,7 @@ export const PhotoManager = ({
                 height={thumbnailHeight}
                 className="h-32 w-full rounded-md object-cover"
               />
+              {photo.moderationStatus === "Hidden" ? <HiddenBadge className="self-start" /> : null}
               <Button
                 variant="ghost"
                 size="sm"

@@ -9,6 +9,8 @@ import {
 import { Breadcrumb } from "@/components/layout/Breadcrumb";
 import type { Locale } from "@/i18n/config";
 import { Link } from "@/i18n/navigation";
+import { HiddenContentBanner } from "@/components/features/moderation/HiddenContentBanner";
+import { ReportButton } from "@/components/features/moderation/ReportButton";
 import { KudosButton } from "@/components/features/social/KudosButton";
 import type { PublicAscentData } from "@/lib/ascents/publicAscent";
 import type { KudoMode } from "@/lib/social/kudos";
@@ -52,6 +54,8 @@ const AscentNotesColumn = async ({ ascent }: { ascent: AscentResponse }) => {
 
 export const PublicAscentView = async ({ ascent, author, peak, kudos, locale, kudoMode }: PublicAscentViewProps) => {
   const t = await getTranslations("ascents.public");
+  const report = await getTranslations("moderation.report");
+  const reportable = kudoMode === "member";
   const header = await getTranslations("ascents.header");
   const units = await getTranslations("units");
   const format = await getFormatter();
@@ -79,15 +83,28 @@ export const PublicAscentView = async ({ ascent, author, peak, kudos, locale, ku
         ) : null}
       </header>
 
-      <PhotoGallery photos={ascent.photos} peakName={ascent.peakName} />
+      {ascent.moderationStatus === "Hidden" ? <HiddenContentBanner kind="ascent" /> : null}
 
-      {kudos ? (
-        <KudosButton
-          ascentId={ascent.id}
-          initial={kudos}
-          mode={kudoMode}
-          signInNext={`/ascents/${ascent.id}`}
-        />
+      <PhotoGallery
+        photos={ascent.photos}
+        peakName={ascent.peakName}
+        reportableAscentId={reportable ? ascent.id : undefined}
+      />
+
+      {kudos || reportable ? (
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          {kudos ? (
+            <KudosButton
+              ascentId={ascent.id}
+              initial={kudos}
+              mode={kudoMode}
+              signInNext={`/ascents/${ascent.id}`}
+            />
+          ) : null}
+          {reportable ? (
+            <ReportButton target={{ type: "Ascent", id: ascent.id }} label={report("ascentTrigger")} />
+          ) : null}
+        </div>
       ) : null}
 
       <div className="grid gap-6 md:grid-cols-2">

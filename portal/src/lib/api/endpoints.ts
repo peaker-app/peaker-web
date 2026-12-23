@@ -63,6 +63,9 @@ export const endpoints = {
     blocks: "social/blocks",
     block: (userId: string) => `social/blocks/${userId}`,
     myExport: "social/me/export",
+    reports: "social/reports",
+    notices: "social/notices",
+    notifications: "social/notifications",
   },
 } as const;
 

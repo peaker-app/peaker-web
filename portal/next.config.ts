@@ -16,8 +16,15 @@ const globalSecurityHeaders = [
   },
 ];
 
+const legalEntityVariables = ["LEGAL_HOLDER", "LEGAL_TAX_ID", "LEGAL_ADDRESS", "LEGAL_EMAIL", "LEGAL_DPO"] as const;
+
+const buildTimeLegalEntity = Object.fromEntries(
+  legalEntityVariables.map((name) => [name, process.env[name] ?? ""]),
+);
+
 const nextConfig: NextConfig = {
   ...(process.env.BUILD_STANDALONE ? { output: "standalone" as const } : {}),
+  env: buildTimeLegalEntity,
   poweredByHeader: false,
   images: {
     remotePatterns: [

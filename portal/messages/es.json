@@ -67,7 +67,8 @@
     "accountMenu": "Menú de cuenta",
     "climbers": "Montañeros",
     "requests": "Solicitudes",
-    "pendingRequests": "{count, plural, one {# solicitud pendiente} other {# solicitudes pendientes}}"
+    "pendingRequests": "{count, plural, one {# solicitud pendiente} other {# solicitudes pendientes}}",
+    "notifications": "Notificaciones"
   },
   "footer": {
     "tagline": "Busca las montañas del mundo y registra tus ascensiones.",
@@ -77,7 +78,8 @@
       "notice": "Aviso legal",
       "privacy": "Privacidad",
       "cookies": "Cookies",
-      "terms": "Condiciones de uso"
+      "terms": "Condiciones de uso",
+      "report": "Notificar contenido ilegal"
     }
   },
   "units": {
@@ -713,6 +715,17 @@
     "Feed": {
       "CursorInvalid": "No se pudo continuar el feed. Lo hemos recargado desde el principio.",
       "SizeOutOfRange": "El feed admite entre 1 y 50 entradas por página."
+    },
+    "Report": {
+      "DetailsTooLong": "El detalle no puede superar 1000 caracteres.",
+      "OwnContent": "No puedes denunciar tu propio contenido.",
+      "TargetNotFound": "Ese contenido ya no existe o ya no puedes verlo.",
+      "AlreadyFiled": "Ya habías denunciado este contenido.",
+      "RateLimited": "Has enviado muchas denuncias en poco tiempo. Inténtalo dentro de un rato."
+    },
+    "Notification": {
+      "CursorInvalid": "La lista ha cambiado. Vuelve a cargarla desde el principio.",
+      "SizeOutOfRange": "El tamaño de página no es válido."
     }
   },
   "ascentForm": {
@@ -987,6 +1000,9 @@
         "description": "Dejará de seguirte sin recibir ningún aviso. Si tu perfil es público, podrá volver a seguirte.",
         "action": "Retirar",
         "done": "{name} ya no te sigue."
+      },
+      "report": {
+        "menuItem": "Denunciar"
       }
     },
     "blocked": {
@@ -1039,5 +1055,127 @@
       "description": "Sigue a otros montañeros para ver aquí sus ascensiones.",
       "action": "Buscar montañeros"
     }
+  },
+  "moderation": {
+    "reasons": {
+      "Spam": "Spam o publicidad no deseada",
+      "Harassment": "Acoso o intimidación",
+      "HateSpeech": "Incitación al odio",
+      "Violence": "Violencia o amenazas",
+      "SexualContent": "Contenido sexual",
+      "IllegalContent": "Otro contenido ilegal",
+      "IntellectualProperty": "Infracción de propiedad intelectual",
+      "PersonalData": "Datos personales publicados sin permiso",
+      "Other": "Otro motivo"
+    },
+    "report": {
+      "ascentTrigger": "Denunciar ascensión",
+      "photoTrigger": "Denunciar foto",
+      "title": {
+        "Ascent": "Denunciar esta ascensión",
+        "Photo": "Denunciar esta foto",
+        "Profile": "Denunciar este perfil"
+      },
+      "description": "Lo revisaremos en un plazo de 72 horas. La persona denunciada no sabrá quién la ha denunciado.",
+      "reasonLabel": "Motivo",
+      "reasonRequired": "Elige un motivo.",
+      "detailsLabel": "Detalle (opcional)",
+      "detailsHelp": "Cualquier dato que nos ayude a valorarlo. {count} de {max} caracteres.",
+      "submit": "Enviar denuncia",
+      "submitting": "Enviando…",
+      "close": "Cerrar",
+      "done": "Denuncia enviada. Gracias por avisarnos.",
+      "alreadyFiled": "Ya habías denunciado este contenido. Lo estamos revisando.",
+      "rateLimited": "Has enviado muchas denuncias en poco tiempo. Inténtalo dentro de un rato."
+    },
+    "notice": {
+      "title": "Notificar contenido ilegal",
+      "intro": "Si crees que algo publicado en Peaker es ilegal, cuéntanoslo con este formulario. No necesitas tener una cuenta.",
+      "deadline": "Valoramos cada aviso en un plazo de 72 horas y, si confirmamos que el contenido es ilícito, lo retiramos de inmediato. Te escribiremos al correo que indiques para confirmarte que lo hemos recibido y para comunicarte la decisión.",
+      "dataUse": "Usamos tu nombre y tu correo solo para tramitar el aviso. Los conservamos seis meses después de resolverlo y nunca se los mostramos a quien publicó el contenido. Más información en la <privacy>política de privacidad</privacy>.",
+      "fields": {
+        "name": "Nombre y apellidos",
+        "email": "Correo electrónico",
+        "contentUrl": "Dirección del contenido",
+        "contentUrlHelp": "Copia la dirección completa de la página de Peaker donde está el contenido.",
+        "explanation": "Por qué crees que es ilegal",
+        "explanationHelp": "Explícalo con el mayor detalle posible. Hasta {max} caracteres.",
+        "goodFaith": "Declaro que la información de este aviso es exacta y completa, y que lo envío de buena fe."
+      },
+      "errors": {
+        "required": "Este campo es obligatorio.",
+        "tooLong": "No puede superar {max} caracteres.",
+        "invalid": "Revisa este campo.",
+        "email": {
+          "invalid": "Escribe un correo válido."
+        },
+        "contentUrl": {
+          "invalid": "Escribe la dirección completa, empezando por https://."
+        },
+        "reason": {
+          "required": "Elige un motivo."
+        },
+        "goodFaith": {
+          "required": "Para enviar el aviso tienes que marcar esta declaración."
+        }
+      },
+      "submit": "Enviar aviso",
+      "submitting": "Enviando…",
+      "rateLimited": "Se han enviado demasiados avisos desde esta conexión. Inténtalo de nuevo dentro de una hora.",
+      "received": {
+        "title": "Hemos recibido tu aviso",
+        "body": "Te hemos enviado un acuse de recibo por correo. Lo valoraremos en un plazo de 72 horas y te comunicaremos la decisión.",
+        "reference": "Número de referencia:"
+      }
+    },
+    "notifications": {
+      "title": "Notificaciones",
+      "intro": "Aquí recibes las decisiones de moderación que afectan a tu contenido, con sus motivos.",
+      "emptyTitle": "No tienes notificaciones",
+      "emptyDescription": "Si alguna vez tenemos que ocultar o restaurar algo tuyo, te lo explicaremos aquí.",
+      "loadMore": "Cargar más",
+      "loadingMore": "Cargando…",
+      "loaded": "{count, plural, =0 {No hay más notificaciones} one {# notificación más} other {# notificaciones más}}"
+    },
+    "decision": {
+      "title": {
+        "Hide": {
+          "Ascent": "Hemos ocultado una de tus ascensiones",
+          "Photo": "Hemos ocultado una de tus fotos",
+          "Profile": "Hemos ocultado tu perfil"
+        },
+        "Restore": {
+          "Ascent": "Hemos restaurado una de tus ascensiones",
+          "Photo": "Hemos restaurado una de tus fotos",
+          "Profile": "Hemos restaurado tu perfil"
+        }
+      },
+      "reason": "Motivo",
+      "statement": "Explicación",
+      "origin": "Origen",
+      "origins": {
+        "OwnInitiative": "Revisión propia de Peaker",
+        "UserReport": "Denuncia de otro usuario",
+        "ExternalNotice": "Aviso de un tercero"
+      },
+      "view": {
+        "Ascent": "Ver la ascensión",
+        "Photo": "Ver la ascensión de la foto",
+        "Profile": "Ver tu perfil"
+      },
+      "respond": "Si no estás de acuerdo, puedes responder escribiendo a <email>{address}</email>, sin perjuicio de acudir a los tribunales."
+    },
+    "hiddenBanner": {
+      "ascent": {
+        "title": "Esta ascensión está oculta",
+        "description": "La hemos ocultado por una decisión de moderación. Solo la ves tú."
+      },
+      "profile": {
+        "title": "Tu perfil está oculto",
+        "description": "Lo hemos ocultado por una decisión de moderación. Nadie más puede verlo ni encontrarlo."
+      },
+      "action": "Ver los motivos"
+    },
+    "hiddenBadge": "Oculta por moderación"
   }
 }

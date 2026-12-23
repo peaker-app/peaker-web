@@ -16,6 +16,7 @@ const staticPaths = [
   "/legal/privacy",
   "/legal/cookies",
   "/legal/terms",
+  "/legal/report",
 ] as const;
 const urlsPerSitemap = 50_000;
 const catalogueBatchSize = 100;

@@ -7,6 +7,7 @@ const legalLinks = [
   { href: "/legal/privacy", key: "privacy" },
   { href: "/legal/cookies", key: "cookies" },
   { href: "/legal/terms", key: "terms" },
+  { href: "/legal/report", key: "report" },
 ] as const;
 
 export const Footer = async () => {

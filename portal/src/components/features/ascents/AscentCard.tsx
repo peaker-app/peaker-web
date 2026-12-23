@@ -2,6 +2,7 @@ import { ImageIcon } from "lucide-react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
 import { VisibilityBadge } from "@/components/features/ascents/VisibilityBadge";
+import { HiddenBadge } from "@/components/features/moderation/HiddenBadge";
 import type { Locale } from "@/i18n/config";
 import { Link } from "@/i18n/navigation";
 import { formatAltitude, parseDateOnly } from "@/lib/format";
@@ -70,6 +71,7 @@ export const AscentCard = ({
           {readableDate}
         </p>
       </div>
+      {showVisibility && ascent.moderationStatus === "Hidden" ? <HiddenBadge /> : null}
       {showVisibility ? <VisibilityBadge value={ascent.visibility} /> : null}
     </li>
   );

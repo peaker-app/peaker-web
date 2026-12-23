@@ -2,6 +2,7 @@
 
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { VisibilityBadge } from "@/components/features/ascents/VisibilityBadge";
+import { HiddenBadge } from "@/components/features/moderation/HiddenBadge";
 import type { Locale } from "@/i18n/config";
 import { Link } from "@/i18n/navigation";
 import { formatAltitude, parseDateOnly } from "@/lib/format";
@@ -69,7 +70,10 @@ export const AscentTable = ({
                     : ascent.ascentDate}
                 </td>
                 <td className="p-3">
-                  <VisibilityBadge value={ascent.visibility} />
+                  <div className="flex flex-wrap gap-1">
+                    <VisibilityBadge value={ascent.visibility} />
+                    {ascent.moderationStatus === "Hidden" ? <HiddenBadge /> : null}
+                  </div>
                 </td>
                 <td className="p-3">
                   <Link

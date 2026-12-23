@@ -19,14 +19,21 @@
           ]
         },
         {
-          "heading": "2. Purpose",
+          "heading": "2. Point of contact",
+          "body": [
+            "For the purposes of Articles 11 and 12 of Regulation (EU) 2022/2065, the Digital Services Act, Peaker's single point of contact for Member State authorities, the European Commission, the European Board for Digital Services and the recipients of the service is the email address {email}. You can write to us in Spanish or in English.",
+            "To notify us of content you consider illegal, use the \"Report illegal content\" form, linked at the bottom of every page: that way the notice reaches us with the details we need to assess it within 72 hours."
+          ]
+        },
+        {
+          "heading": "3. Purpose",
           "body": [
             "Peaker is a platform for browsing a worldwide catalogue of mountains and logging ascents. Browsing the catalogue is open to anyone; logging ascents requires an account.",
             "Using the site makes you a user and implies acceptance of this legal notice and of the terms of use."
           ]
         },
         {
-          "heading": "3. Intellectual property",
+          "heading": "4. Intellectual property",
           "body": [
             "The code, design and graphic elements of the site belong to the holder. Mountain catalogue data comes from Wikidata and is used under its licence. Peak photographs come from Wikimedia Commons and keep their authors' licence and attribution.",
             "When Wikidata does not give a mountain's altitude, it is estimated from a digital terrain model and the peak page shows it as estimated. That model comes from the Mapzen Terrain Tiles, which aggregate data from the following sources, whose attribution is reproduced in its original form:",
@@ -35,15 +42,15 @@
           ]
         },
         {
-          "heading": "4. Disclaimer",
+          "heading": "5. Disclaimer",
           "body": [
             "Catalogue information comes from external sources and may contain errors or omissions. Peaker does not guarantee its accuracy or currency.",
             "Mountains are dangerous. The information on this site is indicative and is no substitute for preparation, training or your own judgement. The holder is not liable for decisions made on the basis of it.",
-            "The holder is not responsible for content published by users nor for third-party sites linked from here."
+            "The holder is not responsible for content published by users nor for third-party sites linked from here. When we obtain actual knowledge that content is unlawful, we'll act diligently to remove it, following the procedure described in the terms of use."
           ]
         },
         {
-          "heading": "5. Governing law",
+          "heading": "6. Governing law",
           "body": [
             "This legal notice is governed by Spanish law. Any dispute will be heard by the courts designated by the applicable consumer protection rules."
           ]
@@ -66,6 +73,7 @@
             "Profile: display name, profile address, bio, country and profile picture, if you fill them in. Purpose: to show your climber profile. Legal basis: performance of the contract. Your display name, profile address, picture and follower and following counts are always public and appear in the climber search, even if your profile is private. With a private profile, your bio, country, stats, ascents and follower and following lists are only visible to you and your approved followers.",
             "Ascents: date, companions, route notes, conditions, visibility and photographs. Purpose: to record and display your ascents according to the visibility you choose. Legal basis: performance of the contract.",
             "Social activity: who you follow, who follows you, the follow requests you send and receive, who you have blocked and the kudos you give to ascents, with their dates. Purpose: to provide the social features and let you cut off contact with another user. Legal basis: performance of the contract. Your follower and following lists are visible to other users according to your profile's visibility; a request is only visible to the person who sends it and the person who receives it. Only you can see your blocked list: the people you block aren't notified, although they stop seeing your profile while signed in. Anyone who can see an ascent also sees how many kudos it has and who gave them; if you have blocked someone, your kudos appear to them as “Peaker account”.",
+            "Reports and notices: if you report content, we keep your user identifier, what you reported, the reason and any details you write; if you send us a notice of illegal content, your name, your email and what you tell us in it. We also keep the record of every moderation decision —what was hidden or restored, why and when— and the statement of reasons we send to whoever published the content. Purpose: handling reports and notices of unlawful content, and explaining decisions to the people they affect. Legal basis: compliance with a legal obligation (Art. 6(1)(c) GDPR), in connection with Articles 16 and 17 of Regulation (EU) 2022/2065, the Digital Services Act. Whoever published the content never learns who reported it or who sent the notice.",
             "Security: we record failed sign-in attempts and email dispatches, but we store only a cryptographic digest of the identifier and the IP address, never their value. Purpose: to prevent abuse and brute force. Legal basis: legitimate interest (art. 6.1.f)."
           ]
         },
@@ -73,7 +81,7 @@
           "heading": "3. Who else sees your data",
           "body": [
             "Cloudinary: hosts and delivers your photographs. Before uploading we re-encode them and strip their metadata, including the GPS coordinates summit photos usually carry.",
-            "Domain email provider: sends confirmation and password recovery messages.",
+            "Domain email provider: sends confirmation and password recovery messages, and the acknowledgements and decisions for notices of illegal content.",
             "{mapProvider}: when the map loads, your browser requests tiles from their servers, which receive your IP address. That is why the map does not load until you consent.",
             "Wikimedia Commons: when a mountain photograph is shown, your browser requests it from their servers.",
             "Have I Been Pwned: when you choose a password we check it against known breaches. We only send the first five characters of the password's cryptographic digest, which cannot be used to reconstruct it or to identify you.",
@@ -85,7 +93,8 @@
           "body": [
             "Your account and your content, for as long as the account is active.",
             "Security records, thirty days. Closed sessions, ninety days. Confirmation and recovery links already used or expired, thirty days.",
-            "When you close your account we delete your profile, your ascents, your photographs, your follows in both directions, your follow requests the blocks you have made or received and the kudos you have given, and replace your email with an irreversible pseudonym. We keep that pseudonymised row indefinitely for one specific reason: to stop anyone else from signing up with your email or your username."
+            "The details of anyone who sends us a notice of illegal content —their name and email—, six months after it's resolved. The record of moderation decisions and the statements of reasons, two years, so that we can respond to a complaint or to a request from an authority.",
+            "When you close your account we delete your profile, your ascents, your photographs, your follows in both directions, your follow requests, the blocks you have made or received, the kudos you have given and your notifications, and replace your email with an irreversible pseudonym. The reports you have filed are kept, but without any detail that identifies you. We keep the pseudonymised row indefinitely for one specific reason: to stop anyone else from signing up with your email or your username."
           ]
         },
         {
@@ -173,29 +182,42 @@
             "Publishing unlawful or defamatory content, content inciting hatred, or content infringing third-party rights.",
             "Impersonating someone else or creating accounts automatically.",
             "Attempting to access other people's accounts, probing the security of the service or degrading it with mass requests.",
-            "Systematically extracting content to reuse it outside Peaker."
+            "Systematically extracting content to reuse it outside Peaker.",
+            "Using follows, kudos, comments or any other feature that lets you interact with other users to harass or intimidate them, to impersonate someone else or to send spam. You can block any user at any time, and blocking takes effect immediately."
           ]
         },
         {
-          "heading": "5. Suspension",
+          "heading": "5. Content moderation",
+          "body": [
+            "How to report. If you have an account, you can report an ascent, a photo or a profile from its own page with the \"Report\" option. In addition, anyone, with or without an account, can notify us of content they consider illegal using the \"Report illegal content\" form, linked at the bottom of every page, giving their name, their email, the address of the content, the reason and an explanation. We'll send them an acknowledgement and tell them our decision.",
+            "Deadline. We assess every report and every notice within 72 hours. If we confirm that the content is unlawful or breaches these terms, we remove it straight away.",
+            "Measures. We can hide the content —an ascent, a photo or a whole profile—, which then stops being visible to other users and to visitors, although its author can still see it marked as hidden. If we review the decision, we can restore it. In serious or repeated cases we can also suspend or close the account, as set out in the next section.",
+            "Notice to the person affected. Whoever published the content receives, in their notifications, a statement of reasons with the measure taken, the reason, a specific explanation and whether the decision followed a report, a notice or our own review. We never reveal who reported them.",
+            "How to respond. If you disagree with a decision, write to us at {email} explaining why and we'll review the case. This doesn't limit your right to go to court.",
+            "Serious offences. If we become aware of information that gives rise to a suspicion of a criminal offence threatening people's life or safety, we'll inform the competent authorities immediately, as required by Article 18 of Regulation (EU) 2022/2065, the Digital Services Act."
+          ]
+        },
+        {
+          "heading": "6. Suspension",
           "body": [
             "We may suspend or close an account that breaches these terms. Where reasonable we will warn you first and explain why."
           ]
         },
         {
-          "heading": "6. Availability and liability",
+          "heading": "7. Availability and liability",
           "body": [
             "Peaker is provided «as is». We aim to keep it available and its data correct, but we do not guarantee that there will be no interruptions or errors.",
             "Mountain information is indicative and is no substitute for preparation or your own judgement in mountain activities."
           ]
         },
         {
-          "heading": "7. Governing law",
+          "heading": "8. Governing law",
           "body": [
             "These terms are governed by Spanish law, without prejudice to the rights granted to users by consumer protection rules."
           ]
         }
-      ]
+      ],
+      "noticeLink": "Report illegal content"
     },
     "banner": {
       "title": "Cookies and the third-party map",

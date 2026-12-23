@@ -43,5 +43,10 @@
   "feedOlderPeakName": "Monte Perdido",
   "blockedSlug": "dani",
   "blockedUserId": "e1e1e1e1-e1e1-e1e1-e1e1-e1e1e1e1e1e1",
-  "blockedName": "Dani Ruiz"
+  "blockedName": "Dani Ruiz",
+  "foreignAscentId": "f1f1f1f1-f1f1-f1f1-f1f1-f1f1f1f1f1f1",
+  "foreignPhotoId": "f2f2f2f2-f2f2-f2f2-f2f2-f2f2f2f2f2f2",
+  "hiddenAscentId": "a2a2a2a2-a2a2-a2a2-a2a2-a2a2a2a2a2a2",
+  "noticeReference": "0193f2c4-aaaa-7bbb-8ccc-123456789abc",
+  "moderationStatement": "Las notas de ruta incluyen datos personales de terceros."
 }

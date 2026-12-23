@@ -19,14 +19,21 @@
           ]
         },
         {
-          "heading": "2. Objeto",
+          "heading": "2. Punto de contacto",
+          "body": [
+            "A efectos de los artículos 11 y 12 del Reglamento (UE) 2022/2065, de Servicios Digitales, el punto de contacto único de Peaker para las autoridades de los Estados miembros, la Comisión Europea, la Junta Europea de Servicios Digitales y los usuarios del servicio es el correo {email}. Puedes escribirnos en español o en inglés.",
+            "Para notificar un contenido que consideres ilegal, usa el formulario «Notificar contenido ilegal», enlazado al pie de todas las páginas: así el aviso nos llega con los datos que necesitamos para valorarlo en 72 horas."
+          ]
+        },
+        {
+          "heading": "3. Objeto",
           "body": [
             "Peaker es una plataforma que permite consultar un catálogo mundial de montañas y registrar ascensiones. El acceso al catálogo es libre; registrar ascensiones exige crear una cuenta.",
             "El uso del sitio atribuye la condición de usuario e implica la aceptación de este aviso legal y de las condiciones de uso."
           ]
         },
         {
-          "heading": "3. Propiedad intelectual e industrial",
+          "heading": "4. Propiedad intelectual e industrial",
           "body": [
             "El código, el diseño y los elementos gráficos del sitio pertenecen al titular. Los datos del catálogo de montañas proceden de Wikidata y se utilizan conforme a su licencia. Las fotografías de las fichas de pico proceden de Wikimedia Commons y conservan la licencia y la atribución de sus autores.",
             "Cuando Wikidata no indica la altitud de una montaña, se estima a partir de un modelo digital del terreno y la ficha la presenta como estimada. Ese modelo procede de los Terrain Tiles de Mapzen, que agregan datos de las fuentes siguientes, cuya atribución se reproduce en su forma original:",
@@ -35,15 +42,15 @@
           ]
         },
         {
-          "heading": "4. Exclusión de responsabilidad",
+          "heading": "5. Exclusión de responsabilidad",
           "body": [
             "La información del catálogo procede de fuentes externas y puede contener errores u omisiones. Peaker no garantiza su exactitud ni su vigencia.",
             "La montaña entraña riesgos. La información de este sitio es orientativa y no sustituye a la preparación, la formación ni al criterio propio. El titular no responde de las decisiones que se tomen a partir de ella.",
-            "No se responde de los contenidos publicados por los usuarios ni de los sitios de terceros enlazados desde aquí."
+            "No se responde de los contenidos publicados por los usuarios ni de los sitios de terceros enlazados desde aquí. Cuando tengamos conocimiento efectivo de que un contenido es ilícito, actuaremos con diligencia para retirarlo, conforme al procedimiento descrito en las condiciones de uso."
           ]
         },
         {
-          "heading": "5. Legislación aplicable",
+          "heading": "6. Legislación aplicable",
           "body": [
             "Este aviso legal se rige por la legislación española. Para cualquier controversia serán competentes los juzgados y tribunales que correspondan conforme a la normativa aplicable en materia de consumidores y usuarios."
           ]
@@ -65,7 +72,8 @@
             "Cuenta: correo electrónico, nombre de usuario y contraseña, esta última guardada siempre cifrada de forma irreversible. Finalidad: crear y mantener tu cuenta. Base jurídica: ejecución del contrato (art. 6.1.b del RGPD).",
             "Perfil: nombre a mostrar, dirección de tu perfil, biografía, país y foto de perfil, si los rellenas. Finalidad: mostrar tu perfil de montañero. Base jurídica: ejecución del contrato. Tu nombre a mostrar, la dirección de tu perfil, tu foto y tus recuentos de seguidores y seguidos son siempre públicos y aparecen en el buscador de montañeros, también si tu perfil es privado. Con el perfil privado, tu biografía, tu país, tus estadísticas, tus ascensiones y tus listas de seguidores y seguidos solo los ven tú y tus seguidores aceptados.",
             "Ascensiones: fecha, acompañantes, notas de ruta, condiciones, visibilidad y fotografías. Finalidad: registrar y mostrar tus ascensiones según la visibilidad que elijas. Base jurídica: ejecución del contrato.",
-            "Actividad social: a quién sigues, quién te sigue, las solicitudes de seguimiento que envías y recibes a quién has bloqueado y los kudos que das a las ascensiones, con su fecha. Finalidad: ofrecerte la funcionalidad social y permitirte cortar el contacto con otro usuario. Base jurídica: ejecución del contrato. Tus listas de seguidores y seguidos son visibles para otros usuarios según la visibilidad de tu perfil; una solicitud solo la ven quien la envía y quien la recibe. Tu lista de bloqueados solo la ves tú: a quien bloqueas no se le avisa, aunque deja de ver tu perfil con la sesión iniciada. Quien puede ver una ascensión ve también cuántos kudos tiene y quién los dio; si has bloqueado a alguien, para esa persona tus kudos aparecen como «Cuenta de Peaker».",
+            "Actividad social: a quién sigues, quién te sigue, las solicitudes de seguimiento que envías y recibes, a quién has bloqueado y los kudos que das a las ascensiones, con su fecha. Finalidad: ofrecerte la funcionalidad social y permitirte cortar el contacto con otro usuario. Base jurídica: ejecución del contrato. Tus listas de seguidores y seguidos son visibles para otros usuarios según la visibilidad de tu perfil; una solicitud solo la ven quien la envía y quien la recibe. Tu lista de bloqueados solo la ves tú: a quien bloqueas no se le avisa, aunque deja de ver tu perfil con la sesión iniciada. Quien puede ver una ascensión ve también cuántos kudos tiene y quién los dio; si has bloqueado a alguien, para esa persona tus kudos aparecen como «Cuenta de Peaker».",
+            "Denuncias y avisos: si denuncias un contenido, guardamos tu identificador de usuario, qué has denunciado, el motivo y el detalle que escribas; si nos envías un aviso de contenido ilegal, tu nombre, tu correo y lo que nos cuentes en él. También guardamos la traza de cada decisión de moderación —qué se ocultó o se restauró, por qué y cuándo— y la declaración de motivos que enviamos a quien publicó el contenido. Finalidad: tramitar las denuncias y los avisos de contenido ilícito, y explicar las decisiones a quienes afectan. Base jurídica: cumplimiento de una obligación legal (art. 6.1.c del RGPD), en relación con los artículos 16 y 17 del Reglamento (UE) 2022/2065, de Servicios Digitales. Quien publicó el contenido nunca sabe quién lo denunció ni quién envió el aviso.",
             "Seguridad: registramos los intentos fallidos de inicio de sesión y los envíos de correo, pero guardamos solo un resumen criptográfico del identificador y de la dirección IP, nunca su valor. Finalidad: evitar el abuso y la fuerza bruta. Base jurídica: interés legítimo (art. 6.1.f)."
           ]
         },
@@ -73,7 +81,7 @@
           "heading": "3. Quién más accede a tus datos",
           "body": [
             "Cloudinary: aloja y entrega tus fotografías. Antes de subirlas las recodificamos y eliminamos sus metadatos, incluidas las coordenadas GPS que suelen llevar las fotos de cumbre.",
-            "Proveedor de correo del dominio: envía los correos de confirmación y de recuperación de contraseña.",
+            "Proveedor de correo del dominio: envía los correos de confirmación y de recuperación de contraseña, y los acuses de recibo y las decisiones de los avisos de contenido ilegal.",
             "{mapProvider}: al cargar el mapa, tu navegador solicita los mosaicos a sus servidores y estos reciben tu dirección IP. Por eso el mapa no se carga hasta que lo consientes.",
             "Wikimedia Commons: al mostrar la fotografía de una montaña, tu navegador la solicita a sus servidores.",
             "Have I Been Pwned: al elegir una contraseña comprobamos que no aparezca en filtraciones conocidas. Solo enviamos los cinco primeros caracteres del resumen criptográfico de la contraseña, lo que no permite reconstruirla ni identificarte.",
@@ -85,7 +93,8 @@
           "body": [
             "Tu cuenta y tu contenido, mientras la cuenta esté activa.",
             "Los registros de seguridad, treinta días. Las sesiones cerradas, noventa días. Los enlaces de confirmación y de recuperación ya usados o caducados, treinta días.",
-            "Al darte de baja borramos tu perfil, tus ascensiones, tus fotografías, tus seguimientos en los dos sentidos, tus solicitudes de seguimiento los bloqueos que hayas hecho o recibido y los kudos que hayas dado, y sustituimos tu correo por un seudónimo irreversible. Conservamos esa fila seudonimizada de forma indefinida por un motivo concreto: impedir que otra persona se registre con tu correo o con tu nombre de usuario."
+            "Los datos de quien nos envía un aviso de contenido ilegal —su nombre y su correo—, seis meses después de resolverlo. La traza de las decisiones de moderación y las declaraciones de motivos, dos años, para poder responder a una reclamación o al requerimiento de una autoridad.",
+            "Al darte de baja borramos tu perfil, tus ascensiones, tus fotografías, tus seguimientos en los dos sentidos, tus solicitudes de seguimiento, los bloqueos que hayas hecho o recibido, los kudos que hayas dado y tus notificaciones, y sustituimos tu correo por un seudónimo irreversible. Las denuncias que hayas presentado se conservan, pero sin ningún dato que te identifique. Conservamos la fila seudonimizada de forma indefinida por un motivo concreto: impedir que otra persona se registre con tu correo o con tu nombre de usuario."
           ]
         },
         {
@@ -173,29 +182,42 @@
             "Publicar contenido ilícito, difamatorio, que incite al odio o que vulnere derechos de terceros.",
             "Suplantar a otra persona o registrar cuentas de forma automatizada.",
             "Intentar acceder a cuentas ajenas, sondear la seguridad del servicio o degradarlo con peticiones masivas.",
-            "Extraer el contenido de forma sistemática para reutilizarlo fuera de Peaker."
+            "Extraer el contenido de forma sistemática para reutilizarlo fuera de Peaker.",
+            "Usar los seguimientos, los kudos, los comentarios o cualquier otra función que permita interactuar con otros usuarios para acosarlos, intimidarlos, suplantar a otra persona o enviar spam. Puedes bloquear a cualquier usuario en cualquier momento, y el bloqueo es inmediato."
           ]
         },
         {
-          "heading": "5. Suspensión",
+          "heading": "5. Moderación de contenidos",
+          "body": [
+            "Cómo se denuncia. Si tienes cuenta, puedes denunciar una ascensión, una foto o un perfil desde su propia página con la opción «Denunciar». Además, cualquier persona, tenga o no cuenta, puede notificarnos un contenido que considere ilegal con el formulario «Notificar contenido ilegal», enlazado al pie de todas las páginas, indicando su nombre, su correo, la dirección del contenido, el motivo y una explicación. Le enviaremos un acuse de recibo y le comunicaremos la decisión.",
+            "Plazo. Valoramos cada denuncia y cada aviso en un plazo de 72 horas. Si confirmamos que el contenido es ilícito o que incumple estas condiciones, lo retiramos de inmediato.",
+            "Medidas. Podemos ocultar el contenido —una ascensión, una foto o un perfil completo—, que deja de ser visible para los demás usuarios y para los visitantes, aunque su autor lo siga viendo marcado como oculto. Si revisamos la decisión, podemos restaurarlo. En casos graves o reiterados podemos además suspender o cerrar la cuenta, conforme al apartado siguiente.",
+            "Aviso al afectado. Quien publicó el contenido recibe en su bandeja de notificaciones una declaración de motivos con la medida adoptada, el motivo, una explicación concreta y si la decisión se tomó a raíz de una denuncia, de un aviso o de nuestra propia revisión. Nunca le revelamos quién le denunció.",
+            "Cómo responder. Si no estás de acuerdo con una decisión, escríbenos a {email} explicando por qué y revisaremos el caso. Esto no limita tu derecho a acudir a los tribunales.",
+            "Delitos graves. Si tenemos conocimiento de información que haga sospechar de un delito que amenace la vida o la seguridad de las personas, lo comunicaremos de inmediato a las autoridades competentes, como exige el artículo 18 del Reglamento (UE) 2022/2065, de Servicios Digitales."
+          ]
+        },
+        {
+          "heading": "6. Suspensión",
           "body": [
             "Podemos suspender o cerrar una cuenta que incumpla estas condiciones. Cuando sea razonable te avisaremos antes y te explicaremos el motivo."
           ]
         },
         {
-          "heading": "6. Disponibilidad y responsabilidad",
+          "heading": "7. Disponibilidad y responsabilidad",
           "body": [
             "Peaker se ofrece «tal cual». Procuramos que esté disponible y que los datos sean correctos, pero no garantizamos que no haya interrupciones ni errores.",
             "La información sobre montañas es orientativa y no sustituye a la preparación ni al criterio propio en actividades de montaña."
           ]
         },
         {
-          "heading": "7. Legislación aplicable",
+          "heading": "8. Legislación aplicable",
           "body": [
             "Estas condiciones se rigen por la legislación española, sin perjuicio de los derechos que la normativa de consumidores reconozca al usuario."
           ]
         }
-      ]
+      ],
+      "noticeLink": "Notificar contenido ilegal"
     },
     "banner": {
       "title": "Cookies y mapa de terceros",

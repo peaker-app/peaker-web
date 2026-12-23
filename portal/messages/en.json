@@ -67,7 +67,8 @@
     "accountMenu": "Account menu",
     "climbers": "Climbers",
     "requests": "Requests",
-    "pendingRequests": "{count, plural, one {# pending request} other {# pending requests}}"
+    "pendingRequests": "{count, plural, one {# pending request} other {# pending requests}}",
+    "notifications": "Notifications"
   },
   "footer": {
     "tagline": "Search the world's mountains and log your ascents.",
@@ -77,7 +78,8 @@
       "notice": "Legal notice",
       "privacy": "Privacy",
       "cookies": "Cookies",
-      "terms": "Terms of use"
+      "terms": "Terms of use",
+      "report": "Report illegal content"
     }
   },
   "units": {
@@ -784,6 +786,17 @@
     "Feed": {
       "CursorInvalid": "The feed couldn't continue. We've reloaded it from the start.",
       "SizeOutOfRange": "The feed allows between 1 and 50 entries per page."
+    },
+    "Report": {
+      "DetailsTooLong": "The details can't be longer than 1000 characters.",
+      "OwnContent": "You can't report your own content.",
+      "TargetNotFound": "That content no longer exists or you can no longer see it.",
+      "AlreadyFiled": "You've already reported this content.",
+      "RateLimited": "You've sent a lot of reports in a short time. Try again in a while."
+    },
+    "Notification": {
+      "CursorInvalid": "The list has changed. Load it again from the start.",
+      "SizeOutOfRange": "The page size isn't valid."
     }
   },
   "settings": {
@@ -987,6 +1000,9 @@
         "description": "They'll stop following you without being notified. If your profile is public, they can follow you again.",
         "action": "Remove",
         "done": "{name} no longer follows you."
+      },
+      "report": {
+        "menuItem": "Report"
       }
     },
     "blocked": {
@@ -1039,5 +1055,127 @@
       "description": "Follow other climbers to see their ascents here.",
       "action": "Find climbers"
     }
+  },
+  "moderation": {
+    "reasons": {
+      "Spam": "Spam or unwanted advertising",
+      "Harassment": "Harassment or bullying",
+      "HateSpeech": "Hate speech",
+      "Violence": "Violence or threats",
+      "SexualContent": "Sexual content",
+      "IllegalContent": "Other illegal content",
+      "IntellectualProperty": "Intellectual property infringement",
+      "PersonalData": "Personal data published without permission",
+      "Other": "Something else"
+    },
+    "report": {
+      "ascentTrigger": "Report ascent",
+      "photoTrigger": "Report photo",
+      "title": {
+        "Ascent": "Report this ascent",
+        "Photo": "Report this photo",
+        "Profile": "Report this profile"
+      },
+      "description": "We'll review it within 72 hours. The person you report won't know who reported them.",
+      "reasonLabel": "Reason",
+      "reasonRequired": "Choose a reason.",
+      "detailsLabel": "Details (optional)",
+      "detailsHelp": "Anything that helps us assess it. {count} of {max} characters.",
+      "submit": "Send report",
+      "submitting": "Sending…",
+      "close": "Close",
+      "done": "Report sent. Thanks for letting us know.",
+      "alreadyFiled": "You'd already reported this content. We're reviewing it.",
+      "rateLimited": "You've sent a lot of reports in a short time. Try again in a while."
+    },
+    "notice": {
+      "title": "Report illegal content",
+      "intro": "If you think something published on Peaker is illegal, tell us with this form. You don't need an account.",
+      "deadline": "We assess every notice within 72 hours and, if we confirm the content is unlawful, we remove it straight away. We'll write to the email address you give us to confirm we've received it and to tell you our decision.",
+      "dataUse": "We use your name and email only to handle the notice. We keep them for six months after it's resolved and never show them to whoever published the content. More information in the <privacy>privacy policy</privacy>.",
+      "fields": {
+        "name": "Full name",
+        "email": "Email",
+        "contentUrl": "Address of the content",
+        "contentUrlHelp": "Copy the full address of the Peaker page where the content is.",
+        "explanation": "Why you think it's illegal",
+        "explanationHelp": "Explain it in as much detail as you can. Up to {max} characters.",
+        "goodFaith": "I declare that the information in this notice is accurate and complete, and that I'm sending it in good faith."
+      },
+      "errors": {
+        "required": "This field is required.",
+        "tooLong": "It can't be longer than {max} characters.",
+        "invalid": "Check this field.",
+        "email": {
+          "invalid": "Enter a valid email address."
+        },
+        "contentUrl": {
+          "invalid": "Enter the full address, starting with https://."
+        },
+        "reason": {
+          "required": "Choose a reason."
+        },
+        "goodFaith": {
+          "required": "To send the notice you need to tick this declaration."
+        }
+      },
+      "submit": "Send notice",
+      "submitting": "Sending…",
+      "rateLimited": "Too many notices have been sent from this connection. Try again in an hour.",
+      "received": {
+        "title": "We've received your notice",
+        "body": "We've sent you an acknowledgement by email. We'll assess it within 72 hours and tell you our decision.",
+        "reference": "Reference number:"
+      }
+    },
+    "notifications": {
+      "title": "Notifications",
+      "intro": "This is where you get the moderation decisions that affect your content, with their reasons.",
+      "emptyTitle": "You have no notifications",
+      "emptyDescription": "If we ever have to hide or restore something of yours, we'll explain it here.",
+      "loadMore": "Load more",
+      "loadingMore": "Loading…",
+      "loaded": "{count, plural, =0 {No more notifications} one {# more notification} other {# more notifications}}"
+    },
+    "decision": {
+      "title": {
+        "Hide": {
+          "Ascent": "We've hidden one of your ascents",
+          "Photo": "We've hidden one of your photos",
+          "Profile": "We've hidden your profile"
+        },
+        "Restore": {
+          "Ascent": "We've restored one of your ascents",
+          "Photo": "We've restored one of your photos",
+          "Profile": "We've restored your profile"
+        }
+      },
+      "reason": "Reason",
+      "statement": "Explanation",
+      "origin": "Origin",
+      "origins": {
+        "OwnInitiative": "Peaker's own review",
+        "UserReport": "A report from another user",
+        "ExternalNotice": "A notice from a third party"
+      },
+      "view": {
+        "Ascent": "View the ascent",
+        "Photo": "View the photo's ascent",
+        "Profile": "View your profile"
+      },
+      "respond": "If you disagree, you can reply by writing to <email>{address}</email>, without prejudice to going to court."
+    },
+    "hiddenBanner": {
+      "ascent": {
+        "title": "This ascent is hidden",
+        "description": "We've hidden it following a moderation decision. Only you can see it."
+      },
+      "profile": {
+        "title": "Your profile is hidden",
+        "description": "We've hidden it following a moderation decision. Nobody else can see it or find it."
+      },
+      "action": "See the reasons"
+    },
+    "hiddenBadge": "Hidden by moderation"
   }
 }
