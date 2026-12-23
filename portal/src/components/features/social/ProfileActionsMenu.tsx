@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { toast } from "sonner";
 import { ConfirmDialog } from "@/components/feedback/ConfirmDialog";
+import { ReportDialog } from "@/components/features/moderation/ReportDialog";
 import { Button } from "@/components/ui/Button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/Popover";
 import { useProblemToast } from "@/hooks/useProblemToast";
@@ -17,6 +18,7 @@ import {
   isAlreadyBlocked,
   profileActionsFor,
   removeFollower,
+  type ConfirmableProfileAction,
   type ProfileAction,
 } from "@/lib/social/blocks";
 import type { Relationship } from "@/types/api";
@@ -69,7 +71,7 @@ const ActionDialog = ({
   props,
   onClose,
 }: {
-  action: ProfileAction | null;
+  action: ConfirmableProfileAction | null;
   props: ProfileActionsMenuProps;
   onClose: () => void;
 }) => {
@@ -103,6 +105,8 @@ export const ProfileActionsMenu = (props: ProfileActionsMenuProps) => {
     setAction(chosen);
   };
 
+  const confirmable = action === "report" ? null : action;
+
   return (
     <>
       <Popover open={open} onOpenChange={setOpen}>
@@ -127,7 +131,12 @@ export const ProfileActionsMenu = (props: ProfileActionsMenuProps) => {
           </ul>
         </PopoverContent>
       </Popover>
-      <ActionDialog action={action} props={props} onClose={() => setAction(null)} />
+      <ActionDialog action={confirmable} props={props} onClose={() => setAction(null)} />
+      <ReportDialog
+        target={{ type: "Profile", id: props.userId }}
+        open={action === "report"}
+        onOpenChange={(next) => (next ? undefined : setAction(null))}
+      />
     </>
   );
 };

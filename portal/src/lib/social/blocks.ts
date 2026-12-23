@@ -3,12 +3,14 @@ import { endpoints } from "@/lib/api/endpoints";
 import { hasCode } from "@/lib/api/problem";
 import type { BlockResponse, BlockUserRequest, Relationship } from "@/types/api";
 
-export type ProfileAction = "removeFollower" | "block";
+export type ProfileAction = "removeFollower" | "block" | "report";
+
+export type ConfirmableProfileAction = Exclude<ProfileAction, "report">;
 
 export const blocksKey = ["social", "blocks"] as const;
 
 export const profileActionsFor = (relationship: Relationship): readonly ProfileAction[] =>
-  relationship === "FollowsYou" ? ["removeFollower", "block"] : ["block"];
+  relationship === "FollowsYou" ? ["removeFollower", "block", "report"] : ["block", "report"];
 
 export const isAlreadyBlocked = (error: unknown): boolean =>
   error instanceof ApiError && hasCode(error.problem, "Block.AlreadyExists");

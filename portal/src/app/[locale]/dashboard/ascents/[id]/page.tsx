@@ -5,6 +5,7 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/Alert";
 import { Button } from "@/components/ui/Button";
 import { ConditionsSummary } from "@/components/features/ascents/ConditionsSummary";
 import { PhotoManager } from "@/components/features/ascents/PhotoManager";
+import { HiddenContentBanner } from "@/components/features/moderation/HiddenContentBanner";
 import { KudosButton } from "@/components/features/social/KudosButton";
 import { VisibilityBadge } from "@/components/features/ascents/VisibilityBadge";
 import {
@@ -120,6 +121,8 @@ export default async function AscentDetailPage({
           <Link href={`/dashboard/ascents/${ascent.id}/edit`}>{t("edit")}</Link>
         </Button>
       </header>
+
+      {ascent.moderationStatus === "Hidden" ? <HiddenContentBanner kind="ascent" /> : null}
 
       {pendingPhotos > 0 ? (
         <Alert variant="warning" role="status">

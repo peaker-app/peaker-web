@@ -135,4 +135,10 @@ describe("PhotoManager", () => {
       screen.getByAltText("Photo 1 of the ascent of Aneto"),
     ).toBeInTheDocument();
   });
+
+  it("photoManager_hiddenPhoto_isMarkedForTheOwner", () => {
+    renderManager([photo("a", 0), { ...photo("b", 1), moderationStatus: "Hidden" }]);
+
+    expect(screen.getAllByText("Hidden by moderation")).toHaveLength(1);
+  });
 });

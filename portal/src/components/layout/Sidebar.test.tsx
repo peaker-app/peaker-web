@@ -56,7 +56,7 @@ afterEach(() => {
 });
 
 describe("Sidebar", () => {
-  it("sidebar_withoutAProfileYet_listsTheEightSections", async () => {
+  it("sidebar_withoutAProfileYet_listsTheNineSections", async () => {
     pathname.mockReturnValue("/dashboard");
     render(<Sidebar />, { wrapper: Wrapper });
 
@@ -67,6 +67,7 @@ describe("Sidebar", () => {
       "My ascents",
       "Collections",
       "Requests",
+      "Notifications",
       "Profile",
       "Account",
       "Blocked",
@@ -87,6 +88,7 @@ describe("Sidebar", () => {
         "My ascents",
         "Collections",
         "Requests",
+        "Notifications",
         "Profile",
         "Public profile",
         "Account",
@@ -148,6 +150,14 @@ describe("Sidebar", () => {
     expect(screen.getByRole("link", { name: "Profile" })).not.toHaveAttribute(
       "aria-current",
     );
+  });
+
+  it("sidebar_notificationsRoute_marksNotificationsAsCurrent", () => {
+    pathname.mockReturnValue("/dashboard/notifications");
+    render(<Sidebar />, { wrapper: Wrapper });
+
+    expect(screen.getByRole("link", { name: "Notifications" })).toHaveAttribute("aria-current", "page");
+    expect(screen.getByRole("link", { name: "Notifications" })).toHaveAttribute("href", "/dashboard/notifications");
   });
 
   it("sidebar_blockedRoute_marksOnlyBlockedAsCurrent", () => {

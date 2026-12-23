@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { LegalDocument } from "@/components/features/legal/LegalDocument";
+import { Link } from "@/i18n/navigation";
 
 interface LegalPageProps {
   params: Promise<{ locale: string }>;
@@ -19,5 +20,15 @@ export default async function TermsPage({ params }: LegalPageProps) {
   const { locale } = await params;
   setRequestLocale(locale);
 
-  return <LegalDocument id="terms" />;
+  const t = await getTranslations("legal.terms");
+
+  return (
+    <LegalDocument id="terms">
+      <p className="max-w-prose leading-relaxed text-start">
+        <Link href="/legal/report" className="font-medium underline">
+          {t("noticeLink")}
+        </Link>
+      </p>
+    </LegalDocument>
+  );
 }

@@ -97,7 +97,7 @@ describe("ProfileActionsMenu", () => {
   const confirm = async (name: string) =>
     userEvent.click(within(await screen.findByRole("alertdialog")).getByRole("button", { name }));
 
-  it("profileActionsMenu_stranger_offersOnlyToBlock", async () => {
+  it("profileActionsMenu_stranger_offersToBlockAndReportButNotToRemove", async () => {
     render(<ProfileActionsMenu userId="u2" displayName="Ana Peña" relationship="None" />, {
       wrapper: Wrapper,
     });
@@ -105,7 +105,27 @@ describe("ProfileActionsMenu", () => {
     await openMenu();
 
     expect(await screen.findByRole("button", { name: "Block" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Report" })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Remove follower" })).toBeNull();
+  });
+
+  it("profileActionsMenu_report_opensTheReportDialogForTheProfile", async () => {
+    render(<ProfileActionsMenu userId="u2" displayName="Ana Peña" relationship="None" />, {
+      wrapper: Wrapper,
+    });
+
+    await openMenu();
+    await userEvent.click(await screen.findByRole("button", { name: "Report" }));
+    const dialog = await screen.findByRole("dialog", { name: "Report this profile" });
+    await userEvent.click(within(dialog).getByRole("radio", { name: "Spam or unwanted advertising" }));
+    await userEvent.click(within(dialog).getByRole("button", { name: "Send report" }));
+
+    await waitFor(() =>
+      expect(apiFetch).toHaveBeenCalledWith("social/reports", {
+        method: "POST",
+        body: JSON.stringify({ targetType: "Profile", targetId: "u2", ascentId: null, reason: "Spam", details: null }),
+      }),
+    );
   });
 
   it("profileActionsMenu_block_explainsTheEffectThenShowsTheBlockedCardInPlace", async () => {

@@ -13,6 +13,8 @@ export type TrailCondition = "Good" | "Muddy" | "Icy" | "Blocked";
 
 export const visibilityValues: readonly Visibility[] = ["Public", "Private"];
 
+export type ModerationStatus = "Visible" | "Hidden";
+
 export type AscentVisibility = "Public" | "FollowersOnly" | "Private";
 export const ascentVisibilityValues: readonly AscentVisibility[] = [
   "Public",
@@ -54,6 +56,7 @@ export interface ProfileResponse {
   avatarUrl: string | null;
   countryCode: string | null;
   visibility: Visibility;
+  moderationStatus?: ModerationStatus;
 }
 
 export interface ProfileStatsResponse {
@@ -75,6 +78,7 @@ export interface PublicProfileResponse {
   visibility: Visibility;
   stats: ProfileStatsResponse | null;
   blockedByViewer?: boolean;
+  moderationStatus?: ModerationStatus;
 }
 
 export interface ProfileCardResponse {
@@ -138,6 +142,7 @@ export interface AscentFeedSummaryResponse {
   ascentDate: string;
   visibility: AscentVisibility;
   thumbnailUrl: string | null;
+  moderationStatus?: ModerationStatus;
 }
 
 export interface KudoGiverResponse {
@@ -234,6 +239,7 @@ export interface AscentPhotoResponse {
   height: number;
   position: number;
   uploadedAtUtc: string;
+  moderationStatus?: ModerationStatus;
 }
 
 export interface AscentConditionsResponse {
@@ -254,6 +260,7 @@ export interface AscentResponse {
   conditions: AscentConditionsResponse;
   visibility: AscentVisibility;
   photos: AscentPhotoResponse[];
+  moderationStatus?: ModerationStatus;
 }
 
 export interface MostClimbedPeakResponse {
@@ -271,6 +278,7 @@ export interface AscentSummaryResponse {
   ascentDate: string;
   visibility: AscentVisibility;
   thumbnailUrl: string | null;
+  moderationStatus?: ModerationStatus;
 }
 
 export interface RegisterRequest {
@@ -349,4 +357,81 @@ export interface SaveCollectionRequest {
 
 export interface AddCollectionPeakRequest {
   peakId: string;
+}
+
+export type ModerationTargetType = "Ascent" | "Photo" | "Profile";
+
+export type ReportReason =
+  | "Spam"
+  | "Harassment"
+  | "HateSpeech"
+  | "Violence"
+  | "SexualContent"
+  | "IllegalContent"
+  | "IntellectualProperty"
+  | "PersonalData"
+  | "Other";
+
+export const reportReasonValues: readonly ReportReason[] = [
+  "Spam",
+  "Harassment",
+  "HateSpeech",
+  "Violence",
+  "SexualContent",
+  "IllegalContent",
+  "IntellectualProperty",
+  "PersonalData",
+  "Other",
+];
+
+export interface FileReportRequest {
+  targetType: ModerationTargetType;
+  targetId: string;
+  ascentId: string | null;
+  reason: ReportReason;
+  details: string | null;
+}
+
+export interface ReportFiledResponse {
+  reportId: string;
+}
+
+export interface SubmitNoticeRequest {
+  name: string;
+  email: string;
+  contentUrl: string;
+  reason: ReportReason;
+  explanation: string;
+  goodFaith: boolean;
+  locale: string;
+}
+
+export interface NoticeReceivedResponse {
+  reference: string;
+}
+
+export type ModerationActionType = "Hide" | "Restore";
+
+export type DecisionOrigin = "OwnInitiative" | "UserReport" | "ExternalNotice";
+
+export interface ModerationDecisionPayload {
+  targetType: ModerationTargetType;
+  targetId: string;
+  ascentId: string | null;
+  action: ModerationActionType;
+  reason: ReportReason;
+  statement: string;
+  origin: DecisionOrigin;
+  decidedAtUtc: string;
+}
+
+export interface NotificationResponse {
+  id: string;
+  type: string;
+  actorId: string | null;
+  subjectType: string;
+  subjectId: string;
+  payload: unknown;
+  createdAtUtc: string;
+  readAtUtc: string | null;
 }

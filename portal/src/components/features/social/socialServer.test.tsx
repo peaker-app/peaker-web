@@ -179,6 +179,20 @@ describe("ClimberProfileView", () => {
     expect(screen.queryByRole("button", { name: /More actions/ })).toBeNull();
   });
 
+  it("climberProfileView_ownHiddenProfile_showsTheModerationBanner", () => {
+    render(
+      <ClimberProfileView
+        profile={{ ...fullProfile, moderationStatus: "Hidden" }}
+        summary={summary(null)}
+        audience="viewer"
+      />,
+      { wrapper: Wrapper },
+    );
+
+    expect(screen.getByText("Your profile is hidden")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "See the reasons" })).toHaveAttribute("href", "/dashboard/notifications");
+  });
+
   it("climberProfileView_socialUnavailable_hidesCountsButKeepsTheProfile", () => {
     render(
       <ClimberProfileView profile={fullProfile} summary={undefined} audience="viewer" />,

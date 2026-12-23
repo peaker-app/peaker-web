@@ -165,14 +165,14 @@ describe("followRequests", () => {
 });
 
 describe("blocks", () => {
-  it("profileActionsFor_followsYou_offersToRemoveTheFollowerBeforeBlocking", () => {
-    expect(profileActionsFor("FollowsYou")).toEqual(["removeFollower", "block"]);
+  it("profileActionsFor_followsYou_offersToRemoveTheFollowerBeforeBlockingAndReporting", () => {
+    expect(profileActionsFor("FollowsYou")).toEqual(["removeFollower", "block", "report"]);
   });
 
-  it("profileActionsFor_anyOtherRelationship_offersOnlyToBlock", () => {
-    expect(profileActionsFor("None")).toEqual(["block"]);
-    expect(profileActionsFor("Following")).toEqual(["block"]);
-    expect(profileActionsFor("Requested")).toEqual(["block"]);
+  it("profileActionsFor_anyOtherRelationship_offersToBlockAndReport", () => {
+    expect(profileActionsFor("None")).toEqual(["block", "report"]);
+    expect(profileActionsFor("Following")).toEqual(["block", "report"]);
+    expect(profileActionsFor("Requested")).toEqual(["block", "report"]);
   });
 
   it("isAlreadyBlocked_recognisesOnlyTheConflictOfAnExistingBlock", () => {

@@ -1,6 +1,7 @@
 import { LockIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Suspense } from "react";
+import { HiddenContentBanner } from "@/components/features/moderation/HiddenContentBanner";
 import { BlockedProfileNotice } from "@/components/features/social/BlockedProfileNotice";
 import { FollowButton } from "@/components/features/social/FollowButton";
 import { FollowCounts } from "@/components/features/social/FollowCounts";
@@ -131,6 +132,7 @@ export const ClimberProfileView = (props: ClimberProfileViewProps) => {
         <ProfileHeader profile={profile} />
         <FollowAction {...props} />
       </div>
+      {profile.moderationStatus === "Hidden" ? <HiddenContentBanner kind="profile" /> : null}
       {summary ? (
         <FollowCounts
           slug={profile.slug}

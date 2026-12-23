@@ -207,6 +207,66 @@ const followersOnlyAscent = {
 const followersOnlyAscentFor = (url, request) =>
   isSignedIn(request) ? followersOnlyAscent : notFound("Ascent.NotFound");
 
+const foreignAscent = {
+  ...ascent,
+  id: fixtures.foreignAscentId,
+  userId: fixtures.followerId,
+  photos: [
+    {
+      id: fixtures.foreignPhotoId,
+      secureUrl: "https://res.cloudinary.com/demo/photo.jpg",
+      width: 1200,
+      height: 900,
+      position: 0,
+      uploadedAtUtc: "2026-07-20T10:00:00Z",
+    },
+  ],
+};
+
+const hiddenAscent = {
+  ...ascent,
+  id: fixtures.hiddenAscentId,
+  moderationStatus: "Hidden",
+};
+
+const fileReport = async (url, request) => {
+  const body = await readBody(request);
+
+  return body.targetType === "Photo"
+    ? { status: 409, body: { title: "Report.AlreadyFiled" } }
+    : { status: 202, body: { reportId: crypto.randomUUID() } };
+};
+
+const submitNotice = () => ({ status: 202, body: { reference: fixtures.noticeReference } });
+
+const moderationNotifications = (url, request) =>
+  isSignedIn(request)
+    ? {
+        items: [
+          {
+            id: "0193f2c4-bbbb-7bbb-8ccc-123456789abc",
+            type: "ModerationDecision",
+            actorId: null,
+            subjectType: "Ascent",
+            subjectId: fixtures.hiddenAscentId,
+            payload: {
+              targetType: "Ascent",
+              targetId: fixtures.hiddenAscentId,
+              ascentId: null,
+              action: "Hide",
+              reason: "PersonalData",
+              statement: fixtures.moderationStatement,
+              origin: "ExternalNotice",
+              decidedAtUtc: "2026-12-23T09:00:00Z",
+            },
+            createdAtUtc: "2026-12-23T09:00:00Z",
+            readAtUtc: null,
+          },
+        ],
+        nextCursor: null,
+      }
+    : { status: 401, body: { title: "Unauthorized" } };
+
 const feedItem = (ascentId, peakName, visibility, registeredAtUtc) => ({
   ascentId,
   userId: fixtures.followerId,
@@ -429,6 +489,11 @@ const addCollectionPeak = async (url, request) => {
 };
 
 const methodRoutes = [
+  ["POST", /^\/api\/social\/reports$/, fileReport],
+  ["POST", /^\/api\/social\/notices$/, submitNotice],
+  ["GET", /^\/api\/social\/notifications$/, moderationNotifications],
+  ["GET", new RegExp(`^/api/ascents/${fixtures.foreignAscentId}$`), () => foreignAscent],
+  ["GET", new RegExp(`^/api/ascents/${fixtures.hiddenAscentId}$`), () => hiddenAscent],
   ["GET", /^\/api\/social\/users\/[0-9a-f-]{36}\/summary$/, summary],
   ["GET", /^\/api\/social\/users\/[0-9a-f-]{36}\/(followers|following)$/, followList],
   ["POST", /^\/api\/social\/follows$/, follow],

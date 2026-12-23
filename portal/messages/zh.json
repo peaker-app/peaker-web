@@ -67,7 +67,8 @@
     "accountMenu": "账户菜单",
     "climbers": "登山者",
     "requests": "关注请求",
-    "pendingRequests": "{count, plural, other {# 个待处理请求}}"
+    "pendingRequests": "{count, plural, other {# 个待处理请求}}",
+    "notifications": "通知"
   },
   "footer": {
     "tagline": "搜索世界各地的山峰，记录你的每一次登顶。",
@@ -77,7 +78,8 @@
       "notice": "法律声明",
       "privacy": "隐私",
       "cookies": "Cookie",
-      "terms": "使用条款"
+      "terms": "使用条款",
+      "report": "举报违法内容"
     }
   },
   "units": {
@@ -713,6 +715,17 @@
     "Feed": {
       "CursorInvalid": "无法继续加载动态，已从头重新加载。",
       "SizeOutOfRange": "动态每页可显示 1 到 50 条。"
+    },
+    "Report": {
+      "DetailsTooLong": "详细说明不能超过 1000 个字符。",
+      "OwnContent": "你不能举报自己的内容。",
+      "TargetNotFound": "该内容已不存在，或你已无法查看。",
+      "AlreadyFiled": "你已经举报过此内容。",
+      "RateLimited": "你在短时间内提交了太多举报，请稍后再试。"
+    },
+    "Notification": {
+      "CursorInvalid": "列表已发生变化，请从头重新加载。",
+      "SizeOutOfRange": "每页数量无效。"
     }
   },
   "ascentForm": {
@@ -987,6 +1000,9 @@
         "description": "对方将不再关注你，且不会收到通知。如果你的主页是公开的，对方可以再次关注你。",
         "action": "移除",
         "done": "{name} 已不再关注你。"
+      },
+      "report": {
+        "menuItem": "举报"
       }
     },
     "blocked": {
@@ -1039,5 +1055,127 @@
       "description": "关注其他登山者，就能在这里看到他们的登顶记录。",
       "action": "查找登山者"
     }
+  },
+  "moderation": {
+    "reasons": {
+      "Spam": "垃圾信息或不请自来的广告",
+      "Harassment": "骚扰或恐吓",
+      "HateSpeech": "煽动仇恨",
+      "Violence": "暴力或威胁",
+      "SexualContent": "色情内容",
+      "IllegalContent": "其他违法内容",
+      "IntellectualProperty": "侵犯知识产权",
+      "PersonalData": "未经许可公开个人信息",
+      "Other": "其他原因"
+    },
+    "report": {
+      "ascentTrigger": "举报此登顶记录",
+      "photoTrigger": "举报此照片",
+      "title": {
+        "Ascent": "举报此登顶记录",
+        "Photo": "举报此照片",
+        "Profile": "举报此个人资料"
+      },
+      "description": "我们会在 72 小时内审核。被举报者不会知道是谁举报了他。",
+      "reasonLabel": "原因",
+      "reasonRequired": "请选择一个原因。",
+      "detailsLabel": "详细说明（选填）",
+      "detailsHelp": "任何有助于我们判断的信息。{count} / {max} 个字符。",
+      "submit": "提交举报",
+      "submitting": "正在提交…",
+      "close": "关闭",
+      "done": "举报已提交，感谢你告诉我们。",
+      "alreadyFiled": "你之前已经举报过此内容，我们正在审核。",
+      "rateLimited": "你在短时间内提交了太多举报，请稍后再试。"
+    },
+    "notice": {
+      "title": "举报违法内容",
+      "intro": "如果你认为 Peaker 上发布的某些内容违法，请通过此表单告诉我们。无需注册账号。",
+      "deadline": "我们会在 72 小时内评估每一份通知；一旦确认内容违法，会立即将其移除。我们会写信到你填写的邮箱，确认已收到通知并告知你处理结果。",
+      "dataUse": "你的姓名和邮箱仅用于处理此通知。我们会在处理完毕后保留六个月，且绝不会向发布该内容的人展示。详情请参阅<privacy>隐私政策</privacy>。",
+      "fields": {
+        "name": "姓名",
+        "email": "电子邮箱",
+        "contentUrl": "内容地址",
+        "contentUrlHelp": "复制该内容所在 Peaker 页面的完整地址。",
+        "explanation": "你认为它违法的理由",
+        "explanationHelp": "请尽可能详细地说明，最多 {max} 个字符。",
+        "goodFaith": "我声明本通知中的信息准确、完整，且出于善意提交。"
+      },
+      "errors": {
+        "required": "此项为必填项。",
+        "tooLong": "不能超过 {max} 个字符。",
+        "invalid": "请检查此项。",
+        "email": {
+          "invalid": "请输入有效的电子邮箱。"
+        },
+        "contentUrl": {
+          "invalid": "请输入以 https:// 开头的完整地址。"
+        },
+        "reason": {
+          "required": "请选择一个原因。"
+        },
+        "goodFaith": {
+          "required": "要提交通知，你需要勾选此声明。"
+        }
+      },
+      "submit": "提交通知",
+      "submitting": "正在提交…",
+      "rateLimited": "此网络连接提交的通知过多，请一小时后再试。",
+      "received": {
+        "title": "我们已收到你的通知",
+        "body": "我们已通过邮件向你发送了回执。我们会在 72 小时内进行评估并告知你处理结果。",
+        "reference": "参考编号："
+      }
+    },
+    "notifications": {
+      "title": "通知",
+      "intro": "在这里查看影响你内容的审核决定及其理由。",
+      "emptyTitle": "你没有任何通知",
+      "emptyDescription": "如果我们需要隐藏或恢复你的某些内容，会在这里向你说明。",
+      "loadMore": "加载更多",
+      "loadingMore": "正在加载…",
+      "loaded": "{count, plural, =0 {没有更多通知} other {又加载了 # 条通知}}"
+    },
+    "decision": {
+      "title": {
+        "Hide": {
+          "Ascent": "我们隐藏了你的一条登顶记录",
+          "Photo": "我们隐藏了你的一张照片",
+          "Profile": "我们隐藏了你的个人资料"
+        },
+        "Restore": {
+          "Ascent": "我们恢复了你的一条登顶记录",
+          "Photo": "我们恢复了你的一张照片",
+          "Profile": "我们恢复了你的个人资料"
+        }
+      },
+      "reason": "原因",
+      "statement": "说明",
+      "origin": "来源",
+      "origins": {
+        "OwnInitiative": "Peaker 自行审核",
+        "UserReport": "其他用户的举报",
+        "ExternalNotice": "第三方的通知"
+      },
+      "view": {
+        "Ascent": "查看登顶记录",
+        "Photo": "查看照片所属的登顶记录",
+        "Profile": "查看你的个人资料"
+      },
+      "respond": "如果你不同意，可以写信至 <email>{address}</email> 进行答复，这不影响你诉诸法院的权利。"
+    },
+    "hiddenBanner": {
+      "ascent": {
+        "title": "此登顶记录已被隐藏",
+        "description": "根据审核决定，我们隐藏了它。只有你能看到。"
+      },
+      "profile": {
+        "title": "你的个人资料已被隐藏",
+        "description": "根据审核决定，我们隐藏了它。其他人无法查看或搜索到它。"
+      },
+      "action": "查看理由"
+    },
+    "hiddenBadge": "已因审核隐藏"
   }
 }
