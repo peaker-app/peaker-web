@@ -30,6 +30,9 @@ export const Header = async () => {
           <Link href="/climbers" className="text-sm hover:underline">
             {t("climbers")}
           </Link>
+          <Link href="/clubs" className="text-sm hover:underline">
+            {t("clubs")}
+          </Link>
         </nav>
 
         <div className="ms-auto hidden items-center gap-3 md:flex">

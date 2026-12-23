@@ -56,7 +56,7 @@ afterEach(() => {
 });
 
 describe("Sidebar", () => {
-  it("sidebar_withoutAProfileYet_listsTheNineSections", async () => {
+  it("sidebar_withoutAProfileYet_listsTheTenSections", async () => {
     pathname.mockReturnValue("/dashboard");
     render(<Sidebar />, { wrapper: Wrapper });
 
@@ -67,6 +67,7 @@ describe("Sidebar", () => {
       "My ascents",
       "Collections",
       "Requests",
+      "Clubs",
       "Notifications",
       "Profile",
       "Account",
@@ -88,6 +89,7 @@ describe("Sidebar", () => {
         "My ascents",
         "Collections",
         "Requests",
+        "Clubs",
         "Notifications",
         "Profile",
         "Public profile",

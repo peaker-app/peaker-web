@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import {
   ActivityIcon,
   BellIcon,
+  FlagIcon,
   InboxIcon,
   ListChecksIcon,
   MountainIcon,
@@ -35,6 +36,7 @@ interface SidebarItem {
     | "myAscents"
     | "collections"
     | "requests"
+    | "clubs"
     | "notifications"
     | "profile"
     | "publicProfile"
@@ -55,6 +57,7 @@ const sections = (publicProfileHref?: string): readonly SidebarItem[] => [
     Icon: ListChecksIcon,
   },
   { href: "/dashboard/requests", labelKey: "requests", Icon: InboxIcon },
+  { href: "/dashboard/clubs", labelKey: "clubs", Icon: FlagIcon },
   {
     href: "/dashboard/notifications",
     labelKey: "notifications",

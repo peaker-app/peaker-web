@@ -68,7 +68,8 @@
     "climbers": "登山者",
     "requests": "关注请求",
     "pendingRequests": "{count, plural, other {# 个待处理请求}}",
-    "notifications": "通知"
+    "notifications": "通知",
+    "clubs": "俱乐部"
   },
   "footer": {
     "tagline": "搜索世界各地的山峰，记录你的每一次登顶。",
@@ -733,6 +734,26 @@
       "NotFound": "该评论已不存在，或你无法修改它。",
       "Hidden": "因审核而隐藏的评论无法编辑。",
       "RateLimited": "你在短时间内发表了太多评论，请等一分钟。"
+    },
+    "Club": {
+      "NameInvalid": "俱乐部名称须为 3 至 60 个字符。",
+      "SlugInvalid": "地址只能包含小写字母、数字和连字符，长度为 3 至 80 个字符。",
+      "DescriptionTooLong": "简介不能超过 500 个字符。",
+      "PrivateRequiresRequest": "私密俱乐部只能通过申请或邀请加入。",
+      "RoleInvalid": "角色只能是管理员或成员。",
+      "NotFound": "该俱乐部不存在，或你无权管理。",
+      "MemberNotFound": "你不能对该成员执行此操作。",
+      "RequestNotFound": "该申请已不再待处理。",
+      "InvitationNotFound": "该邀请已不再待处理。",
+      "NameTaken": "已有同名俱乐部。",
+      "SlugTaken": "已有俱乐部使用该地址。",
+      "OwnedLimitReached": "你创建的俱乐部已达上限 10 个。",
+      "AlreadyMember": "你已是成员，或已有待处理的申请或邀请。",
+      "OwnerCannotLeave": "请先转让所有权，再退出俱乐部。",
+      "JoinNotAllowed": "你无法加入该俱乐部。",
+      "AvatarTooLarge": "图片不能超过 5 MB。",
+      "AvatarFormatNotSupported": "仅支持 JPEG、PNG 和 WebP 图片。",
+      "AvatarUploadFailed": "图片保存失败，请稍后再试。"
     }
   },
   "ascentForm": {
@@ -1083,7 +1104,8 @@
         "Ascent": "举报此登顶记录",
         "Photo": "举报此照片",
         "Profile": "举报此个人资料",
-        "Comment": "举报此评论"
+        "Comment": "举报此评论",
+        "Club": "举报此俱乐部"
       },
       "description": "我们会在 72 小时内审核。被举报者不会知道是谁举报了他。",
       "reasonLabel": "原因",
@@ -1096,7 +1118,8 @@
       "done": "举报已提交，感谢你告诉我们。",
       "alreadyFiled": "你之前已经举报过此内容，我们正在审核。",
       "rateLimited": "你在短时间内提交了太多举报，请稍后再试。",
-      "commentTrigger": "举报"
+      "commentTrigger": "举报",
+      "clubTrigger": "举报俱乐部"
     },
     "notice": {
       "title": "举报违法内容",
@@ -1153,13 +1176,15 @@
           "Ascent": "我们隐藏了你的一条登顶记录",
           "Photo": "我们隐藏了你的一张照片",
           "Profile": "我们隐藏了你的个人资料",
-          "Comment": "我们隐藏了你的一条评论"
+          "Comment": "我们隐藏了你的一条评论",
+          "Club": "我们隐藏了你的一个俱乐部"
         },
         "Restore": {
           "Ascent": "我们恢复了你的一条登顶记录",
           "Photo": "我们恢复了你的一张照片",
           "Profile": "我们恢复了你的个人资料",
-          "Comment": "我们恢复了你的一条评论"
+          "Comment": "我们恢复了你的一条评论",
+          "Club": "我们恢复了你的一个俱乐部"
         }
       },
       "reason": "原因",
@@ -1174,7 +1199,8 @@
         "Ascent": "查看登顶记录",
         "Photo": "查看照片所属的登顶记录",
         "Profile": "查看你的个人资料",
-        "Comment": "查看评论"
+        "Comment": "查看评论",
+        "Club": "查看我的俱乐部"
       },
       "respond": "如果你不同意，可以写信至 <email>{address}</email> 进行答复，这不影响你诉诸法院的权利。"
     },
@@ -1187,7 +1213,11 @@
         "title": "你的个人资料已被隐藏",
         "description": "根据审核决定，我们隐藏了它。其他人无法查看或搜索到它。"
       },
-      "action": "查看理由"
+      "action": "查看理由",
+      "club": {
+        "title": "此俱乐部已被隐藏",
+        "description": "根据审核决定，我们隐藏了它。只有身为所有者的你能看到。"
+      }
     },
     "hiddenBadge": "已因审核隐藏"
   },
@@ -1221,6 +1251,175 @@
       "delete": "删除",
       "deleteTitle": "删除这条评论？",
       "deleteDescription": "它将被永久删除，且无法撤销。"
+    }
+  },
+  "clubs": {
+    "roles": {
+      "Owner": "所有者",
+      "Admin": "管理员",
+      "Member": "成员"
+    },
+    "card": {
+      "members": "{count, plural, other {# 名成员}}",
+      "private": "私密",
+      "policy": {
+        "Open": "开放",
+        "Request": "需申请"
+      }
+    },
+    "search": {
+      "title": "俱乐部",
+      "intro": "按名称查找登山俱乐部，或创建你自己的俱乐部。",
+      "label": "搜索俱乐部",
+      "placeholder": "俱乐部名称",
+      "create": "创建俱乐部",
+      "results": "{count, plural, =0 {没有结果} other {# 个俱乐部}}",
+      "topHeading": "成员最多的公开俱乐部",
+      "empty": "没有与“{query}”匹配的俱乐部",
+      "emptyTop": "还没有公开俱乐部",
+      "emptyHint": "换一种写法试试，或创建你自己的俱乐部。"
+    },
+    "join": {
+      "signIn": "登录后加入",
+      "join": "加入",
+      "request": "申请加入",
+      "accept": "接受邀请",
+      "withdraw": "撤回申请",
+      "leave": "退出",
+      "requested": "申请正在等待审核。",
+      "ownerHint": "你是所有者。要退出俱乐部，请先在成员管理中转让所有权。",
+      "refused": "你无法加入该俱乐部。",
+      "requestSent": "已向 {name} 发送申请。",
+      "done": {
+        "join": "你已加入 {name}。",
+        "accept": "你已加入 {name}。",
+        "withdraw": "你已撤回申请。",
+        "leave": "你已退出 {name}。"
+      }
+    },
+    "members": {
+      "unknown": "Peaker 账户",
+      "empty": "该俱乐部暂无可见成员。",
+      "loadMore": "查看更多成员"
+    },
+    "detail": {
+      "avatarAlt": "{name} 的图片",
+      "manage": "管理成员",
+      "edit": "编辑俱乐部",
+      "cardOnlyTitle": "私密俱乐部",
+      "cardOnlyDescription": "只有成员能看到简介和成员列表。申请加入即可成为其中一员。",
+      "membersHeading": "成员",
+      "metaDescription": "{name}，Peaker 上的登山俱乐部。"
+    },
+    "form": {
+      "createTitle": "创建俱乐部",
+      "editTitle": "编辑俱乐部",
+      "name": "名称",
+      "nameHelp": "3 至 {max} 个字符，且不能重复。",
+      "slug": "地址",
+      "slugHelp": "选填：留空则根据名称生成，将是 /clubs/{slug}。",
+      "slugEditHelp": "修改后旧链接将失效。当前：/clubs/{slug}。",
+      "description": "简介",
+      "descriptionHelp": "{count} / {max} 个字符。",
+      "visibility": "可见性",
+      "visibilityPublic": "公开：任何人都能看到简介和成员",
+      "visibilityPrivate": "私密：只有成员能看到",
+      "joinPolicy": "加入方式",
+      "joinOpen": "开放：任何人可立即加入",
+      "joinRequest": "需申请：由管理员审核每一位",
+      "privateRequiresRequest": "私密俱乐部只能通过申请或邀请加入。",
+      "saving": "正在保存…",
+      "submitCreate": "创建俱乐部",
+      "submitEdit": "保存更改",
+      "created": "俱乐部已创建。",
+      "saved": "更改已保存。"
+    },
+    "delete": {
+      "heading": "删除俱乐部",
+      "description": "俱乐部及其所有成员关系将被删除，且无法撤销。",
+      "action": "删除俱乐部",
+      "confirmTitle": "删除 {name}？",
+      "confirmBody": "俱乐部及其成员关系将被永久删除。",
+      "typeName": "输入“{name}”以确认",
+      "deleted": "{name} 已删除。"
+    },
+    "avatar": {
+      "heading": "俱乐部图片",
+      "change": "更换图片",
+      "remove": "移除图片",
+      "help": "JPEG、PNG 或 WebP，最大 {size} MB。",
+      "alt": "{name} 的图片",
+      "empty": "暂无图片",
+      "tooLarge": "图片不能超过 {size} MB。",
+      "unsupported": "仅支持 JPEG、PNG 和 WebP 图片。",
+      "confirmRemoveTitle": "移除俱乐部图片？",
+      "confirmRemoveBody": "俱乐部将改为显示名称首字母。",
+      "confirmRemoveAction": "移除图片",
+      "removed": "图片已移除。",
+      "uploaded": "图片已更新。"
+    },
+    "manage": {
+      "title": "成员与申请",
+      "membersHeading": "成员",
+      "requestsHeading": "申请",
+      "inviteHeading": "邀请",
+      "inviteLabel": "按名称搜索登山者",
+      "noRequests": "没有待处理的申请。",
+      "action": {
+        "makeAdmin": "设为管理员",
+        "removeAdmin": "取消管理员",
+        "transfer": "转让所有权",
+        "expel": "移出",
+        "accept": "接受",
+        "reject": "拒绝",
+        "invite": "邀请",
+        "invited": "已邀请"
+      },
+      "label": {
+        "makeAdmin": "将 {name} 设为管理员",
+        "removeAdmin": "取消 {name} 的管理员身份",
+        "transfer": "将所有权转让给 {name}",
+        "expel": "将 {name} 移出俱乐部",
+        "accept": "接受 {name} 的申请",
+        "reject": "拒绝 {name} 的申请",
+        "invite": "邀请 {name}"
+      },
+      "done": {
+        "makeAdmin": "{name} 现在是管理员。",
+        "removeAdmin": "{name} 已不再是管理员。",
+        "transfer": "{name} 现在是所有者，你成为管理员。",
+        "expel": "{name} 已不再是成员。",
+        "invite": "已向 {name} 发送邀请。"
+      },
+      "confirm": {
+        "transfer": {
+          "title": "将所有权转让给 {name}？",
+          "body": "{name} 将成为所有者，你将保留管理员身份。只有新的所有者才能把所有权还给你。"
+        },
+        "expel": {
+          "title": "将 {name} 移出俱乐部？",
+          "body": "对方将不再是俱乐部成员，之后可以重新申请加入。"
+        }
+      }
+    },
+    "mine": {
+      "title": "我的俱乐部",
+      "intro": "你所属的俱乐部、待处理的申请和收到的邀请。",
+      "create": "创建俱乐部",
+      "invitationsHeading": "邀请",
+      "accept": "接受",
+      "decline": "拒绝",
+      "acceptLabel": "接受 {name} 的邀请",
+      "declineLabel": "拒绝 {name} 的邀请",
+      "done": {
+        "accept": "你已加入 {name}。",
+        "decline": "你已拒绝 {name} 的邀请。"
+      },
+      "emptyTitle": "你还没有加入任何俱乐部",
+      "emptyDescription": "找一个加入，或创建你自己的俱乐部。",
+      "explore": "查找俱乐部",
+      "pendingHeading": "待处理的申请",
+      "pending": "待处理"
     }
   }
 }

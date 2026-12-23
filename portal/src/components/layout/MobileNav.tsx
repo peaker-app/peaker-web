@@ -51,6 +51,9 @@ export const MobileNav = () => {
           <SheetClose asChild>
             <Link href="/climbers">{t("climbers")}</Link>
           </SheetClose>
+          <SheetClose asChild>
+            <Link href="/clubs">{t("clubs")}</Link>
+          </SheetClose>
           {(data?.authenticated ? memberLinks : guestLinks).map((link) => (
             <SheetClose key={link.href} asChild>
               <Link href={link.href}>{link.label}</Link>

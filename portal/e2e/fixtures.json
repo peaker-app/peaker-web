@@ -51,5 +51,19 @@
   "moderationStatement": "Las notas de ruta incluyen datos personales de terceros.",
   "foreignCommentId": "c1c1c1c1-c1c1-c1c1-c1c1-c1c1c1c1c1c1",
   "ownAscentCommentId": "c2c2c2c2-c2c2-c2c2-c2c2-c2c2c2c2c2c2",
-  "scriptComment": "<script>window.__pwned = true</script>"
+  "scriptComment": "<script>window.__pwned = true</script>",
+  "clubId": "c3c3c3c3-c3c3-c3c3-c3c3-c3c3c3c3c3c3",
+  "clubSlug": "cumbres",
+  "clubName": "Cumbres Pirenaicas",
+  "clubDescription": "Salidas cada domingo por el Pirineo.",
+  "privateClubId": "c4c4c4c4-c4c4-c4c4-c4c4-c4c4c4c4c4c4",
+  "privateClubSlug": "club-privado",
+  "privateClubName": "Club Privado",
+  "ownedClubId": "c5c5c5c5-c5c5-c5c5-c5c5-c5c5c5c5c5c5",
+  "ownedClubSlug": "mi-club",
+  "ownedClubName": "Mi Club",
+  "invitedClubId": "c6c6c6c6-c6c6-c6c6-c6c6-c6c6c6c6c6c6",
+  "invitedClubName": "Sierra Norte",
+  "newClubSlug": "nuevo-club",
+  "takenClubName": "Duplicado"
 }

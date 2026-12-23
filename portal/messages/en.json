@@ -68,7 +68,8 @@
     "climbers": "Climbers",
     "requests": "Requests",
     "pendingRequests": "{count, plural, one {# pending request} other {# pending requests}}",
-    "notifications": "Notifications"
+    "notifications": "Notifications",
+    "clubs": "Clubs"
   },
   "footer": {
     "tagline": "Search the world's mountains and log your ascents.",
@@ -804,6 +805,26 @@
       "NotFound": "That comment no longer exists or you can't change it.",
       "Hidden": "A comment hidden by moderation can't be edited.",
       "RateLimited": "You've written a lot of comments in a short time. Wait a minute."
+    },
+    "Club": {
+      "NameInvalid": "The club name must be between 3 and 60 characters.",
+      "SlugInvalid": "The address only allows lowercase letters, numbers and hyphens, between 3 and 80 characters.",
+      "DescriptionTooLong": "The description can't be longer than 500 characters.",
+      "PrivateRequiresRequest": "A private club can only be joined by request or invitation.",
+      "RoleInvalid": "The role can only be admin or member.",
+      "NotFound": "That club doesn't exist or you can't manage it.",
+      "MemberNotFound": "You can't do that with that member.",
+      "RequestNotFound": "That request is no longer pending.",
+      "InvitationNotFound": "That invitation is no longer pending.",
+      "NameTaken": "There's already a club with that name.",
+      "SlugTaken": "There's already a club with that address.",
+      "OwnedLimitReached": "You've reached the maximum of 10 clubs created.",
+      "AlreadyMember": "You're already a member or have a pending request or invitation.",
+      "OwnerCannotLeave": "Transfer ownership before leaving the club.",
+      "JoinNotAllowed": "You can't join this club.",
+      "AvatarTooLarge": "The image can't be larger than 5 MB.",
+      "AvatarFormatNotSupported": "Only JPEG, PNG and WebP images are supported.",
+      "AvatarUploadFailed": "The image couldn't be saved. Try again later."
     }
   },
   "settings": {
@@ -1083,7 +1104,8 @@
         "Ascent": "Report this ascent",
         "Photo": "Report this photo",
         "Profile": "Report this profile",
-        "Comment": "Report this comment"
+        "Comment": "Report this comment",
+        "Club": "Report this club"
       },
       "description": "We'll review it within 72 hours. The person you report won't know who reported them.",
       "reasonLabel": "Reason",
@@ -1096,7 +1118,8 @@
       "done": "Report sent. Thanks for letting us know.",
       "alreadyFiled": "You'd already reported this content. We're reviewing it.",
       "rateLimited": "You've sent a lot of reports in a short time. Try again in a while.",
-      "commentTrigger": "Report"
+      "commentTrigger": "Report",
+      "clubTrigger": "Report club"
     },
     "notice": {
       "title": "Report illegal content",
@@ -1153,13 +1176,15 @@
           "Ascent": "We've hidden one of your ascents",
           "Photo": "We've hidden one of your photos",
           "Profile": "We've hidden your profile",
-          "Comment": "We've hidden one of your comments"
+          "Comment": "We've hidden one of your comments",
+          "Club": "We've hidden one of your clubs"
         },
         "Restore": {
           "Ascent": "We've restored one of your ascents",
           "Photo": "We've restored one of your photos",
           "Profile": "We've restored your profile",
-          "Comment": "We've restored one of your comments"
+          "Comment": "We've restored one of your comments",
+          "Club": "We've restored one of your clubs"
         }
       },
       "reason": "Reason",
@@ -1174,7 +1199,8 @@
         "Ascent": "View the ascent",
         "Photo": "View the photo's ascent",
         "Profile": "View your profile",
-        "Comment": "View the comment"
+        "Comment": "View the comment",
+        "Club": "View my clubs"
       },
       "respond": "If you disagree, you can reply by writing to <email>{address}</email>, without prejudice to going to court."
     },
@@ -1187,7 +1213,11 @@
         "title": "Your profile is hidden",
         "description": "We've hidden it following a moderation decision. Nobody else can see it or find it."
       },
-      "action": "See the reasons"
+      "action": "See the reasons",
+      "club": {
+        "title": "This club is hidden",
+        "description": "We've hidden it following a moderation decision. Only you, as owner, can see it."
+      }
     },
     "hiddenBadge": "Hidden by moderation"
   },
@@ -1221,6 +1251,175 @@
       "delete": "Delete",
       "deleteTitle": "Delete this comment?",
       "deleteDescription": "It will be deleted for good. This can't be undone."
+    }
+  },
+  "clubs": {
+    "roles": {
+      "Owner": "Owner",
+      "Admin": "Admin",
+      "Member": "Member"
+    },
+    "card": {
+      "members": "{count, plural, one {# member} other {# members}}",
+      "private": "Private",
+      "policy": {
+        "Open": "Open",
+        "Request": "By request"
+      }
+    },
+    "search": {
+      "title": "Clubs",
+      "intro": "Find mountain clubs by name, or create your own.",
+      "label": "Search clubs",
+      "placeholder": "Club name",
+      "create": "Create club",
+      "results": "{count, plural, =0 {No results} one {# club} other {# clubs}}",
+      "topHeading": "Public clubs with the most members",
+      "empty": "No club matches “{query}”",
+      "emptyTop": "There are no public clubs yet",
+      "emptyHint": "Try another spelling or create your own."
+    },
+    "join": {
+      "signIn": "Sign in to join",
+      "join": "Join",
+      "request": "Request to join",
+      "accept": "Accept invitation",
+      "withdraw": "Withdraw request",
+      "leave": "Leave",
+      "requested": "Request awaiting approval.",
+      "ownerHint": "You're the owner. To leave the club, first transfer ownership from member management.",
+      "refused": "You can't join this club.",
+      "requestSent": "Request sent to {name}.",
+      "done": {
+        "join": "You've joined {name}.",
+        "accept": "You've joined {name}.",
+        "withdraw": "You've withdrawn your request.",
+        "leave": "You've left {name}."
+      }
+    },
+    "members": {
+      "unknown": "Peaker account",
+      "empty": "This club has no visible members yet.",
+      "loadMore": "See more members"
+    },
+    "detail": {
+      "avatarAlt": "Image of {name}",
+      "manage": "Manage members",
+      "edit": "Edit club",
+      "cardOnlyTitle": "Private club",
+      "cardOnlyDescription": "Only its members see the description and the member list. Request to join to be part of it.",
+      "membersHeading": "Members",
+      "metaDescription": "{name}, a mountain club on Peaker."
+    },
+    "form": {
+      "createTitle": "Create club",
+      "editTitle": "Edit club",
+      "name": "Name",
+      "nameHelp": "Between 3 and {max} characters. It has to be unique.",
+      "slug": "Address",
+      "slugHelp": "Optional: if you leave it empty it's created from the name. It will be /clubs/{slug}.",
+      "slugEditHelp": "If you change it, old links will stop working. Now: /clubs/{slug}.",
+      "description": "Description",
+      "descriptionHelp": "{count} of {max} characters.",
+      "visibility": "Visibility",
+      "visibilityPublic": "Public: anyone sees the description and the members",
+      "visibilityPrivate": "Private: only members see them",
+      "joinPolicy": "How to join",
+      "joinOpen": "Open: anyone joins straight away",
+      "joinRequest": "By request: an admin approves each one",
+      "privateRequiresRequest": "A private club can only be joined by request or invitation.",
+      "saving": "Saving…",
+      "submitCreate": "Create club",
+      "submitEdit": "Save changes",
+      "created": "Club created.",
+      "saved": "Changes saved."
+    },
+    "delete": {
+      "heading": "Delete the club",
+      "description": "The club and all its memberships are deleted. This can't be undone.",
+      "action": "Delete the club",
+      "confirmTitle": "Delete {name}?",
+      "confirmBody": "The club and its memberships will be gone for good.",
+      "typeName": "Type “{name}” to confirm",
+      "deleted": "{name} has been deleted."
+    },
+    "avatar": {
+      "heading": "Club image",
+      "change": "Change the image",
+      "remove": "Remove the image",
+      "help": "JPEG, PNG or WebP, up to {size} MB.",
+      "alt": "Image of {name}",
+      "empty": "No image yet",
+      "tooLarge": "The image can't be larger than {size} MB.",
+      "unsupported": "Only JPEG, PNG and WebP images are supported.",
+      "confirmRemoveTitle": "Remove the club image?",
+      "confirmRemoveBody": "The club will show its initials instead.",
+      "confirmRemoveAction": "Remove the image",
+      "removed": "Image removed.",
+      "uploaded": "Image updated."
+    },
+    "manage": {
+      "title": "Members and requests",
+      "membersHeading": "Members",
+      "requestsHeading": "Requests",
+      "inviteHeading": "Invite",
+      "inviteLabel": "Search climbers by name",
+      "noRequests": "There are no pending requests.",
+      "action": {
+        "makeAdmin": "Make admin",
+        "removeAdmin": "Remove admin",
+        "transfer": "Transfer ownership",
+        "expel": "Remove",
+        "accept": "Accept",
+        "reject": "Reject",
+        "invite": "Invite",
+        "invited": "Invited"
+      },
+      "label": {
+        "makeAdmin": "Make {name} an admin",
+        "removeAdmin": "Remove {name} as admin",
+        "transfer": "Transfer ownership to {name}",
+        "expel": "Remove {name} from the club",
+        "accept": "Accept {name}'s request",
+        "reject": "Reject {name}'s request",
+        "invite": "Invite {name}"
+      },
+      "done": {
+        "makeAdmin": "{name} is now an admin.",
+        "removeAdmin": "{name} is no longer an admin.",
+        "transfer": "{name} is now the owner. You're an admin.",
+        "expel": "{name} is no longer a member.",
+        "invite": "Invitation sent to {name}."
+      },
+      "confirm": {
+        "transfer": {
+          "title": "Transfer ownership to {name}?",
+          "body": "{name} will become the owner and you'll stay as an admin. Only the new owner can give it back."
+        },
+        "expel": {
+          "title": "Remove {name} from the club?",
+          "body": "They'll stop being a member of the club. They can request to join again."
+        }
+      }
+    },
+    "mine": {
+      "title": "My clubs",
+      "intro": "The clubs you belong to, your pending requests and your invitations.",
+      "create": "Create club",
+      "invitationsHeading": "Invitations",
+      "accept": "Accept",
+      "decline": "Decline",
+      "acceptLabel": "Accept the invitation from {name}",
+      "declineLabel": "Decline the invitation from {name}",
+      "done": {
+        "accept": "You've joined {name}.",
+        "decline": "You've declined the invitation from {name}."
+      },
+      "emptyTitle": "You don't belong to any club",
+      "emptyDescription": "Find one or create your own.",
+      "explore": "Find clubs",
+      "pendingHeading": "Pending requests",
+      "pending": "Pending"
     }
   }
 }

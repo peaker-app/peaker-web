@@ -73,6 +73,7 @@
             "Profile: display name, profile address, bio, country and profile picture, if you fill them in. Purpose: to show your climber profile. Legal basis: performance of the contract. Your display name, profile address, picture and follower and following counts are always public and appear in the climber search, even if your profile is private. With a private profile, your bio, country, stats, ascents and follower and following lists are only visible to you and your approved followers.",
             "Ascents: date, companions, route notes, conditions, visibility and photographs. Purpose: to record and display your ascents according to the visibility you choose. Legal basis: performance of the contract.",
             "Social activity: who you follow, who follows you, the follow requests you send and receive, who you have blocked and the kudos you give to ascents, with their dates. Purpose: to provide the social features and let you cut off contact with another user. Legal basis: performance of the contract. Your follower and following lists are visible to other users according to your profile's visibility; a request is only visible to the person who sends it and the person who receives it. Only you can see your blocked list: the people you block aren't notified, although they stop seeing your profile while signed in. Anyone who can see an ascent also sees how many kudos it has and who gave them; if you have blocked someone, your kudos appear to them as “Peaker account”. We also keep the comments you write on ascents, with their date and whether you edited them: anyone who can see that ascent can read them, and the ascent's author can delete them. If there is a block between you and the ascent's author, your comments on it stop being shown to anyone while it lasts.",
+            "Clubs: the details of the clubs you create or run —name, address, description, image, visibility and how to join— and your memberships: which clubs you belong to, with what role and since when, and your pending requests and invitations. Purpose: to provide club features. Legal basis: performance of the contract. A club's name, image and member count are public even if the club is private; its description and member list can be seen by anyone if the club is public, and only by its members if it is private. If your profile is private, we only name you in the member list to the club's other members. Your requests are seen by the club's owner and admins; an invitation, by whoever sends it and whoever receives it. If you have blocked someone, you appear to that person in the member list as \"Peaker account\".",
             "Reports and notices: if you report content, we keep your user identifier, what you reported, the reason and any details you write; if you send us a notice of illegal content, your name, your email and what you tell us in it. We also keep the record of every moderation decision —what was hidden or restored, why and when— and the statement of reasons we send to whoever published the content. Purpose: handling reports and notices of unlawful content, and explaining decisions to the people they affect. Legal basis: compliance with a legal obligation (Art. 6(1)(c) GDPR), in connection with Articles 16 and 17 of Regulation (EU) 2022/2065, the Digital Services Act. Whoever published the content never learns who reported it or who sent the notice.",
             "Security: we record failed sign-in attempts and email dispatches, but we store only a cryptographic digest of the identifier and the IP address, never their value. Purpose: to prevent abuse and brute force. Legal basis: legitimate interest (art. 6.1.f)."
           ]
@@ -80,7 +81,7 @@
         {
           "heading": "3. Who else sees your data",
           "body": [
-            "Cloudinary: hosts and delivers your photographs. Before uploading we re-encode them and strip their metadata, including the GPS coordinates summit photos usually carry.",
+            "Cloudinary: hosts and delivers your photographs and club images. Before uploading we re-encode them and strip their metadata, including the GPS coordinates summit photos usually carry.",
             "Domain email provider: sends confirmation and password recovery messages, and the acknowledgements and decisions for notices of illegal content.",
             "{mapProvider}: when the map loads, your browser requests tiles from their servers, which receive your IP address. That is why the map does not load until you consent.",
             "Wikimedia Commons: when a mountain photograph is shown, your browser requests it from their servers.",
@@ -94,13 +95,13 @@
             "Your account and your content, for as long as the account is active.",
             "Security records, thirty days. Closed sessions, ninety days. Confirmation and recovery links already used or expired, thirty days.",
             "The details of anyone who sends us a notice of illegal content —their name and email—, six months after it's resolved. The record of moderation decisions and the statements of reasons, two years, so that we can respond to a complaint or to a request from an authority.",
-            "When you close your account we delete your profile, your ascents, your photographs, your follows in both directions, your follow requests, the blocks you have made or received, the kudos you have given, the comments you have written and your notifications, and replace your email with an irreversible pseudonym. The reports you have filed are kept, but without any detail that identifies you. We keep the pseudonymised row indefinitely for one specific reason: to stop anyone else from signing up with your email or your username."
+            "When you close your account we delete your profile, your ascents, your photographs, your follows in both directions, your follow requests, the blocks you have made or received, the kudos you have given, the comments you have written, your club memberships and your notifications, and replace your email with an irreversible pseudonym. If you owned a club, ownership passes to the longest-standing admin or, if there is none, to the longest-standing member; if no one remains, we delete the club and its image. The reports you have filed are kept, but without any detail that identifies you. We keep the pseudonymised row indefinitely for one specific reason: to stop anyone else from signing up with your email or your username."
           ]
         },
         {
           "heading": "5. Your rights",
           "body": [
-            "You can access and download your data as a file from Account settings, including your social activity, correct it from your profile, and erase it by closing your account. You can also restrict who sees your content by marking your profile as private, or each ascent as private or followers only, and remove any of your followers or block any user.",
+            "You can access and download your data as a file from Account settings, including your social activity and your clubs, correct it from your profile, and erase it by closing your account. You can also restrict who sees your content by marking your profile as private, or each ascent as private or followers only, and remove any of your followers or block any user.",
             "If you believe we are not handling your rights properly, you may complain to the Spanish Data Protection Agency (www.aepd.es)."
           ]
         },
@@ -177,7 +178,16 @@
           ]
         },
         {
-          "heading": "4. Prohibited conduct",
+          "heading": "4. Clubs",
+          "body": [
+            "You can create up to ten clubs. Whoever creates a club is its owner: they can appoint admins from among its members and transfer ownership to any of them.",
+            "The owner and the admins are responsible for running the club —its name, its address, its description, its image and who joins or leaves it— and must do so in line with these terms. They are not responsible for what each member posts on Peaker: its author is.",
+            "If the owner or an admin has blocked you, you cannot join that club or receive invitations from it. If a club's address changes, the old links stop working.",
+            "If the owner closes their account, ownership passes to the longest-standing admin and, if there is none, to the longest-standing member. If no members remain, the club is deleted."
+          ]
+        },
+        {
+          "heading": "5. Prohibited conduct",
           "body": [
             "Publishing unlawful or defamatory content, content inciting hatred, or content infringing third-party rights.",
             "Impersonating someone else or creating accounts automatically.",
@@ -187,31 +197,31 @@
           ]
         },
         {
-          "heading": "5. Content moderation",
+          "heading": "6. Content moderation",
           "body": [
-            "How to report. If you have an account, you can report an ascent, a photo or a profile from its own page with the \"Report\" option. In addition, anyone, with or without an account, can notify us of content they consider illegal using the \"Report illegal content\" form, linked at the bottom of every page, giving their name, their email, the address of the content, the reason and an explanation. We'll send them an acknowledgement and tell them our decision.",
+            "How to report. If you have an account, you can report an ascent, a photo, a comment, a profile or a club from where it appears with the \"Report\" option. In addition, anyone, with or without an account, can notify us of content they consider illegal using the \"Report illegal content\" form, linked at the bottom of every page, giving their name, their email, the address of the content, the reason and an explanation. We'll send them an acknowledgement and tell them our decision.",
             "Deadline. We assess every report and every notice within 72 hours. If we confirm that the content is unlawful or breaches these terms, we remove it straight away.",
-            "Measures. We can hide the content —an ascent, a photo or a whole profile—, which then stops being visible to other users and to visitors, although its author can still see it marked as hidden. If we review the decision, we can restore it. In serious or repeated cases we can also suspend or close the account, as set out in the next section.",
+            "Measures. We can hide the content —an ascent, a photo, a comment, a whole profile or a club—, which then stops being visible to other users and to visitors, although its author, or the owner in the case of a club, can still see it marked as hidden. If we review the decision, we can restore it. In serious or repeated cases we can also suspend or close the account, as set out in the next section.",
             "Notice to the person affected. Whoever published the content receives, in their notifications, a statement of reasons with the measure taken, the reason, a specific explanation and whether the decision followed a report, a notice or our own review. We never reveal who reported them.",
             "How to respond. If you disagree with a decision, write to us at {email} explaining why and we'll review the case. This doesn't limit your right to go to court.",
             "Serious offences. If we become aware of information that gives rise to a suspicion of a criminal offence threatening people's life or safety, we'll inform the competent authorities immediately, as required by Article 18 of Regulation (EU) 2022/2065, the Digital Services Act."
           ]
         },
         {
-          "heading": "6. Suspension",
+          "heading": "7. Suspension",
           "body": [
             "We may suspend or close an account that breaches these terms. Where reasonable we will warn you first and explain why."
           ]
         },
         {
-          "heading": "7. Availability and liability",
+          "heading": "8. Availability and liability",
           "body": [
             "Peaker is provided «as is». We aim to keep it available and its data correct, but we do not guarantee that there will be no interruptions or errors.",
             "Mountain information is indicative and is no substitute for preparation or your own judgement in mountain activities."
           ]
         },
         {
-          "heading": "8. Governing law",
+          "heading": "9. Governing law",
           "body": [
             "These terms are governed by Spanish law, without prejudice to the rights granted to users by consumer protection rules."
           ]

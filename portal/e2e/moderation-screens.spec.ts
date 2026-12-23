@@ -66,7 +66,7 @@ test.describe("SC-41 · aviso de contenido ilegal", () => {
   test("se llega desde el pie y desde las condiciones de uso", async ({ page }) => {
     await page.goto("/en/legal/terms");
 
-    await expect(page.getByRole("heading", { name: "5. Content moderation" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "6. Content moderation" })).toBeVisible();
     await expect(page.getByRole("contentinfo").getByRole("link", { name: "Report illegal content" })).toHaveAttribute(
       "href",
       "/en/legal/report",

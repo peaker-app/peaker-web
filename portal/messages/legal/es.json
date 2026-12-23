@@ -73,6 +73,7 @@
             "Perfil: nombre a mostrar, dirección de tu perfil, biografía, país y foto de perfil, si los rellenas. Finalidad: mostrar tu perfil de montañero. Base jurídica: ejecución del contrato. Tu nombre a mostrar, la dirección de tu perfil, tu foto y tus recuentos de seguidores y seguidos son siempre públicos y aparecen en el buscador de montañeros, también si tu perfil es privado. Con el perfil privado, tu biografía, tu país, tus estadísticas, tus ascensiones y tus listas de seguidores y seguidos solo los ven tú y tus seguidores aceptados.",
             "Ascensiones: fecha, acompañantes, notas de ruta, condiciones, visibilidad y fotografías. Finalidad: registrar y mostrar tus ascensiones según la visibilidad que elijas. Base jurídica: ejecución del contrato.",
             "Actividad social: a quién sigues, quién te sigue, las solicitudes de seguimiento que envías y recibes, a quién has bloqueado y los kudos que das a las ascensiones, con su fecha. Finalidad: ofrecerte la funcionalidad social y permitirte cortar el contacto con otro usuario. Base jurídica: ejecución del contrato. Tus listas de seguidores y seguidos son visibles para otros usuarios según la visibilidad de tu perfil; una solicitud solo la ven quien la envía y quien la recibe. Tu lista de bloqueados solo la ves tú: a quien bloqueas no se le avisa, aunque deja de ver tu perfil con la sesión iniciada. Quien puede ver una ascensión ve también cuántos kudos tiene y quién los dio; si has bloqueado a alguien, para esa persona tus kudos aparecen como «Cuenta de Peaker». También guardamos los comentarios que escribes en las ascensiones, con su fecha y si los has editado: los lee quien puede ver esa ascensión, y el autor de la ascensión puede borrarlos. Si hay un bloqueo entre tú y el autor de la ascensión, tus comentarios en ella dejan de mostrarse a todos mientras dure.",
+            "Clubes: los datos de los clubes que creas o gestionas —nombre, dirección, descripción, imagen, visibilidad y forma de entrada— y tus membresías: a qué clubes perteneces, con qué rol y desde cuándo, y tus solicitudes e invitaciones pendientes. Finalidad: ofrecerte la funcionalidad de clubes. Base jurídica: ejecución del contrato. El nombre, la imagen y el número de miembros de un club son públicos aunque el club sea privado; su descripción y su lista de miembros las ve cualquiera si el club es público, y solo sus miembros si es privado. Si tu perfil es privado, en la lista de miembros solo te nombramos ante los demás miembros del club. Tus solicitudes las ven el propietario y los administradores del club; una invitación, quien la envía y quien la recibe. Si has bloqueado a alguien, para esa persona apareces en la lista de miembros como «Cuenta de Peaker».",
             "Denuncias y avisos: si denuncias un contenido, guardamos tu identificador de usuario, qué has denunciado, el motivo y el detalle que escribas; si nos envías un aviso de contenido ilegal, tu nombre, tu correo y lo que nos cuentes en él. También guardamos la traza de cada decisión de moderación —qué se ocultó o se restauró, por qué y cuándo— y la declaración de motivos que enviamos a quien publicó el contenido. Finalidad: tramitar las denuncias y los avisos de contenido ilícito, y explicar las decisiones a quienes afectan. Base jurídica: cumplimiento de una obligación legal (art. 6.1.c del RGPD), en relación con los artículos 16 y 17 del Reglamento (UE) 2022/2065, de Servicios Digitales. Quien publicó el contenido nunca sabe quién lo denunció ni quién envió el aviso.",
             "Seguridad: registramos los intentos fallidos de inicio de sesión y los envíos de correo, pero guardamos solo un resumen criptográfico del identificador y de la dirección IP, nunca su valor. Finalidad: evitar el abuso y la fuerza bruta. Base jurídica: interés legítimo (art. 6.1.f)."
           ]
@@ -80,7 +81,7 @@
         {
           "heading": "3. Quién más accede a tus datos",
           "body": [
-            "Cloudinary: aloja y entrega tus fotografías. Antes de subirlas las recodificamos y eliminamos sus metadatos, incluidas las coordenadas GPS que suelen llevar las fotos de cumbre.",
+            "Cloudinary: aloja y entrega tus fotografías y las imágenes de los clubes. Antes de subirlas las recodificamos y eliminamos sus metadatos, incluidas las coordenadas GPS que suelen llevar las fotos de cumbre.",
             "Proveedor de correo del dominio: envía los correos de confirmación y de recuperación de contraseña, y los acuses de recibo y las decisiones de los avisos de contenido ilegal.",
             "{mapProvider}: al cargar el mapa, tu navegador solicita los mosaicos a sus servidores y estos reciben tu dirección IP. Por eso el mapa no se carga hasta que lo consientes.",
             "Wikimedia Commons: al mostrar la fotografía de una montaña, tu navegador la solicita a sus servidores.",
@@ -94,13 +95,13 @@
             "Tu cuenta y tu contenido, mientras la cuenta esté activa.",
             "Los registros de seguridad, treinta días. Las sesiones cerradas, noventa días. Los enlaces de confirmación y de recuperación ya usados o caducados, treinta días.",
             "Los datos de quien nos envía un aviso de contenido ilegal —su nombre y su correo—, seis meses después de resolverlo. La traza de las decisiones de moderación y las declaraciones de motivos, dos años, para poder responder a una reclamación o al requerimiento de una autoridad.",
-            "Al darte de baja borramos tu perfil, tus ascensiones, tus fotografías, tus seguimientos en los dos sentidos, tus solicitudes de seguimiento, los bloqueos que hayas hecho o recibido, los kudos que hayas dado, los comentarios que hayas escrito y tus notificaciones, y sustituimos tu correo por un seudónimo irreversible. Las denuncias que hayas presentado se conservan, pero sin ningún dato que te identifique. Conservamos la fila seudonimizada de forma indefinida por un motivo concreto: impedir que otra persona se registre con tu correo o con tu nombre de usuario."
+            "Al darte de baja borramos tu perfil, tus ascensiones, tus fotografías, tus seguimientos en los dos sentidos, tus solicitudes de seguimiento, los bloqueos que hayas hecho o recibido, los kudos que hayas dado, los comentarios que hayas escrito, tus membresías de clubes y tus notificaciones, y sustituimos tu correo por un seudónimo irreversible. Si eras propietario de un club, la propiedad pasa al administrador más antiguo o, si no hay ninguno, al miembro más antiguo; si no queda nadie, borramos el club con su imagen. Las denuncias que hayas presentado se conservan, pero sin ningún dato que te identifique. Conservamos la fila seudonimizada de forma indefinida por un motivo concreto: impedir que otra persona se registre con tu correo o con tu nombre de usuario."
           ]
         },
         {
           "heading": "5. Tus derechos",
           "body": [
-            "Puedes acceder a tus datos y descargarlos en un fichero desde Ajustes de cuenta, incluida tu actividad social, rectificarlos desde tu perfil, y suprimirlos dándote de baja. También puedes limitar quién ve tu contenido marcando tu perfil como privado, o cada ascensión como privada o solo para tus seguidores, y retirar a cualquiera de tus seguidores o bloquear a cualquier usuario.",
+            "Puedes acceder a tus datos y descargarlos en un fichero desde Ajustes de cuenta, incluidos tu actividad social y tus clubes, rectificarlos desde tu perfil, y suprimirlos dándote de baja. También puedes limitar quién ve tu contenido marcando tu perfil como privado, o cada ascensión como privada o solo para tus seguidores, y retirar a cualquiera de tus seguidores o bloquear a cualquier usuario.",
             "Si consideras que no atendemos correctamente tus derechos, puedes reclamar ante la Agencia Española de Protección de Datos (www.aepd.es)."
           ]
         },
@@ -177,7 +178,16 @@
           ]
         },
         {
-          "heading": "4. Conducta prohibida",
+          "heading": "4. Clubes",
+          "body": [
+            "Puedes crear hasta diez clubes. Quien crea un club es su propietario: puede nombrar administradores entre sus miembros y transferir la propiedad a cualquiera de ellos.",
+            "El propietario y los administradores responden de la gestión del club —su nombre, su dirección, su descripción, su imagen y quién entra en él o sale de él— y deben ejercerla conforme a estas condiciones. No responden de lo que cada miembro publica en Peaker: de eso responde su autor.",
+            "Si el propietario o un administrador te ha bloqueado, no podrás entrar en ese club ni recibir invitaciones suyas. Si se cambia la dirección de un club, los enlaces anteriores dejan de funcionar.",
+            "Si el propietario se da de baja, la propiedad pasa al administrador más antiguo y, si no hay ninguno, al miembro más antiguo. Si no queda ningún miembro, el club se borra."
+          ]
+        },
+        {
+          "heading": "5. Conducta prohibida",
           "body": [
             "Publicar contenido ilícito, difamatorio, que incite al odio o que vulnere derechos de terceros.",
             "Suplantar a otra persona o registrar cuentas de forma automatizada.",
@@ -187,31 +197,31 @@
           ]
         },
         {
-          "heading": "5. Moderación de contenidos",
+          "heading": "6. Moderación de contenidos",
           "body": [
-            "Cómo se denuncia. Si tienes cuenta, puedes denunciar una ascensión, una foto o un perfil desde su propia página con la opción «Denunciar». Además, cualquier persona, tenga o no cuenta, puede notificarnos un contenido que considere ilegal con el formulario «Notificar contenido ilegal», enlazado al pie de todas las páginas, indicando su nombre, su correo, la dirección del contenido, el motivo y una explicación. Le enviaremos un acuse de recibo y le comunicaremos la decisión.",
+            "Cómo se denuncia. Si tienes cuenta, puedes denunciar una ascensión, una foto, un comentario, un perfil o un club desde donde aparece con la opción «Denunciar». Además, cualquier persona, tenga o no cuenta, puede notificarnos un contenido que considere ilegal con el formulario «Notificar contenido ilegal», enlazado al pie de todas las páginas, indicando su nombre, su correo, la dirección del contenido, el motivo y una explicación. Le enviaremos un acuse de recibo y le comunicaremos la decisión.",
             "Plazo. Valoramos cada denuncia y cada aviso en un plazo de 72 horas. Si confirmamos que el contenido es ilícito o que incumple estas condiciones, lo retiramos de inmediato.",
-            "Medidas. Podemos ocultar el contenido —una ascensión, una foto o un perfil completo—, que deja de ser visible para los demás usuarios y para los visitantes, aunque su autor lo siga viendo marcado como oculto. Si revisamos la decisión, podemos restaurarlo. En casos graves o reiterados podemos además suspender o cerrar la cuenta, conforme al apartado siguiente.",
+            "Medidas. Podemos ocultar el contenido —una ascensión, una foto, un comentario, un perfil completo o un club—, que deja de ser visible para los demás usuarios y para los visitantes, aunque su autor, o el propietario si es un club, lo siga viendo marcado como oculto. Si revisamos la decisión, podemos restaurarlo. En casos graves o reiterados podemos además suspender o cerrar la cuenta, conforme al apartado siguiente.",
             "Aviso al afectado. Quien publicó el contenido recibe en su bandeja de notificaciones una declaración de motivos con la medida adoptada, el motivo, una explicación concreta y si la decisión se tomó a raíz de una denuncia, de un aviso o de nuestra propia revisión. Nunca le revelamos quién le denunció.",
             "Cómo responder. Si no estás de acuerdo con una decisión, escríbenos a {email} explicando por qué y revisaremos el caso. Esto no limita tu derecho a acudir a los tribunales.",
             "Delitos graves. Si tenemos conocimiento de información que haga sospechar de un delito que amenace la vida o la seguridad de las personas, lo comunicaremos de inmediato a las autoridades competentes, como exige el artículo 18 del Reglamento (UE) 2022/2065, de Servicios Digitales."
           ]
         },
         {
-          "heading": "6. Suspensión",
+          "heading": "7. Suspensión",
           "body": [
             "Podemos suspender o cerrar una cuenta que incumpla estas condiciones. Cuando sea razonable te avisaremos antes y te explicaremos el motivo."
           ]
         },
         {
-          "heading": "7. Disponibilidad y responsabilidad",
+          "heading": "8. Disponibilidad y responsabilidad",
           "body": [
             "Peaker se ofrece «tal cual». Procuramos que esté disponible y que los datos sean correctos, pero no garantizamos que no haya interrupciones ni errores.",
             "La información sobre montañas es orientativa y no sustituye a la preparación ni al criterio propio en actividades de montaña."
           ]
         },
         {
-          "heading": "8. Legislación aplicable",
+          "heading": "9. Legislación aplicable",
           "body": [
             "Estas condiciones se rigen por la legislación española, sin perjuicio de los derechos que la normativa de consumidores reconozca al usuario."
           ]
