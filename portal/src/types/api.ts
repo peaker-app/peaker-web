@@ -359,7 +359,7 @@ export interface AddCollectionPeakRequest {
   peakId: string;
 }
 
-export type ModerationTargetType = "Ascent" | "Photo" | "Profile" | "Comment";
+export type ModerationTargetType = "Ascent" | "Photo" | "Profile" | "Comment" | "Club";
 
 export type ReportReason =
   | "Spam"
@@ -450,4 +450,69 @@ export interface CommentResponse {
 
 export interface CommentBodyRequest {
   body: string;
+}
+
+export type ClubVisibility = "Public" | "Private";
+export type ClubJoinPolicy = "Open" | "Request";
+export type ClubRole = "Owner" | "Admin" | "Member";
+export type ClubMembershipStatus = "Active" | "Requested" | "Invited";
+
+export interface ClubCardResponse {
+  id: string;
+  slug: string;
+  name: string;
+  avatarUrl: string | null;
+  visibility: ClubVisibility;
+  joinPolicy: ClubJoinPolicy;
+  memberCount: number;
+  isHidden: boolean;
+}
+
+export interface ClubDetailResponse extends ClubCardResponse {
+  description: string | null;
+  myRole: ClubRole | null;
+  myStatus: ClubMembershipStatus | null;
+  isCardOnly: boolean;
+  totalAscents: number;
+  distinctPeaks: number;
+}
+
+export interface ClubRequestBody {
+  name: string;
+  slug: string | null;
+  description: string | null;
+  visibility: ClubVisibility;
+  joinPolicy: ClubJoinPolicy;
+}
+
+export interface ClubMemberResponse {
+  userId: string | null;
+  role: ClubRole;
+  joinedAtUtc: string | null;
+}
+
+export interface ClubRequestResponse {
+  userId: string;
+  requestedAtUtc: string;
+}
+
+export interface JoinClubResponse {
+  clubId: string;
+  status: ClubMembershipStatus;
+}
+
+export interface ClubInvitationResponse {
+  club: ClubCardResponse;
+  invitedAtUtc: string;
+}
+
+export interface MyClubResponse {
+  club: ClubCardResponse;
+  role: ClubRole;
+  joinedAtUtc: string | null;
+}
+
+export interface MyClubsResponse {
+  memberships: MyClubResponse[];
+  pendingRequests: ClubCardResponse[];
 }

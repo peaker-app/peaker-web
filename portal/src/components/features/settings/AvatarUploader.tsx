@@ -7,20 +7,22 @@ import { ConfirmDialog } from "@/components/feedback/ConfirmDialog";
 import { Button } from "@/components/ui/Button";
 import { allowedAvatarTypes, maxAvatarMegabytes } from "@/lib/profile/avatar";
 import { AvatarPreview } from "./AvatarPreview";
-import { useAvatarActions } from "./useAvatarActions";
+import { profileAvatarTarget, useAvatarActions, type AvatarTarget } from "./useAvatarActions";
 
 export interface AvatarUploaderProps {
   avatarUrl: string | null;
   displayName: string;
+  target?: AvatarTarget;
 }
 
 export const AvatarUploader = ({
   avatarUrl,
   displayName,
+  target = profileAvatarTarget,
 }: AvatarUploaderProps) => {
-  const t = useTranslations("settings.profile.avatar");
+  const t = useTranslations(target.namespace);
   const inputId = useId();
-  const { upload, remove, busy, failure } = useAvatarActions();
+  const { upload, remove, busy, failure } = useAvatarActions(target);
   const [confirming, setConfirming] = useState(false);
 
   return (

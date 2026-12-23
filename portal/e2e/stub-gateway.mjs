@@ -527,7 +527,87 @@ const addCollectionPeak = async (url, request) => {
       };
 };
 
+const clubCard = (id, slug, name, overrides = {}) => ({
+  id,
+  slug,
+  name,
+  avatarUrl: null,
+  visibility: "Public",
+  joinPolicy: "Open",
+  memberCount: 2,
+  isHidden: false,
+  ...overrides,
+});
+
+const publicClub = clubCard(fixtures.clubId, fixtures.clubSlug, fixtures.clubName);
+const privateClub = clubCard(fixtures.privateClubId, fixtures.privateClubSlug, fixtures.privateClubName, {
+  visibility: "Private",
+  joinPolicy: "Request",
+});
+const ownedClub = clubCard(fixtures.ownedClubId, fixtures.ownedClubSlug, fixtures.ownedClubName);
+const invitedClub = clubCard(fixtures.invitedClubId, "sierra-norte", fixtures.invitedClubName);
+
+const clubDetail = (card, overrides = {}) => ({
+  ...card,
+  description: null,
+  myRole: null,
+  myStatus: null,
+  isCardOnly: false,
+  totalAscents: 0,
+  distinctPeaks: 0,
+  ...overrides,
+});
+
+const clubBySlug = (url, request) => {
+  const slug = url.pathname.split("/")[4];
+  const owner = isSignedIn(request) ? { myRole: "Owner", myStatus: "Active" } : {};
+  const details = {
+    [fixtures.clubSlug]: () => clubDetail(publicClub, { description: fixtures.clubDescription }),
+    [fixtures.privateClubSlug]: () => clubDetail(privateClub, { isCardOnly: true }),
+    [fixtures.ownedClubSlug]: () => clubDetail(ownedClub, owner),
+    [fixtures.newClubSlug]: () => clubDetail(clubCard(fixtures.ownedClubId, fixtures.newClubSlug, "Nuevo Club"), owner),
+  };
+
+  return details[slug]?.() ?? notFound("Club.NotFound");
+};
+
+const clubSearch = (url) =>
+  url.searchParams.get("q") === fixtures.emptyQuery ? paged([], 20) : paged([publicClub, privateClub], 20);
+
+const clubMembers = () =>
+  paged(
+    [
+      { userId: fixtures.followerId, role: "Owner", joinedAtUtc: "2026-12-01T10:00:00Z" },
+      { userId: null, role: "Member", joinedAtUtc: null },
+    ],
+    20,
+  );
+
+const createClub = async (url, request) => {
+  const body = await readBody(request);
+
+  return body.name === fixtures.takenClubName
+    ? problem(409, "Club.NameTaken")
+    : { status: 201, body: clubDetail(clubCard(fixtures.ownedClubId, fixtures.newClubSlug, body.name), { myRole: "Owner", myStatus: "Active" }) };
+};
+
+const clubRoutes = [
+  ["GET", /^\/api\/social\/clubs\/search$/, clubSearch],
+  ["GET", /^\/api\/social\/clubs\/mine$/, () => ({ memberships: [{ club: ownedClub, role: "Owner", joinedAtUtc: null }], pendingRequests: [] })],
+  ["GET", /^\/api\/social\/club-invitations$/, () => [{ club: invitedClub, invitedAtUtc: "2026-12-20T10:00:00Z" }]],
+  ["POST", /^\/api\/social\/club-invitations\/[0-9a-f-]{36}\/(accept|decline)$/, noContent],
+  ["GET", /^\/api\/social\/clubs\/[0-9a-f-]{36}\/members$/, clubMembers],
+  ["POST", /^\/api\/social\/clubs\/[0-9a-f-]{36}\/members$/, (url) => ({ status: 201, body: { clubId: url.pathname.split("/")[4], status: "Active" } })],
+  ["DELETE", /^\/api\/social\/clubs\/[0-9a-f-]{36}\/members\/[^/]+$/, noContent],
+  ["GET", /^\/api\/social\/clubs\/[0-9a-f-]{36}\/requests$/, () => paged([], 50)],
+  ["POST", /^\/api\/social\/clubs$/, createClub],
+  ["PUT", /^\/api\/social\/clubs\/[0-9a-f-]{36}$/, noContent],
+  ["DELETE", /^\/api\/social\/clubs\/[0-9a-f-]{36}$/, noContent],
+  ["GET", /^\/api\/social\/clubs\/[^/]+$/, clubBySlug],
+];
+
 const methodRoutes = [
+  ...clubRoutes,
   ["POST", /^\/api\/social\/reports$/, fileReport],
   ["POST", /^\/api\/social\/notices$/, submitNotice],
   ["GET", /^\/api\/social\/notifications$/, moderationNotifications],

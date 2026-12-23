@@ -12,6 +12,7 @@ const staticPaths = [
   "/peaks",
   "/peaks/most-climbed",
   "/climbers",
+  "/clubs",
   "/legal/notice",
   "/legal/privacy",
   "/legal/cookies",

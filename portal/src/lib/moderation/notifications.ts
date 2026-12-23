@@ -24,7 +24,7 @@ export const notificationsPath = (cursor?: string | null): string =>
     cursor: cursor ?? undefined,
   })}`;
 
-const targetTypes = new Set(["Ascent", "Photo", "Profile", "Comment"]);
+const targetTypes = new Set(["Ascent", "Photo", "Profile", "Comment", "Club"]);
 const actions = new Set(["Hide", "Restore"]);
 const origins = new Set(["OwnInitiative", "UserReport", "ExternalNotice"]);
 const reasons = new Set<string>(reportReasonValues);
@@ -54,6 +54,10 @@ export const toModerationDecisions = (
 export const decisionTargetHref = (decision: ModerationDecisionPayload): string | undefined => {
   if (decision.targetType === "Profile") {
     return "/dashboard/settings/profile";
+  }
+
+  if (decision.targetType === "Club") {
+    return "/dashboard/clubs";
   }
 
   if (decision.targetType === "Comment") {

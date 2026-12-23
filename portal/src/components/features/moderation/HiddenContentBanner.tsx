@@ -3,7 +3,7 @@ import { useTranslations } from "next-intl";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/Alert";
 import { Link } from "@/i18n/navigation";
 
-export type HiddenContentKind = "ascent" | "profile";
+export type HiddenContentKind = "ascent" | "profile" | "club";
 
 export const HiddenContentBanner = ({ kind }: { kind: HiddenContentKind }) => {
   const t = useTranslations("moderation.hiddenBanner");

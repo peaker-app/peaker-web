@@ -81,6 +81,7 @@ const homePattern = new RegExp(`^/(${locales.join("|")})/?$`);
 const climberProfilePattern = /^\/([^/]+)\/climbers\/([^/]+)\/?$/;
 const climberListPattern = /^\/[^/]+\/climbers\/[^/]+\/(followers|following)\/?$/;
 const publicAscentPattern = /^\/([^/]+)\/ascents\/([^/]+)\/?$/;
+const clubPattern = /^\/([^/]+)\/clubs\/([^/]+)\/?$/;
 
 interface ViewerRoute {
   pattern: RegExp;
@@ -96,6 +97,10 @@ const viewerRoutes: readonly ViewerRoute[] = [
   {
     pattern: publicAscentPattern,
     target: ([, locale, id]) => `/${locale}/viewer/ascents/${id}`,
+  },
+  {
+    pattern: clubPattern,
+    target: ([, locale, slug]) => `/${locale}/viewer/clubs/${slug}`,
   },
 ];
 
