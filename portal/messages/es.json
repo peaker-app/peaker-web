@@ -69,7 +69,8 @@
     "requests": "Solicitudes",
     "pendingRequests": "{count, plural, one {# solicitud pendiente} other {# solicitudes pendientes}}",
     "notifications": "Notificaciones",
-    "clubs": "Clubes"
+    "clubs": "Clubes",
+    "unreadNotifications": "{count, plural, one {# notificación sin leer} other {# notificaciones sin leer}}"
   },
   "footer": {
     "tagline": "Busca las montañas del mundo y registra tus ascensiones.",
@@ -1163,9 +1164,9 @@
     },
     "notifications": {
       "title": "Notificaciones",
-      "intro": "Aquí recibes las decisiones de moderación que afectan a tu contenido, con sus motivos.",
+      "intro": "Aquí te avisamos de quién te sigue o quiere seguirte, de los kudos y comentarios en tus ascensiones, de tus clubes y de las decisiones de moderación sobre tu contenido.",
       "emptyTitle": "No tienes notificaciones",
-      "emptyDescription": "Si alguna vez tenemos que ocultar o restaurar algo tuyo, te lo explicaremos aquí.",
+      "emptyDescription": "Cuando alguien te siga, valore tus ascensiones o te invite a un club, lo verás aquí.",
       "loadMore": "Cargar más",
       "loadingMore": "Cargando…",
       "loaded": "{count, plural, =0 {No hay más notificaciones} one {# notificación más} other {# notificaciones más}}"
@@ -1449,6 +1450,21 @@
     "activity": {
       "empty": "No hay actividad que puedas ver",
       "emptyHint": "Aquí aparecen las ascensiones de los miembros, cada una con la visibilidad que le dio su autor."
+    }
+  },
+  "notifications": {
+    "bell": "{count, plural, =0 {Notificaciones} one {Notificaciones, # sin leer} other {Notificaciones, # sin leer}}",
+    "unread": "sin leer",
+    "markAll": "Marcar todo como leído",
+    "markedAll": "Todas las notificaciones están leídas.",
+    "item": {
+      "FollowRequested": "{name} quiere seguirte",
+      "NewFollower": "{name} ha empezado a seguirte",
+      "FollowAccepted": "{name} ha aceptado tu solicitud de seguimiento",
+      "KudoReceived": "{name} ha dado kudos a tu ascensión a {peak}",
+      "CommentReceived": "{name} ha comentado tu ascensión a {peak}",
+      "ClubJoinRequested": "{name} quiere unirse a {club}",
+      "ClubInvitation": "{name} te ha invitado a unirte a {club}"
     }
   }
 }

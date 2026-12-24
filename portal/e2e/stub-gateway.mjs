@@ -278,10 +278,37 @@ const addComment = async (url, request) => {
 
 const submitNotice = () => ({ status: 202, body: { reference: fixtures.noticeReference } });
 
+const socialNotifications = [
+  {
+    id: "0193f2c4-dddd-7bbb-8ccc-123456789abc",
+    type: "KudoReceived",
+    actorId: fixtures.followerId,
+    subjectType: "Ascent",
+    subjectId: fixtures.ascentId,
+    payload: { peakName: fixtures.peakName },
+    createdAtUtc: "2026-12-24T09:00:00Z",
+    readAtUtc: null,
+  },
+  {
+    id: "0193f2c4-cccc-7bbb-8ccc-123456789abc",
+    type: "NewFollower",
+    actorId: fixtures.followerId,
+    subjectType: "User",
+    subjectId: fixtures.followerId,
+    payload: {},
+    createdAtUtc: "2026-12-23T12:00:00Z",
+    readAtUtc: "2026-12-23T13:00:00Z",
+  },
+];
+
+const unreadNotifications = (url, request) =>
+  isSignedIn(request) ? { count: 2 } : { status: 401, body: { title: "Unauthorized" } };
+
 const moderationNotifications = (url, request) =>
   isSignedIn(request)
     ? {
         items: [
+          ...socialNotifications,
           {
             id: "0193f2c4-bbbb-7bbb-8ccc-123456789abc",
             type: "ModerationDecision",
@@ -645,6 +672,9 @@ const methodRoutes = [
   ["POST", /^\/api\/social\/reports$/, fileReport],
   ["POST", /^\/api\/social\/notices$/, submitNotice],
   ["GET", /^\/api\/social\/notifications$/, moderationNotifications],
+  ["GET", /^\/api\/social\/notifications\/unread-count$/, unreadNotifications],
+  ["POST", /^\/api\/social\/notifications\/read$/, noContent],
+  ["POST", /^\/api\/social\/notifications\/[0-9a-f-]{36}\/read$/, noContent],
   ["GET", /^\/api\/social\/ascents\/[0-9a-f-]{36}\/comments$/, ascentComments],
   ["POST", /^\/api\/social\/ascents\/[0-9a-f-]{36}\/comments$/, addComment],
   ["PUT", /^\/api\/social\/comments\/[0-9a-f-]{36}$/, noContent],

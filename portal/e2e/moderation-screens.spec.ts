@@ -109,8 +109,9 @@ test.describe("SC-40 · declaracion de motivos", () => {
     await signIn(page);
     await page.goto("/en/dashboard/notifications");
 
-    const card = page.getByRole("article");
-    await expect(card.getByRole("heading", { name: "We've hidden one of your ascents" })).toBeVisible();
+    const heading = page.getByRole("heading", { name: "We've hidden one of your ascents" });
+    const card = page.getByRole("article").filter({ has: heading });
+    await expect(heading).toBeVisible();
     await expect(card.getByText("Personal data published without permission")).toBeVisible();
     await expect(card.getByText(fixtures.moderationStatement)).toBeVisible();
     await expect(card.getByText("A notice from a third party")).toBeVisible();

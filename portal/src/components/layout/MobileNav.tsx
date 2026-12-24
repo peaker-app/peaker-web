@@ -12,6 +12,8 @@ import {
   SheetTrigger,
 } from "@/components/ui/Sheet";
 import { Link } from "@/i18n/navigation";
+import { useUnreadNotifications } from "@/hooks/useUnreadNotifications";
+import { CountBadge } from "./CountBadge";
 import { useSessionState } from "./HeaderAuthActions";
 import { LocaleSwitcher } from "./LocaleSwitcher";
 
@@ -19,6 +21,7 @@ export const MobileNav = () => {
   const t = useTranslations("nav");
   const [open, setOpen] = useState(false);
   const { data } = useSessionState();
+  const unread = useUnreadNotifications(data?.authenticated === true);
 
   const guestLinks = [
     { href: "/login", label: t("signIn") },
@@ -54,6 +57,14 @@ export const MobileNav = () => {
           <SheetClose asChild>
             <Link href="/clubs">{t("clubs")}</Link>
           </SheetClose>
+          {data?.authenticated ? (
+            <SheetClose asChild>
+              <Link href="/dashboard/notifications" className="flex items-center gap-2">
+                {t("notifications")}
+                <CountBadge count={unread} label={t("unreadNotifications", { count: unread })} />
+              </Link>
+            </SheetClose>
+          ) : null}
           {(data?.authenticated ? memberLinks : guestLinks).map((link) => (
             <SheetClose key={link.href} asChild>
               <Link href={link.href}>{link.label}</Link>

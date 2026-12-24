@@ -1,22 +1,29 @@
 "use client";
 
 import { useInfiniteQuery, useQueryClient } from "@tanstack/react-query";
+import { CheckCheckIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
+import { toast } from "sonner";
+import { SocialNotificationCard } from "@/components/features/notifications/SocialNotificationCard";
 import { EmptyState } from "@/components/feedback/EmptyState";
 import { ErrorState } from "@/components/feedback/ErrorState";
 import { Button } from "@/components/ui/Button";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { shouldRetry } from "@/hooks/usePagedQuery";
+import { useProfileCards } from "@/hooks/useProfileCards";
 import { useProblemMessage } from "@/hooks/useProblemToast";
 import { ApiError, apiFetch } from "@/lib/api/client";
 import { hasCode } from "@/lib/api/problem";
+import { notificationsPath, notificationsQueryKey } from "@/lib/moderation/notifications";
 import {
-  notificationsPath,
-  notificationsQueryKey,
-  toModerationDecisions,
-  type ModerationDecision,
-} from "@/lib/moderation/notifications";
+  isUnread,
+  markNotificationRead,
+  markNotificationsRead,
+  toInboxEntries,
+  unreadNotificationsKey,
+  type InboxEntry,
+} from "@/lib/notifications/inbox";
 import type { CursorPage, NotificationResponse } from "@/types/api";
 import { ModerationDecisionCard } from "./ModerationDecisionCard";
 
@@ -27,7 +34,7 @@ const NotificationsSkeleton = () => (
   <ul aria-hidden className="flex flex-col gap-3">
     {Array.from({ length: 3 }, (_, index) => (
       <li key={index}>
-        <Skeleton className="h-40 w-full" />
+        <Skeleton className="h-24 w-full" />
       </li>
     ))}
   </ul>
@@ -52,7 +59,7 @@ const useNotifications = () => {
   return query;
 };
 
-const useLoadMore = (query: ReturnType<typeof useNotifications>, shown: readonly ModerationDecision[]) => {
+const useLoadMore = (query: ReturnType<typeof useNotifications>, shown: readonly InboxEntry[]) => {
   const t = useTranslations("moderation.notifications");
   const [announcement, setAnnouncement] = useState("");
   const [focusTarget, setFocusTarget] = useState<string | null>(null);
@@ -70,7 +77,7 @@ const useLoadMore = (query: ReturnType<typeof useNotifications>, shown: readonly
       return;
     }
 
-    const all = toModerationDecisions(result.data?.pages.flatMap((page) => page.items) ?? []);
+    const all = toInboxEntries(result.data?.pages.flatMap((page) => page.items) ?? []);
     setAnnouncement(t("loaded", { count: all.length - shown.length }));
     setFocusTarget(all[shown.length]?.id ?? null);
   };
@@ -78,12 +85,63 @@ const useLoadMore = (query: ReturnType<typeof useNotifications>, shown: readonly
   return { announcement, loadMore };
 };
 
+const useReading = () => {
+  const t = useTranslations("notifications");
+  const queryClient = useQueryClient();
+  const toMessage = useProblemMessage();
+
+  const refresh = async () => {
+    await queryClient.invalidateQueries({ queryKey: unreadNotificationsKey });
+    await queryClient.invalidateQueries({ queryKey: notificationsQueryKey });
+  };
+
+  const run = async (request: () => Promise<void>, success?: string) => {
+    try {
+      await request();
+
+      if (success) {
+        toast.success(success);
+      }
+    } catch (error) {
+      toast.error(toMessage(error));
+    }
+
+    await refresh();
+  };
+
+  return {
+    open: (entry: InboxEntry) => (isUnread(entry) ? void run(() => markNotificationRead(entry.id)) : undefined),
+    markAll: (newest: InboxEntry) => void run(() => markNotificationsRead(newest.id), t("markedAll")),
+  };
+};
+
+const InboxList = ({ entries, contactEmail, onOpen }: { entries: readonly InboxEntry[]; contactEmail: string; onOpen: (entry: InboxEntry) => void }) => {
+  const { data: cards } = useProfileCards(entries.flatMap((entry) => (entry.kind === "social" ? [entry.actorId] : [])));
+
+  return (
+    <ul className="flex flex-col gap-3">
+      {entries.map((entry) => (
+        <li key={entry.id}>
+          {entry.kind === "social" ? (
+            <SocialNotificationCard entry={entry} actor={cards?.get(entry.actorId)} onOpen={onOpen} />
+          ) : (
+            <ModerationDecisionCard entry={entry} contactEmail={contactEmail} unread={isUnread(entry)} onOpen={() => onOpen(entry)} />
+          )}
+        </li>
+      ))}
+    </ul>
+  );
+};
+
 export const NotificationsPage = ({ contactEmail }: { contactEmail: string }) => {
   const t = useTranslations("moderation.notifications");
+  const inbox = useTranslations("notifications");
   const toMessage = useProblemMessage();
   const query = useNotifications();
-  const decisions = toModerationDecisions(query.data?.pages.flatMap((page) => page.items) ?? []);
-  const { announcement, loadMore } = useLoadMore(query, decisions);
+  const entries = toInboxEntries(query.data?.pages.flatMap((page) => page.items) ?? []);
+  const { announcement, loadMore } = useLoadMore(query, entries);
+  const reading = useReading();
+  const newest = entries[0];
 
   if (query.isPending) {
     return <NotificationsSkeleton />;
@@ -95,16 +153,16 @@ export const NotificationsPage = ({ contactEmail }: { contactEmail: string }) =>
 
   return (
     <div className="flex flex-col gap-4">
-      {decisions.length === 0 && !query.hasNextPage ? (
+      {newest && entries.some(isUnread) ? (
+        <Button variant="outline" size="sm" className="self-end" onClick={() => reading.markAll(newest)}>
+          <CheckCheckIcon aria-hidden />
+          {inbox("markAll")}
+        </Button>
+      ) : null}
+      {entries.length === 0 && !query.hasNextPage ? (
         <EmptyState title={t("emptyTitle")} description={t("emptyDescription")} />
       ) : (
-        <ul className="flex flex-col gap-3">
-          {decisions.map((entry) => (
-            <li key={entry.id}>
-              <ModerationDecisionCard entry={entry} contactEmail={contactEmail} />
-            </li>
-          ))}
-        </ul>
+        <InboxList entries={entries} contactEmail={contactEmail} onOpen={reading.open} />
       )}
       <p aria-live="polite" className="sr-only">
         {announcement}

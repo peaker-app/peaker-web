@@ -88,6 +88,9 @@ export const endpoints = {
     reports: "social/reports",
     notices: "social/notices",
     notifications: "social/notifications",
+    unreadNotifications: "social/notifications/unread-count",
+    notificationsRead: "social/notifications/read",
+    notificationRead: (notificationId: string) => `social/notifications/${notificationId}/read`,
   },
 } as const;
 

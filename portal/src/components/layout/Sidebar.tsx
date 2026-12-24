@@ -17,11 +17,13 @@ import {
 import { useTranslations } from "next-intl";
 import type { ComponentType } from "react";
 import { shouldRetry } from "@/hooks/usePagedQuery";
+import { useUnreadNotifications } from "@/hooks/useUnreadNotifications";
 import { Link, usePathname } from "@/i18n/navigation";
 import { apiFetch } from "@/lib/api/client";
 import { endpoints } from "@/lib/api/endpoints";
 import { cn } from "@/lib/cn";
-import { badgeCount, pendingRequestsCountKey } from "@/lib/social/followRequests";
+import { CountBadge } from "./CountBadge";
+import { pendingRequestsCountKey } from "@/lib/social/followRequests";
 import type {
   FollowListItemResponse,
   PagedResponse,
@@ -121,19 +123,24 @@ const usePendingRequestsCount = (): number => {
   return data?.totalCount ?? 0;
 };
 
-const PendingBadge = ({ count, label }: { count: number; label: string }) =>
-  count > 0 ? (
-    <span className="ms-auto rounded-full bg-primary px-2 text-xs leading-relaxed font-medium text-primary-foreground tabular-nums">
-      <span aria-hidden>{badgeCount(count)}</span>
-      <span className="sr-only">{label}</span>
-    </span>
+const SectionBadge = ({ labelKey, requests, unread }: { labelKey: string; requests: number; unread: number }) => {
+  const t = useTranslations("nav");
+
+  if (labelKey === "requests") {
+    return <CountBadge className="ms-auto" count={requests} label={t("pendingRequests", { count: requests })} />;
+  }
+
+  return labelKey === "notifications" ? (
+    <CountBadge className="ms-auto" count={unread} label={t("unreadNotifications", { count: unread })} />
   ) : null;
+};
 
 export const Sidebar = ({ className }: { className?: string }) => {
   const t = useTranslations("nav");
   const pathname = usePathname();
   const publicProfileHref = usePublicProfileHref();
   const pendingRequests = usePendingRequestsCount();
+  const unreadNotifications = useUnreadNotifications();
 
   return (
     <nav aria-label={t("label")} className={cn("flex flex-col gap-1", className)}>
@@ -154,12 +161,7 @@ export const Sidebar = ({ className }: { className?: string }) => {
           >
             <Icon aria-hidden className="size-4 shrink-0" />
             {t(labelKey)}
-            {labelKey === "requests" ? (
-              <PendingBadge
-                count={pendingRequests}
-                label={t("pendingRequests", { count: pendingRequests })}
-              />
-            ) : null}
+            <SectionBadge labelKey={labelKey} requests={pendingRequests} unread={unreadNotifications} />
           </Link>
         );
       })}
