@@ -4,6 +4,7 @@ import { EmptyState } from "@/components/feedback/EmptyState";
 import { AvatarUploader } from "@/components/features/settings/AvatarUploader";
 import { ProfileDataForm } from "@/components/features/settings/ProfileDataForm";
 import { SlugForm } from "@/components/features/settings/SlugForm";
+import { SuggestionSettingsCard } from "@/components/features/settings/SuggestionSettingsCard";
 import { Link } from "@/i18n/navigation";
 import { endpoints } from "@/lib/api/endpoints";
 import { loadProfileState } from "@/lib/api/profileState";
@@ -60,6 +61,8 @@ export default async function ProfileSettingsPage({
       <ProfileDataForm profile={profile} />
 
       <SlugForm slug={profile.slug} />
+
+      <SuggestionSettingsCard />
 
       <Link
         href={`/climbers/${profile.slug}`}

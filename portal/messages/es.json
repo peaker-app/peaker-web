@@ -765,6 +765,10 @@
       "AvatarTooLarge": "La imagen no puede superar los 5 MB.",
       "AvatarFormatNotSupported": "Solo se admiten imágenes JPEG, PNG y WebP.",
       "AvatarUploadFailed": "No se pudo guardar la imagen. Inténtalo más tarde."
+    },
+    "Suggestion": {
+      "OwnProfile": "No puedes descartarte a ti mismo.",
+      "SizeOutOfRange": "El número de sugerencias no es válido."
     }
   },
   "ascentForm": {
@@ -881,6 +885,13 @@
         "help": "Minúsculas, dígitos y guiones, hasta {max} caracteres.",
         "save": "Guardar la dirección",
         "saved": "Dirección guardada."
+      },
+      "suggestions": {
+        "heading": "Sugerencias",
+        "label": "Sugerirme a otros montañeros",
+        "help": "Apareces en «A quién seguir» de quien ha subido tus mismos picos o es de tu país. Solo cuentan tus ascensiones públicas y el país de tu perfil; si tu perfil es privado, no se muestra el motivo. Desactivarlo no cambia las sugerencias que ves tú.",
+        "enabled": "Volverás a aparecer en las sugerencias.",
+        "disabled": "Ya no aparecerás en las sugerencias de otros montañeros."
       }
     },
     "account": {
@@ -1078,6 +1089,15 @@
       "description": "No ves la actividad de {name} y {name} no puede ver la tuya.",
       "unblock": "Desbloquear",
       "unblocked": "Has desbloqueado a {name}."
+    },
+    "suggestions": {
+      "heading": "A quién seguir",
+      "peaks": "{count, plural, one {# pico en común} other {# picos en común}}",
+      "zone": "De tu zona",
+      "peaksAndZone": "{count, plural, one {# pico en común · De tu zona} other {# picos en común · De tu zona}}",
+      "dismiss": "No me interesa",
+      "dismissLabel": "No me interesa: {name}",
+      "exhausted": "No hay más sugerencias por ahora."
     }
   },
   "feed": {

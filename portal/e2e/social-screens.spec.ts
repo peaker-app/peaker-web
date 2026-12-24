@@ -31,6 +31,36 @@ test.describe("SC-30 · buscador de montañeros", () => {
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
   });
 
+  test("con sesion y sin busqueda propone a quien seguir y cada accion quita la tarjeta", async ({ page }) => {
+    await signIn(page);
+    await page.goto("/en/climbers");
+    const block = page.getByRole("region", { name: "Who to follow" });
+
+    await expect(block.getByText("3 peaks in common · From your area")).toBeVisible();
+    await expect(block.getByRole("listitem")).toHaveCount(2);
+
+    await block.getByRole("button", { name: "Follow", exact: true }).click();
+
+    await expect(block.getByRole("link", { name: fixtures.followerName })).toHaveCount(0);
+    await expect(block.getByRole("link", { name: fixtures.privateClimberName })).toBeFocused();
+
+    await block.getByRole("button", { name: `Not interested: ${fixtures.privateClimberName}` }).click();
+
+    await expect(block.getByText("No more suggestions for now.")).toBeVisible();
+    await expect(block.getByRole("heading", { name: "Who to follow" })).toBeFocused();
+  });
+
+  test("al buscar desaparecen las sugerencias", async ({ page }) => {
+    await signIn(page);
+    await page.goto("/en/climbers");
+    await expect(page.getByRole("region", { name: "Who to follow" })).toBeVisible();
+
+    await page.getByRole("searchbox").fill("cl");
+
+    await expect(page.getByRole("link", { name: fixtures.privateClimberName })).toBeVisible();
+    await expect(page.getByRole("region", { name: "Who to follow" })).toHaveCount(0);
+  });
+
   test("la cabecera enlaza al buscador", async ({ page, isMobile }) => {
     test.skip(isMobile, "En movil la navegacion vive en el menu lateral");
     await page.goto("/en/peaks");

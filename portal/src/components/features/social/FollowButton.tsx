@@ -26,6 +26,7 @@ export interface FollowButtonProps {
   displayName: string;
   visibility: Visibility;
   relationship: Relationship;
+  onFollowed?: () => void;
 }
 
 const isStale = (error: unknown): boolean =>
@@ -74,6 +75,7 @@ const useFollowMutation = (props: FollowButtonProps) => {
     onSuccess: (result) => {
       if (result) {
         setRelationship(result.status);
+        props.onFollowed?.();
       }
 
       router.refresh();

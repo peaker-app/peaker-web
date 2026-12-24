@@ -9,11 +9,13 @@ import { useDebouncedValue } from "@/hooks/useDebouncedValue";
 import { useRouter } from "@/i18n/navigation";
 import {
   climberSearchHref,
+  isSearchable,
   searchDebounceMs,
   searchTermMaxLength,
   type ClimberSearchQuery,
 } from "@/lib/social/climberSearch";
 import { ClimberSearchResults } from "./ClimberSearchResults";
+import { FollowSuggestions } from "./FollowSuggestions";
 
 const useSearchUrlSync = (term: string, page: number) => {
   const router = useRouter();
@@ -81,6 +83,7 @@ export const ClimberSearch = ({ initial }: { initial: ClimberSearchQuery }) => {
         </p>
       </form>
       <ClimberSearchResults term={term} page={page} onPageChange={setPage} />
+      {isSearchable(term) ? null : <FollowSuggestions />}
     </div>
   );
 };
