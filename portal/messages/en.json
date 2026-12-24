@@ -69,7 +69,8 @@
     "requests": "Requests",
     "pendingRequests": "{count, plural, one {# pending request} other {# pending requests}}",
     "notifications": "Notifications",
-    "clubs": "Clubs"
+    "clubs": "Clubs",
+    "unreadNotifications": "{count, plural, one {# unread notification} other {# unread notifications}}"
   },
   "footer": {
     "tagline": "Search the world's mountains and log your ascents.",
@@ -1163,9 +1164,9 @@
     },
     "notifications": {
       "title": "Notifications",
-      "intro": "This is where you get the moderation decisions that affect your content, with their reasons.",
+      "intro": "This is where we tell you who follows you or wants to, about kudos and comments on your ascents, about your clubs and about moderation decisions on your content.",
       "emptyTitle": "You have no notifications",
-      "emptyDescription": "If we ever have to hide or restore something of yours, we'll explain it here.",
+      "emptyDescription": "When someone follows you, values your ascents or invites you to a club, you'll see it here.",
       "loadMore": "Load more",
       "loadingMore": "Loading…",
       "loaded": "{count, plural, =0 {No more notifications} one {# more notification} other {# more notifications}}"
@@ -1449,6 +1450,21 @@
     "activity": {
       "empty": "There's no activity you can see",
       "emptyHint": "Members' ascents show up here, each with the visibility its author chose."
+    }
+  },
+  "notifications": {
+    "bell": "{count, plural, =0 {Notifications} one {Notifications, # unread} other {Notifications, # unread}}",
+    "unread": "unread",
+    "markAll": "Mark all as read",
+    "markedAll": "All notifications are read.",
+    "item": {
+      "FollowRequested": "{name} wants to follow you",
+      "NewFollower": "{name} started following you",
+      "FollowAccepted": "{name} accepted your follow request",
+      "KudoReceived": "{name} gave kudos to your ascent of {peak}",
+      "CommentReceived": "{name} commented on your ascent of {peak}",
+      "ClubJoinRequested": "{name} wants to join {club}",
+      "ClubInvitation": "{name} invited you to join {club}"
     }
   }
 }

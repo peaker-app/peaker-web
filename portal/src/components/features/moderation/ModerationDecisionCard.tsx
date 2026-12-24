@@ -4,11 +4,14 @@ import { ShieldAlertIcon, ShieldCheckIcon } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 import { Link } from "@/i18n/navigation";
+import { cn } from "@/lib/cn";
 import { decisionTargetHref, type ModerationDecision } from "@/lib/moderation/notifications";
 
 export interface ModerationDecisionCardProps {
   entry: ModerationDecision;
   contactEmail: string;
+  unread?: boolean;
+  onOpen?: () => void;
 }
 
 const Fact = ({ label, children }: { label: string; children: ReactNode }) => (
@@ -18,15 +21,20 @@ const Fact = ({ label, children }: { label: string; children: ReactNode }) => (
   </div>
 );
 
-export const ModerationDecisionCard = ({ entry, contactEmail }: ModerationDecisionCardProps) => {
+export const ModerationDecisionCard = ({ entry, contactEmail, unread = false, onOpen }: ModerationDecisionCardProps) => {
   const t = useTranslations("moderation");
+  const unreadLabel = useTranslations("notifications")("unread");
   const format = useFormatter();
   const { decision } = entry;
   const href = decisionTargetHref(decision);
   const Icon = decision.action === "Hide" ? ShieldAlertIcon : ShieldCheckIcon;
 
   return (
-    <article id={`notification-${entry.id}`} tabIndex={-1} className="flex flex-col gap-4 rounded-md border border-border bg-card p-4 outline-none">
+    <article
+      id={`notification-${entry.id}`}
+      tabIndex={-1}
+      className={cn("flex flex-col gap-4 rounded-md border bg-card p-4 outline-none", unread ? "border-primary bg-accent/40" : "border-border")}
+    >
       <header className="flex items-start gap-3">
         <Icon aria-hidden className="mt-1 size-5 shrink-0 text-muted-foreground" />
         <div className="flex min-w-0 flex-col gap-0.5">
@@ -35,6 +43,7 @@ export const ModerationDecisionCard = ({ entry, contactEmail }: ModerationDecisi
           </h2>
           <p className="text-sm leading-relaxed text-muted-foreground text-start">
             {format.dateTime(new Date(decision.decidedAtUtc), { dateStyle: "long", timeStyle: "short" })}
+            {unread ? <span className="sr-only">{unreadLabel}</span> : null}
           </p>
         </div>
       </header>
@@ -48,7 +57,7 @@ export const ModerationDecisionCard = ({ entry, contactEmail }: ModerationDecisi
         <Fact label={t("decision.origin")}>{t(`decision.origins.${decision.origin}`)}</Fact>
       </dl>
       {href ? (
-        <Link href={href} className="self-start text-sm font-medium underline">
+        <Link href={href} onClick={onOpen} className="self-start text-sm font-medium underline">
           {t(`decision.view.${decision.targetType}`)}
         </Link>
       ) : null}

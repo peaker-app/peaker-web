@@ -69,7 +69,8 @@
     "requests": "关注请求",
     "pendingRequests": "{count, plural, other {# 个待处理请求}}",
     "notifications": "通知",
-    "clubs": "俱乐部"
+    "clubs": "俱乐部",
+    "unreadNotifications": "{count, plural, other {# 条未读通知}}"
   },
   "footer": {
     "tagline": "搜索世界各地的山峰，记录你的每一次登顶。",
@@ -1163,9 +1164,9 @@
     },
     "notifications": {
       "title": "通知",
-      "intro": "在这里查看影响你内容的审核决定及其理由。",
+      "intro": "在这里，我们会告诉你谁关注了你或想关注你、你登顶记录收到的点赞和评论、你的俱乐部动态，以及涉及你内容的审核决定。",
       "emptyTitle": "你没有任何通知",
-      "emptyDescription": "如果我们需要隐藏或恢复你的某些内容，会在这里向你说明。",
+      "emptyDescription": "当有人关注你、为你的登顶记录点赞或邀请你加入俱乐部时，你会在这里看到。",
       "loadMore": "加载更多",
       "loadingMore": "正在加载…",
       "loaded": "{count, plural, =0 {没有更多通知} other {又加载了 # 条通知}}"
@@ -1449,6 +1450,21 @@
     "activity": {
       "empty": "没有你能看到的动态",
       "emptyHint": "这里会显示成员的登顶记录，每条都按作者设定的可见性展示。"
+    }
+  },
+  "notifications": {
+    "bell": "{count, plural, =0 {通知} other {通知，# 条未读}}",
+    "unread": "未读",
+    "markAll": "全部标为已读",
+    "markedAll": "所有通知均已读。",
+    "item": {
+      "FollowRequested": "{name} 想要关注你",
+      "NewFollower": "{name} 开始关注你",
+      "FollowAccepted": "{name} 接受了你的关注请求",
+      "KudoReceived": "{name} 为你登顶 {peak} 的记录点了赞",
+      "CommentReceived": "{name} 评论了你登顶 {peak} 的记录",
+      "ClubJoinRequested": "{name} 申请加入 {club}",
+      "ClubInvitation": "{name} 邀请你加入 {club}"
     }
   }
 }
