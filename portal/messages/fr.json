@@ -287,6 +287,16 @@
       "addToCollection": "Ajouter à une collection",
       "addToCollectionHint": "Il vous faut un compte pour enregistrer des sommets dans des collections."
     },
+    "followedClimbers": {
+      "heading": "Personnes que vous suivez",
+      "summary": "{count, plural, one {# personne que vous suivez a gravi ce sommet} other {# personnes que vous suivez ont gravi ce sommet}}",
+      "seeWho": "Voir qui",
+      "empty": "Personne parmi celles que vous suivez n’a encore gravi ce sommet.",
+      "dialogTitle": "Personnes que vous suivez ayant gravi {peak}",
+      "dialogDescription": "Seules comptent les ascensions que vous pouvez voir sur leur propre page.",
+      "more": "Voir plus",
+      "close": "Fermer"
+    },
     "alternativeNames": {
       "heading": "Autres noms",
       "official": "Officiel"
@@ -919,6 +929,7 @@
       "private": "Profil privé",
       "unavailable": "Grimpeur indisponible"
     },
+    "climberMeta": "{count, plural, one {# ascension} other {# ascensions}} · la dernière le {date}",
     "counts": {
       "label": "Abonnés et abonnements",
       "followers": "{count, plural, one {# abonné} other {# abonnés}}",
@@ -1442,7 +1453,6 @@
       "who": "Voir qui",
       "whoLabel": "Voir qui a gravi {peak}",
       "dialogTitle": "Qui a gravi {peak}",
-      "climberMeta": "{count, plural, one {# ascension} other {# ascensions}} · la dernière le {date}",
       "unnamed": "{count, plural, one {Et # autre membre que nous ne pouvons pas vous montrer.} other {Et # autres membres que nous ne pouvons pas vous montrer.}}",
       "moreClimbers": "Voir plus",
       "close": "Fermer"

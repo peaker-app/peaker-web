@@ -287,6 +287,16 @@
       "addToCollection": "Añadir a una colección",
       "addToCollectionHint": "Necesitas una cuenta para guardar picos en colecciones."
     },
+    "followedClimbers": {
+      "heading": "Gente que sigues",
+      "summary": "{count, plural, one {# persona que sigues ha subido este pico} other {# personas que sigues han subido este pico}}",
+      "seeWho": "Ver quién",
+      "empty": "Nadie de los que sigues ha subido este pico todavía.",
+      "dialogTitle": "Quién de los que sigues ha subido {peak}",
+      "dialogDescription": "Cuentan las ascensiones que puedes ver en la ficha de cada una.",
+      "more": "Ver más",
+      "close": "Cerrar"
+    },
     "alternativeNames": {
       "heading": "Otros nombres",
       "official": "Oficial"
@@ -919,6 +929,7 @@
       "private": "Perfil privado",
       "unavailable": "Montañero no disponible"
     },
+    "climberMeta": "{count, plural, one {# ascensión} other {# ascensiones}} · la última, {date}",
     "counts": {
       "label": "Seguidores y seguidos",
       "followers": "{count, plural, one {# seguidor} other {# seguidores}}",
@@ -1442,7 +1453,6 @@
       "who": "Ver quién",
       "whoLabel": "Ver quién ha subido {peak}",
       "dialogTitle": "Quién ha subido {peak}",
-      "climberMeta": "{count, plural, one {# ascensión} other {# ascensiones}} · la última, {date}",
       "unnamed": "{count, plural, one {Y # miembro más que no podemos mostrarte.} other {Y # miembros más que no podemos mostrarte.}}",
       "moreClimbers": "Ver más",
       "close": "Cerrar"

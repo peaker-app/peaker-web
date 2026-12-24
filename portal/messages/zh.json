@@ -287,6 +287,16 @@
       "addToCollection": "添加到收藏",
       "addToCollectionHint": "需要账号才能把山峰保存到收藏中。"
     },
+    "followedClimbers": {
+      "heading": "你关注的人",
+      "summary": "{count, plural, other {你关注的人中有 # 人登过这座山峰}}",
+      "seeWho": "查看是谁",
+      "empty": "你关注的人中还没有人登过这座山峰。",
+      "dialogTitle": "你关注的人中登过 {peak} 的人",
+      "dialogDescription": "只计算你能在其详情页中看到的登顶记录。",
+      "more": "查看更多",
+      "close": "关闭"
+    },
     "alternativeNames": {
       "heading": "其他名称",
       "official": "官方名称"
@@ -919,6 +929,7 @@
       "private": "私密主页",
       "unavailable": "登山者不可用"
     },
+    "climberMeta": "{count, plural, other {# 次登顶}} · 最近一次 {date}",
     "counts": {
       "label": "关注者与关注中",
       "followers": "{count, plural, other {# 位关注者}}",
@@ -1442,7 +1453,6 @@
       "who": "查看是谁",
       "whoLabel": "查看谁登过 {peak}",
       "dialogTitle": "谁登过 {peak}",
-      "climberMeta": "{count, plural, other {# 次登顶}} · 最近一次 {date}",
       "unnamed": "{count, plural, other {另有 # 名成员无法向你显示。}}",
       "moreClimbers": "查看更多",
       "close": "关闭"

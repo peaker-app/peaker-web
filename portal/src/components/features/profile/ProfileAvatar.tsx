@@ -3,6 +3,7 @@ import { cn } from "@/lib/cn";
 import { initialsOf } from "@/lib/profile/avatar";
 
 const sizes = {
+  xs: { pixels: 32, className: "size-8 text-xs" },
   sm: { pixels: 48, className: "size-12 text-base" },
   lg: { pixels: 96, className: "size-24 text-2xl" },
 } as const;

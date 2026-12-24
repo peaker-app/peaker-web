@@ -26,9 +26,13 @@ test.describe("SC-40 · bandeja completa", () => {
     test.skip(!isMobile, "Solo en movil");
     await signIn(page);
 
-    await page.getByRole("button", { name: "Open menu" }).click();
+    const menu = page.getByRole("dialog");
+    await expect(async () => {
+      await page.getByRole("button", { name: "Open menu" }).click();
+      await expect(menu).toBeVisible({ timeout: 1000 });
+    }).toPass();
 
-    await expect(page.getByRole("dialog").getByRole("link", { name: /Notifications/ })).toHaveAttribute("href", "/en/dashboard/notifications");
+    await expect(menu.getByRole("link", { name: /Notifications/ })).toHaveAttribute("href", "/en/dashboard/notifications");
   });
 
   test("la bandeja mezcla avisos sociales y de moderacion y marca la no leida", async ({ page }) => {
