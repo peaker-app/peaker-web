@@ -72,6 +72,7 @@ export const endpoints = {
     clubPeaks: (clubId: string) => `social/clubs/${clubId}/peaks`,
     clubPeakMembers: (clubId: string, peakId: string) => `social/clubs/${clubId}/peaks/${peakId}/members`,
     clubActivity: (clubId: string) => `social/clubs/${clubId}/activity`,
+    followedClimbers: (peakId: string) => `social/peaks/${peakId}/followed-climbers`,
     myClubMembership: (clubId: string) => `social/clubs/${clubId}/members/me`,
     clubMember: (clubId: string, userId: string) => `social/clubs/${clubId}/members/${userId}`,
     clubMemberRole: (clubId: string, userId: string) => `social/clubs/${clubId}/members/${userId}/role`,

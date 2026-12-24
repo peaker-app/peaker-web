@@ -287,6 +287,16 @@
       "addToCollection": "Add to a collection",
       "addToCollectionHint": "You'll need an account to save peaks into collections."
     },
+    "followedClimbers": {
+      "heading": "People you follow",
+      "summary": "{count, plural, one {# person you follow has climbed this peak} other {# people you follow have climbed this peak}}",
+      "seeWho": "See who",
+      "empty": "Nobody you follow has climbed this peak yet.",
+      "dialogTitle": "People you follow who have climbed {peak}",
+      "dialogDescription": "Only ascents you can see on their own page count.",
+      "more": "See more",
+      "close": "Close"
+    },
     "alternativeNames": {
       "heading": "Other names",
       "official": "Official"
@@ -919,6 +929,7 @@
       "private": "Private profile",
       "unavailable": "Climber unavailable"
     },
+    "climberMeta": "{count, plural, one {# ascent} other {# ascents}} · latest {date}",
     "counts": {
       "label": "Followers and following",
       "followers": "{count, plural, one {# follower} other {# followers}}",
@@ -1442,7 +1453,6 @@
       "who": "See who",
       "whoLabel": "See who has climbed {peak}",
       "dialogTitle": "Who has climbed {peak}",
-      "climberMeta": "{count, plural, one {# ascent} other {# ascents}} · latest {date}",
       "unnamed": "{count, plural, one {And # more member we can't show you.} other {And # more members we can't show you.}}",
       "moreClimbers": "See more",
       "close": "Close"

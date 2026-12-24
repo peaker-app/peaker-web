@@ -1,17 +1,15 @@
 "use client";
 
 import { useInfiniteQuery } from "@tanstack/react-query";
-import { useFormatter, useTranslations } from "next-intl";
-import { ProfileCard, ProfileCardFallback } from "@/components/features/social/ProfileCard";
+import { useTranslations } from "next-intl";
+import { ClimberList } from "@/components/features/social/ClimberList";
 import { Button } from "@/components/ui/Button";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/Dialog";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { shouldRetry } from "@/hooks/usePagedQuery";
-import { useProfileCards } from "@/hooks/useProfileCards";
 import { useProblemMessage } from "@/hooks/useProblemToast";
 import { apiFetch } from "@/lib/api/client";
 import { clubPeakMembersKey, clubPeakMembersPath, unnamedClimbers } from "@/lib/clubs/clubs";
-import { parseDateOnly } from "@/lib/format";
 import type { ClubPeakMemberResponse, ClubPeakResponse, PagedResponse } from "@/types/api";
 
 export interface ClubPeakMembersDialogProps {
@@ -31,37 +29,9 @@ const usePeakClimbers = (clubId: string, peak: ClubPeakResponse | undefined) =>
     retry: shouldRetry,
   });
 
-const ClimberList = ({ climbers }: { climbers: readonly ClubPeakMemberResponse[] }) => {
-  const t = useTranslations("clubs");
-  const format = useFormatter();
-  const { data: cards } = useProfileCards(climbers.flatMap((climber) => (climber.userId ? [climber.userId] : [])));
-
-  return (
-    <ul className="flex max-h-96 flex-col gap-2 overflow-y-auto">
-      {climbers.map((climber, index) => {
-        const date = parseDateOnly(climber.lastAscentDate);
-        const meta = t("peaks.climberMeta", {
-          count: climber.ascentCount,
-          date: date ? format.dateTime(date, { dateStyle: "medium" }) : climber.lastAscentDate,
-        });
-        const card = climber.userId ? cards?.get(climber.userId) : undefined;
-
-        return card ? (
-          <ProfileCard key={card.userId} card={card} meta={meta} />
-        ) : (
-          <ProfileCardFallback
-            key={climber.userId ?? `unknown-${index}`}
-            meta={meta}
-            label={climber.userId ? undefined : t("members.unknown")}
-          />
-        );
-      })}
-    </ul>
-  );
-};
-
 export const ClubPeakMembersDialog = ({ clubId, peak, onClose }: ClubPeakMembersDialogProps) => {
   const t = useTranslations("clubs.peaks");
+  const members = useTranslations("clubs.members");
   const toMessage = useProblemMessage();
   const query = usePeakClimbers(clubId, peak);
   const climbers = query.data?.pages.flatMap((page) => page.items) ?? [];
@@ -77,7 +47,7 @@ export const ClubPeakMembersDialog = ({ clubId, peak, onClose }: ClubPeakMembers
         </DialogHeader>
         {query.isPending ? <Skeleton aria-hidden className="h-24 w-full" /> : null}
         {query.isError ? <p role="alert" className="text-sm text-destructive">{toMessage(query.error)}</p> : null}
-        <ClimberList climbers={climbers} />
+        <ClimberList climbers={climbers} unknownLabel={members("unknown")} />
         {unnamed > 0 ? <p className="text-sm leading-relaxed text-muted-foreground">{t("unnamed", { count: unnamed })}</p> : null}
         <DialogFooter>
           {query.hasNextPage ? (

@@ -526,6 +526,12 @@ export interface ClubPeakMemberResponse {
   lastAscentDate: string;
 }
 
+export interface FollowedClimberResponse {
+  userId: string;
+  ascentCount: number;
+  lastAscentDate: string;
+}
+
 export interface MyClubsResponse {
   memberships: MyClubResponse[];
   pendingRequests: ClubCardResponse[];

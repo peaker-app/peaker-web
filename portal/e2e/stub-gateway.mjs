@@ -304,6 +304,11 @@ const socialNotifications = [
 const unreadNotifications = (url, request) =>
   isSignedIn(request) ? { count: 2 } : { status: 401, body: { title: "Unauthorized" } };
 
+const followedClimbers = (url, request) =>
+  isSignedIn(request)
+    ? paged([{ userId: fixtures.followerId, ascentCount: 3, lastAscentDate: "2026-07-20" }], 20)
+    : { status: 401, body: { title: "Unauthorized" } };
+
 const moderationNotifications = (url, request) =>
   isSignedIn(request)
     ? {
@@ -673,6 +678,7 @@ const methodRoutes = [
   ["POST", /^\/api\/social\/notices$/, submitNotice],
   ["GET", /^\/api\/social\/notifications$/, moderationNotifications],
   ["GET", /^\/api\/social\/notifications\/unread-count$/, unreadNotifications],
+  ["GET", /^\/api\/social\/peaks\/[0-9a-f-]{36}\/followed-climbers$/, followedClimbers],
   ["POST", /^\/api\/social\/notifications\/read$/, noContent],
   ["POST", /^\/api\/social\/notifications\/[0-9a-f-]{36}\/read$/, noContent],
   ["GET", /^\/api\/social\/ascents\/[0-9a-f-]{36}\/comments$/, ascentComments],
