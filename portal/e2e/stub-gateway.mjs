@@ -309,6 +309,14 @@ const followedClimbers = (url, request) =>
     ? paged([{ userId: fixtures.followerId, ascentCount: 3, lastAscentDate: "2026-07-20" }], 20)
     : { status: 401, body: { title: "Unauthorized" } };
 
+const suggestions = (url, request) =>
+  isSignedIn(request)
+    ? [
+        { userId: fixtures.followerId, peaksInCommon: 3, sameZone: true },
+        { userId: fixtures.privateUserId, peaksInCommon: null, sameZone: null },
+      ]
+    : { status: 401, body: { title: "Unauthorized" } };
+
 const moderationNotifications = (url, request) =>
   isSignedIn(request)
     ? {
@@ -679,6 +687,10 @@ const methodRoutes = [
   ["GET", /^\/api\/social\/notifications$/, moderationNotifications],
   ["GET", /^\/api\/social\/notifications\/unread-count$/, unreadNotifications],
   ["GET", /^\/api\/social\/peaks\/[0-9a-f-]{36}\/followed-climbers$/, followedClimbers],
+  ["GET", /^\/api\/social\/suggestions$/, suggestions],
+  ["POST", /^\/api\/social\/suggestions\/[0-9a-f-]{36}\/dismiss$/, noContent],
+  ["GET", /^\/api\/social\/me\/suggestion-settings$/, () => ({ suggestMe: true })],
+  ["PUT", /^\/api\/social\/me\/suggestion-settings$/, noContent],
   ["POST", /^\/api\/social\/notifications\/read$/, noContent],
   ["POST", /^\/api\/social\/notifications\/[0-9a-f-]{36}\/read$/, noContent],
   ["GET", /^\/api\/social\/ascents\/[0-9a-f-]{36}\/comments$/, ascentComments],
@@ -796,7 +808,7 @@ const routes = [
   [/^\/api\/peaks\/[0-9a-f-]{36}/, () => detail],
   [/^\/api\/peaks/, () => paged([peak])],
   [/^\/api\/profiles\/search/, profileSearch],
-  [/^\/api\/profiles\/cards/, () => [followerCard]],
+  [/^\/api\/profiles\/cards/, () => [followerCard, cardOf(privateProfile)]],
   [new RegExp(`^/api/profiles/by-slug/${fixtures.privateSlug}`), () => privateProfile],
   [new RegExp(`^/api/profiles/by-slug/${fixtures.followerSlug}$`), () => followerProfile],
   [new RegExp(`^/api/ascents/by-user/${fixtures.privateUserId}`), () => notFound("Ascent.ProfileNotVisible")],

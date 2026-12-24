@@ -532,6 +532,20 @@ export interface FollowedClimberResponse {
   lastAscentDate: string;
 }
 
+export interface SuggestionResponse {
+  userId: string;
+  peaksInCommon: number | null;
+  sameZone: boolean | null;
+}
+
+export interface SuggestionSettingsResponse {
+  suggestMe: boolean;
+}
+
+export interface UpdateSuggestionSettingsRequest {
+  suggestMe: boolean;
+}
+
 export interface MyClubsResponse {
   memberships: MyClubResponse[];
   pendingRequests: ClubCardResponse[];

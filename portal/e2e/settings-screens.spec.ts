@@ -60,6 +60,20 @@ test.describe("SC-16 · ajustes de perfil", () => {
     ]);
   });
 
+  test("el interruptor de sugerencias guarda al momento y avisa", async ({ page }) => {
+    const calls = recordBffCalls(page);
+    await page.goto("/en/dashboard/settings/profile");
+    const toggle = page.getByRole("switch", { name: "Suggest me to other climbers" });
+
+    await expect(toggle).toBeChecked();
+    await expect(toggle).toBeEnabled();
+    await toggle.click();
+
+    await expect(page.getByText("You'll no longer appear in other climbers' suggestions.")).toBeVisible();
+    await expect(toggle).not.toBeChecked();
+    expect(calls.filter((call) => call.startsWith("PUT"))).toEqual(["PUT social/me/suggestion-settings"]);
+  });
+
   test("la ayuda avisa de que el nombre de usuario no se cambia", async ({
     page,
   }) => {

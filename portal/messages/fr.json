@@ -765,6 +765,10 @@
       "AvatarTooLarge": "L'image ne peut pas dépasser 5 Mo.",
       "AvatarFormatNotSupported": "Seules les images JPEG, PNG et WebP sont acceptées.",
       "AvatarUploadFailed": "L'image n'a pas pu être enregistrée. Réessayez plus tard."
+    },
+    "Suggestion": {
+      "OwnProfile": "Vous ne pouvez pas vous écarter vous-même.",
+      "SizeOutOfRange": "Le nombre de suggestions n’est pas valide."
     }
   },
   "ascentForm": {
@@ -881,6 +885,13 @@
         "help": "Minuscules, chiffres et tirets, jusqu'à {max} caractères.",
         "save": "Enregistrer l'adresse",
         "saved": "Adresse enregistrée."
+      },
+      "suggestions": {
+        "heading": "Suggestions",
+        "label": "Me suggérer à d’autres grimpeurs",
+        "help": "Vous apparaissez dans « Qui suivre » chez les personnes qui ont gravi les mêmes sommets que vous ou qui viennent de votre pays. Seuls comptent vos ascensions publiques et le pays de votre profil ; si votre profil est privé, le motif n’est pas affiché. Le désactiver ne change pas les suggestions que vous voyez.",
+        "enabled": "Vous apparaîtrez de nouveau dans les suggestions.",
+        "disabled": "Vous n’apparaîtrez plus dans les suggestions des autres grimpeurs."
       }
     },
     "account": {
@@ -1078,6 +1089,15 @@
       "description": "Vous ne voyez pas l'activité de {name} et {name} ne voit pas la vôtre.",
       "unblock": "Débloquer",
       "unblocked": "Vous avez débloqué {name}."
+    },
+    "suggestions": {
+      "heading": "Qui suivre",
+      "peaks": "{count, plural, one {# sommet en commun} other {# sommets en commun}}",
+      "zone": "De votre région",
+      "peaksAndZone": "{count, plural, one {# sommet en commun · De votre région} other {# sommets en commun · De votre région}}",
+      "dismiss": "Ça ne m’intéresse pas",
+      "dismissLabel": "Ça ne m’intéresse pas : {name}",
+      "exhausted": "Plus de suggestions pour l’instant."
     }
   },
   "feed": {

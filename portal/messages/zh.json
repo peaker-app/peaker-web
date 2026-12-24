@@ -765,6 +765,10 @@
       "AvatarTooLarge": "图片不能超过 5 MB。",
       "AvatarFormatNotSupported": "仅支持 JPEG、PNG 和 WebP 图片。",
       "AvatarUploadFailed": "图片保存失败，请稍后再试。"
+    },
+    "Suggestion": {
+      "OwnProfile": "你不能排除自己。",
+      "SizeOutOfRange": "推荐数量无效。"
     }
   },
   "ascentForm": {
@@ -881,6 +885,13 @@
         "help": "小写字母、数字和连字符，最多 {max} 个字符。",
         "save": "保存地址",
         "saved": "地址已保存。"
+      },
+      "suggestions": {
+        "heading": "推荐",
+        "label": "向其他登山者推荐我",
+        "help": "登过与你相同山峰或来自同一国家或地区的人，会在“推荐关注”中看到你。只计算你的公开登顶记录和你资料中的国家或地区；如果你的资料是私密的，则不会显示推荐理由。关闭此项不会改变你看到的推荐。",
+        "enabled": "你将重新出现在推荐中。",
+        "disabled": "你将不再出现在其他登山者的推荐中。"
       }
     },
     "account": {
@@ -1078,6 +1089,15 @@
       "description": "你看不到 {name} 的动态，{name} 也看不到你的。",
       "unblock": "取消屏蔽",
       "unblocked": "你已取消屏蔽 {name}。"
+    },
+    "suggestions": {
+      "heading": "推荐关注",
+      "peaks": "{count, plural, other {# 座共同登过的山峰}}",
+      "zone": "来自你所在的地区",
+      "peaksAndZone": "{count, plural, other {# 座共同登过的山峰 · 来自你所在的地区}}",
+      "dismiss": "不感兴趣",
+      "dismissLabel": "不感兴趣：{name}",
+      "exhausted": "暂时没有更多推荐。"
     }
   },
   "feed": {

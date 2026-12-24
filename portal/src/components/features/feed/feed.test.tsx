@@ -9,8 +9,14 @@ import { IntlWrapper } from "@/test/IntlWrapper";
 import type { FeedItemResponse } from "@/types/api";
 
 const apiFetch = vi.fn();
+const session = vi.fn(() => ({ data: { authenticated: false }, isPending: false }));
+
+vi.mock("@/components/layout/HeaderAuthActions", () => ({
+  useSessionState: () => session(),
+}));
 
 vi.mock("@/i18n/navigation", () => ({
+  useRouter: () => ({ refresh: vi.fn(), push: vi.fn(), replace: vi.fn() }),
   Link: ({ href, children, ...rest }: { href: string; children: ReactNode }) => (
     <a href={href} {...rest}>
       {children}
@@ -65,6 +71,7 @@ const Wrapper = ({ children }: { children: ReactNode }) => (
 
 afterEach(() => {
   vi.clearAllMocks();
+  session.mockReturnValue({ data: { authenticated: false }, isPending: false });
 });
 
 describe("FeedItem", () => {
@@ -150,6 +157,22 @@ describe("FeedPage", () => {
 
     expect(screen.getByText("Your feed is empty")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Find climbers" })).toHaveAttribute("href", "/climbers");
+  });
+
+  it("feedPage_empty_suggestsWhoToFollow", async () => {
+    session.mockReturnValue({ data: { authenticated: true }, isPending: false });
+    apiFetch.mockImplementation((path: string) =>
+      Promise.resolve(
+        path.startsWith("social/suggestions")
+          ? [{ userId: "u1", peaksInCommon: 2, sameZone: false }]
+          : [{ userId: "u1", displayName: "Ana Peña", slug: "ana", avatarUrl: null, visibility: "Public" }],
+      ),
+    );
+    render(<FeedPage initialPage={{ entries: [], nextCursor: null }} />, { wrapper: Wrapper });
+
+    expect(await screen.findByRole("region", { name: "Who to follow" })).toBeInTheDocument();
+    expect(screen.getByText("2 peaks in common")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Ana Peña" })).toHaveAttribute("href", "/climbers/ana");
   });
 
   it("feedPage_withoutServerPage_fetchesTheFirstOne", async () => {

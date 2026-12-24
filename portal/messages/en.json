@@ -836,6 +836,10 @@
       "AvatarTooLarge": "The image can't be larger than 5 MB.",
       "AvatarFormatNotSupported": "Only JPEG, PNG and WebP images are supported.",
       "AvatarUploadFailed": "The image couldn't be saved. Try again later."
+    },
+    "Suggestion": {
+      "OwnProfile": "You can't dismiss yourself.",
+      "SizeOutOfRange": "The number of suggestions isn't valid."
     }
   },
   "settings": {
@@ -881,6 +885,13 @@
         "help": "Lowercase letters, digits and hyphens, up to {max} characters.",
         "save": "Save address",
         "saved": "Address saved."
+      },
+      "suggestions": {
+        "heading": "Suggestions",
+        "label": "Suggest me to other climbers",
+        "help": "You appear in “Who to follow” for people who have climbed the same peaks as you or are from your country. Only your public ascents and your profile's country count; if your profile is private, the reason isn't shown. Turning it off doesn't change the suggestions you see.",
+        "enabled": "You'll appear in suggestions again.",
+        "disabled": "You'll no longer appear in other climbers' suggestions."
       }
     },
     "account": {
@@ -1078,6 +1089,15 @@
       "description": "You don't see {name}'s activity and {name} can't see yours.",
       "unblock": "Unblock",
       "unblocked": "You've unblocked {name}."
+    },
+    "suggestions": {
+      "heading": "Who to follow",
+      "peaks": "{count, plural, one {# peak in common} other {# peaks in common}}",
+      "zone": "From your area",
+      "peaksAndZone": "{count, plural, one {# peak in common · From your area} other {# peaks in common · From your area}}",
+      "dismiss": "Not interested",
+      "dismissLabel": "Not interested: {name}",
+      "exhausted": "No more suggestions for now."
     }
   },
   "feed": {
