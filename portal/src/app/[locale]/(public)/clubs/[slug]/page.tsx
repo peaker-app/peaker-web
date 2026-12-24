@@ -33,7 +33,7 @@ export default async function ClubPage({ params }: ClubPageProps) {
       {isIndexable(club, "anonymous") ? (
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(clubJsonLd(locale as Locale, club)) }} />
       ) : null}
-      <ClubView club={club} signedIn={false} />
+      <ClubView club={club} />
     </>
   );
 }

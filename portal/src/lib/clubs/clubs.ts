@@ -17,12 +17,18 @@ export const clubSlugMaxLength = 80;
 export const clubDescriptionMaxLength = 500;
 export const clubSearchPageSize = 20;
 export const clubMembersPageSize = 20;
+export const clubPeaksPageSize = 24;
+export const clubPeakMembersPageSize = 50;
+export const clubActivityPageSize = 20;
 
 export const clubKey = (slug: string) => ["social", "club", slug] as const;
 export const myClubsKey = ["social", "clubs", "mine"] as const;
 export const clubInvitationsKey = ["social", "club-invitations"] as const;
 export const clubMembersKey = (clubId: string) => ["social", "club-members", clubId] as const;
 export const clubRequestsKey = (clubId: string) => ["social", "club-requests", clubId] as const;
+export const clubPeaksKey = (clubId: string, page: number) => ["social", "club-peaks", clubId, page] as const;
+export const clubPeakMembersKey = (clubId: string, peakId: string) => ["social", "club-peak-members", clubId, peakId] as const;
+export const clubActivityKey = (clubId: string) => ["social", "club-activity", clubId] as const;
 
 export interface ClubDraft {
   name: string;
@@ -83,6 +89,17 @@ export const clubSearchPath = (term: string, page: number): string =>
 
 export const clubMembersPath = (clubId: string, page: number): string =>
   `${endpoints.social.clubMembers(clubId)}${buildQuery({ page, size: clubMembersPageSize })}`;
+
+export const clubPeaksPath = (clubId: string, page: number): string =>
+  `${endpoints.social.clubPeaks(clubId)}${buildQuery({ page, size: clubPeaksPageSize })}`;
+
+export const clubPeakMembersPath = (clubId: string, peakId: string, page: number): string =>
+  `${endpoints.social.clubPeakMembers(clubId, peakId)}${buildQuery({ page, size: clubPeakMembersPageSize })}`;
+
+export const clubActivityPath = (clubId: string, cursor?: string | null): string =>
+  `${endpoints.social.clubActivity(clubId)}${buildQuery({ size: clubActivityPageSize, cursor: cursor ?? undefined })}`;
+
+export const unnamedClimbers = (memberCount: number, named: number): number => Math.max(memberCount - named, 0);
 
 export const canManage = (role: ClubRole | null | undefined): boolean => role === "Owner" || role === "Admin";
 

@@ -7,6 +7,7 @@ import { KudosButton } from "@/components/features/social/KudosButton";
 import type { Locale } from "@/i18n/config";
 import { Link } from "@/i18n/navigation";
 import type { FeedEntry } from "@/lib/feed/feedPage";
+import type { KudoMode } from "@/lib/social/kudos";
 import { formatAltitude, parseDateOnly } from "@/lib/format";
 
 const thumbnailSize = 64;
@@ -41,7 +42,13 @@ const AuthorLine = ({ entry, name }: { entry: FeedEntry; name: string }) =>
     <span className="text-sm text-muted-foreground">{name}</span>
   );
 
-export const FeedItem = ({ entry }: { entry: FeedEntry }) => {
+export interface FeedItemProps {
+  entry: FeedEntry;
+  kudoMode?: KudoMode;
+  signInNext?: string;
+}
+
+export const FeedItem = ({ entry, kudoMode = "member", signInNext }: FeedItemProps) => {
   const t = useTranslations("feed.item");
   const card = useTranslations("social.card");
   const units = useTranslations("units");
@@ -76,7 +83,8 @@ export const FeedItem = ({ entry }: { entry: FeedEntry }) => {
           <KudosButton
             ascentId={item.ascentId}
             initial={{ count: item.kudosCount, hasKudoed: item.hasKudoed }}
-            mode="member"
+            mode={kudoMode}
+            signInNext={signInNext}
           />
           <Link
             href={`/ascents/${item.ascentId}#comments`}

@@ -3,6 +3,7 @@ import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { ClubView } from "@/components/features/clubs/ClubView";
 import type { Locale } from "@/i18n/config";
+import { getSession } from "@/lib/auth/session";
 import { clubMetadata, loadClub } from "@/lib/clubs/clubPage";
 
 export const dynamic = "force-dynamic";
@@ -21,11 +22,11 @@ export default async function ViewerClubPage({ params }: ViewerClubPageProps) {
   const { locale, slug } = await params;
   setRequestLocale(locale);
 
-  const club = await loadClub(slug, "viewer");
+  const [club, session] = await Promise.all([loadClub(slug, "viewer"), getSession()]);
 
   if (!club) {
     notFound();
   }
 
-  return <ClubView club={club} signedIn />;
+  return <ClubView club={club} viewerId={session?.userId} />;
 }

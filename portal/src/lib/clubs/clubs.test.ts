@@ -5,13 +5,17 @@ import {
   canManage,
   clubFieldOf,
   clubHref,
+  clubActivityPath,
   clubMembersPath,
+  clubPeakMembersPath,
+  clubPeaksPath,
   clubSearchHref,
   clubSearchPath,
   draftFromClub,
   emptyClubDraft,
   isJoinRefused,
   toClubBody,
+  unnamedClimbers,
   withVisibility,
 } from "./clubs";
 
@@ -127,6 +131,24 @@ describe("paths", () => {
 
   it("clubMembersPath_pages", () => {
     expect(clubMembersPath("c1", 3)).toBe("social/clubs/c1/members?page=3&size=20");
+  });
+
+  it("clubPeaksPath_pagesBy24", () => {
+    expect(clubPeaksPath("c1", 2)).toBe("social/clubs/c1/peaks?page=2&size=24");
+  });
+
+  it("clubPeakMembersPath_pagesBy50", () => {
+    expect(clubPeakMembersPath("c1", "p1", 1)).toBe("social/clubs/c1/peaks/p1/members?page=1&size=50");
+  });
+
+  it("clubActivityPath_addsTheCursorAfterTheSize", () => {
+    expect(clubActivityPath("c1")).toBe("social/clubs/c1/activity?size=20");
+    expect(clubActivityPath("c1", "abc")).toBe("social/clubs/c1/activity?size=20&cursor=abc");
+  });
+
+  it("unnamedClimbers_neverGoesBelowZero", () => {
+    expect(unnamedClimbers(5, 3)).toBe(2);
+    expect(unnamedClimbers(2, 3)).toBe(0);
   });
 
   it("clubHref_usesTheSlug", () => {

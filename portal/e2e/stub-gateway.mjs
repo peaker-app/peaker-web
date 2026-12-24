@@ -562,7 +562,7 @@ const clubBySlug = (url, request) => {
   const slug = url.pathname.split("/")[4];
   const owner = isSignedIn(request) ? { myRole: "Owner", myStatus: "Active" } : {};
   const details = {
-    [fixtures.clubSlug]: () => clubDetail(publicClub, { description: fixtures.clubDescription }),
+    [fixtures.clubSlug]: () => clubDetail(publicClub, { description: fixtures.clubDescription, totalAscents: 4, distinctPeaks: 1 }),
     [fixtures.privateClubSlug]: () => clubDetail(privateClub, { isCardOnly: true }),
     [fixtures.ownedClubSlug]: () => clubDetail(ownedClub, owner),
     [fixtures.newClubSlug]: () => clubDetail(clubCard(fixtures.ownedClubId, fixtures.newClubSlug, "Nuevo Club"), owner),
@@ -591,7 +591,41 @@ const createClub = async (url, request) => {
     : { status: 201, body: clubDetail(clubCard(fixtures.ownedClubId, fixtures.newClubSlug, body.name), { myRole: "Owner", myStatus: "Active" }) };
 };
 
+const clubPeaks = () =>
+  paged([{ peakId: fixtures.peakId, peakName: fixtures.peakName, peakAltitudeMeters: fixtures.peakAltitudeMeters, memberCount: 3, ascentCount: 4 }], 24);
+
+const clubPeakMembers = () =>
+  paged(
+    [
+      { userId: fixtures.followerId, ascentCount: 3, lastAscentDate: "2026-07-20" },
+      { userId: null, ascentCount: 1, lastAscentDate: "2026-06-01" },
+    ],
+    50,
+  );
+
+const clubActivity = () => ({
+  items: [
+    {
+      ascentId: fixtures.foreignAscentId,
+      userId: fixtures.followerId,
+      peakId: fixtures.peakId,
+      peakName: fixtures.peakName,
+      peakAltitudeMeters: fixtures.peakAltitudeMeters,
+      ascentDate: "2026-07-20",
+      visibility: "Public",
+      registeredAtUtc: "2026-12-20T10:00:00Z",
+      kudosCount: 1,
+      commentCount: 0,
+      hasKudoed: false,
+    },
+  ],
+  nextCursor: null,
+});
+
 const clubRoutes = [
+  ["GET", /^\/api\/social\/clubs\/[0-9a-f-]{36}\/peaks$/, clubPeaks],
+  ["GET", /^\/api\/social\/clubs\/[0-9a-f-]{36}\/peaks\/[0-9a-f-]{36}\/members$/, clubPeakMembers],
+  ["GET", /^\/api\/social\/clubs\/[0-9a-f-]{36}\/activity$/, clubActivity],
   ["GET", /^\/api\/social\/clubs\/search$/, clubSearch],
   ["GET", /^\/api\/social\/clubs\/mine$/, () => ({ memberships: [{ club: ownedClub, role: "Owner", joinedAtUtc: null }], pendingRequests: [] })],
   ["GET", /^\/api\/social\/club-invitations$/, () => [{ club: invitedClub, invitedAtUtc: "2026-12-20T10:00:00Z" }]],

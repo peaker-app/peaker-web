@@ -372,30 +372,36 @@ describe("MyClubsPage", () => {
 });
 
 describe("ClubView", () => {
-  it("clubView_publicClubForAVisitor_showsDescriptionMembersAndSignIn", async () => {
-    serve(["social/clubs/c1/members", paged(members)], ["profiles/cards", [owner, ana]]);
-    render(<ClubView club={detail({ description: "Salidas cada domingo." })} signedIn={false} />, { wrapper: Wrapper });
+  it("clubView_publicClubForAVisitor_showsFiguresTabsAndSignIn", async () => {
+    serve(["social/clubs/c1/peaks", paged([])], ["social/clubs/c1/members", paged(members)], ["profiles/cards", [owner, ana]]);
+    render(<ClubView club={detail({ description: "Salidas cada domingo.", totalAscents: 7, distinctPeaks: 3 })} />, { wrapper: Wrapper });
 
     expect(screen.getByRole("heading", { level: 1, name: "Cumbres" })).toBeInTheDocument();
     expect(screen.getByText("Salidas cada domingo.")).toBeInTheDocument();
+    expect(screen.getByText("3 peaks · 7 ascents")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Sign in to join" })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Report club" })).toBeNull();
+    expect(screen.getByRole("tab", { name: "Peaks" })).toHaveAttribute("aria-selected", "true");
+
+    await userEvent.click(screen.getByRole("tab", { name: "Members" }));
+
     expect(await screen.findByText("Ana Peña")).toBeInTheDocument();
   });
 
   it("clubView_privateClubForAStranger_showsOnlyTheCard", () => {
-    render(<ClubView club={detail({ visibility: "Private", joinPolicy: "Request", isCardOnly: true })} signedIn />, { wrapper: Wrapper });
+    render(<ClubView club={detail({ visibility: "Private", joinPolicy: "Request", isCardOnly: true })} viewerId="u9" />, { wrapper: Wrapper });
 
     expect(screen.getByText("Private club")).toBeInTheDocument();
-    expect(screen.queryByRole("heading", { name: "Members" })).toBeNull();
+    expect(screen.queryByRole("tablist")).toBeNull();
+    expect(screen.queryByText(/ascents/)).toBeNull();
     expect(screen.getByRole("button", { name: "Request to join" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Report club" })).toBeInTheDocument();
     expect(apiFetch).not.toHaveBeenCalled();
   });
 
   it("clubView_hiddenClubForItsOwner_showsTheBannerAndManagementLinks", () => {
-    serve(["social/clubs/c1/members", paged(members)], ["profiles/cards", [owner, ana]]);
-    render(<ClubView club={detail({ isHidden: true, myRole: "Owner", myStatus: "Active" })} signedIn />, { wrapper: Wrapper });
+    serve(["social/clubs/c1/peaks", paged([])]);
+    render(<ClubView club={detail({ isHidden: true, myRole: "Owner", myStatus: "Active" })} viewerId="u1" />, { wrapper: Wrapper });
 
     expect(screen.getByText("This club is hidden")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Manage members" })).toHaveAttribute("href", "/dashboard/clubs/cumbres/members");

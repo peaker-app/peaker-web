@@ -56,11 +56,11 @@ export const composeFeedEntries = (
     }));
 };
 
-export const loadFeedPage = async (
-  fetchJson: JsonFetcher,
-  cursor?: string | null,
-): Promise<FeedPageView> => {
-  const page = await fetchJson<CursorPage<FeedItemResponse>>(feedPath(cursor));
+export const loadFeedPage = (fetchJson: JsonFetcher, cursor?: string | null): Promise<FeedPageView> =>
+  loadCursorFeedPage(fetchJson, feedPath(cursor));
+
+export const loadCursorFeedPage = async (fetchJson: JsonFetcher, path: string): Promise<FeedPageView> => {
+  const page = await fetchJson<CursorPage<FeedItemResponse>>(path);
 
   if (page.items.length === 0) {
     return { entries: [], nextCursor: page.nextCursor };

@@ -85,7 +85,8 @@ export const ProfileCard = ({
 export const ProfileCardFallback = ({
   meta,
   actions,
-}: Pick<ProfileCardProps, "meta" | "actions">) => {
+  label,
+}: Pick<ProfileCardProps, "meta" | "actions"> & { label?: string }) => {
   const t = useTranslations("social.card");
 
   return (
@@ -96,7 +97,7 @@ export const ProfileCardFallback = ({
         </span>
         <div className="flex min-w-0 flex-col">
           <span className="font-medium text-muted-foreground">
-            {t("unavailable")}
+            {label ?? t("unavailable")}
           </span>
           {meta ? (
             <span className="text-sm leading-relaxed text-muted-foreground">

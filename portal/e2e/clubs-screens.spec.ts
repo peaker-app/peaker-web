@@ -40,16 +40,39 @@ test.describe("SC-35 · buscador de clubes", () => {
 });
 
 test.describe("SC-36 · ficha del club", () => {
-  test("un club publico muestra descripcion, miembros y datos estructurados", async ({ page }) => {
+  test("un club publico muestra descripcion, cifras, miembros y datos estructurados", async ({ page }) => {
     await page.goto(`/en/clubs/${fixtures.clubSlug}`);
 
     await expect(page.getByRole("heading", { level: 1, name: fixtures.clubName })).toBeVisible();
     await expect(page.getByText(fixtures.clubDescription)).toBeVisible();
+    await expect(page.getByText("1 peak · 4 ascents")).toBeVisible();
+    await page.getByRole("tab", { name: "Members" }).click();
     await expect(page.getByText(fixtures.followerName)).toBeVisible();
     await expect(page.getByText("Peaker account")).toBeVisible();
     await expect(page.getByRole("link", { name: "Sign in to join" })).toHaveAttribute("href", /\/en\/login\?next=/);
     const jsonLd = await page.locator('script[type="application/ld+json"]').allTextContents();
     expect(jsonLd.some((text) => text.includes('"SportsOrganization"'))).toBe(true);
+  });
+
+  test("la pestana de picos enlaza cada pico y dice quien lo ha subido", async ({ page }) => {
+    await page.goto(`/en/clubs/${fixtures.clubSlug}`);
+
+    const peakLink = page.getByRole("link", { name: fixtures.peakName }).locator("visible=true");
+    await expect(peakLink).toHaveAttribute("href", `/en/peaks/${fixtures.peakId}`);
+    await page.getByRole("button", { name: `See who has climbed ${fixtures.peakName}` }).locator("visible=true").click();
+    const dialog = page.getByRole("dialog", { name: `Who has climbed ${fixtures.peakName}` });
+    await expect(dialog.getByText(fixtures.followerName)).toBeVisible();
+    await expect(dialog.getByText("Peaker account")).toBeVisible();
+    await expect(dialog.getByText("And 1 more member we can't show you.")).toBeVisible();
+  });
+
+  test("la actividad reutiliza el feed y pide entrar para dar kudos", async ({ page }) => {
+    await page.goto(`/en/clubs/${fixtures.clubSlug}`);
+
+    await page.getByRole("tab", { name: "Activity" }).click();
+
+    await expect(page.getByRole("link", { name: `${fixtures.followerName} climbed ${fixtures.peakName}` })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Sign in to give kudos to this ascent" })).toHaveAttribute("href", /\/en\/login\?next=/);
   });
 
   test("un club privado solo ensena la tarjeta y no se indexa", async ({ page }) => {

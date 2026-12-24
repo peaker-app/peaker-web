@@ -9,12 +9,12 @@ import { Button } from "@/components/ui/Button";
 import { Link } from "@/i18n/navigation";
 import { canManage } from "@/lib/clubs/clubs";
 import type { ClubDetailResponse } from "@/types/api";
-import { ClubMembersList } from "./ClubMembersList";
+import { ClubTabs } from "./ClubTabs";
 import { JoinClubButton } from "./JoinClubButton";
 
 export interface ClubViewProps {
   club: ClubDetailResponse;
-  signedIn: boolean;
+  viewerId?: string;
 }
 
 const ManagerLinks = ({ club }: { club: ClubDetailResponse }) => {
@@ -32,7 +32,20 @@ const ManagerLinks = ({ club }: { club: ClubDetailResponse }) => {
   );
 };
 
-const ClubHeader = ({ club, signedIn }: ClubViewProps) => {
+const ClubStatsLine = ({ club }: { club: ClubDetailResponse }) => {
+  const t = useTranslations("clubs.stats");
+
+  return (
+    <p className="text-sm text-muted-foreground">
+      {t("peaks", { count: club.distinctPeaks })}
+      {" · "}
+      {t("ascents", { count: club.totalAscents })}
+    </p>
+  );
+};
+
+const ClubHeader = ({ club, viewerId }: ClubViewProps) => {
+  const signedIn = viewerId !== undefined;
   const t = useTranslations("clubs");
   const report = useTranslations("moderation.report");
 
@@ -53,6 +66,7 @@ const ClubHeader = ({ club, signedIn }: ClubViewProps) => {
             <Badge variant="neutral">{t(`card.policy.${club.joinPolicy}`)}</Badge>
             {club.myRole ? <Badge variant="primary">{t(`roles.${club.myRole}`)}</Badge> : null}
           </div>
+          {club.isCardOnly ? null : <ClubStatsLine club={club} />}
         </div>
       </div>
       <div className="flex flex-col items-start gap-2 md:items-end">
@@ -66,12 +80,12 @@ const ClubHeader = ({ club, signedIn }: ClubViewProps) => {
   );
 };
 
-export const ClubView = ({ club, signedIn }: ClubViewProps) => {
+export const ClubView = ({ club, viewerId }: ClubViewProps) => {
   const t = useTranslations("clubs.detail");
 
   return (
     <div className="mx-auto flex w-full max-w-4xl flex-col gap-6 px-4 py-8">
-      <ClubHeader club={club} signedIn={signedIn} />
+      <ClubHeader club={club} viewerId={viewerId} />
       {club.isHidden ? <HiddenContentBanner kind="club" /> : null}
       {club.isCardOnly ? (
         <Alert>
@@ -86,10 +100,7 @@ export const ClubView = ({ club, signedIn }: ClubViewProps) => {
           {club.description ? (
             <p dir="auto" className="max-w-prose leading-relaxed whitespace-pre-wrap text-start">{club.description}</p>
           ) : null}
-          <section aria-labelledby="club-members-heading" className="flex flex-col gap-3">
-            <h2 id="club-members-heading" className="text-lg leading-relaxed font-semibold text-start">{t("membersHeading")}</h2>
-            <ClubMembersList clubId={club.id} />
-          </section>
+          <ClubTabs club={club} viewerId={viewerId} />
         </>
       )}
     </div>

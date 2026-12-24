@@ -512,6 +512,20 @@ export interface MyClubResponse {
   joinedAtUtc: string | null;
 }
 
+export interface ClubPeakResponse {
+  peakId: string;
+  peakName: string;
+  peakAltitudeMeters: number;
+  memberCount: number;
+  ascentCount: number;
+}
+
+export interface ClubPeakMemberResponse {
+  userId: string | null;
+  ascentCount: number;
+  lastAscentDate: string;
+}
+
 export interface MyClubsResponse {
   memberships: MyClubResponse[];
   pendingRequests: ClubCardResponse[];
