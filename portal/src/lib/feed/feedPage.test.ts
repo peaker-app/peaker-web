@@ -5,7 +5,7 @@ import type {
   FeedItemResponse,
   ProfileCardResponse,
 } from "@/types/api";
-import { composeFeedEntries, feedPath, loadFeedPage, type JsonFetcher } from "./feedPage";
+import { composeFeedEntries, feedPath, loadCursorFeedPage, loadFeedPage, type JsonFetcher } from "./feedPage";
 
 const item = (ascentId: string, userId = "u1"): FeedItemResponse => ({
   ascentId,
@@ -113,6 +113,19 @@ describe("feedPage", () => {
 
     expect(fetchJson).toHaveBeenCalledTimes(1);
     expect(fetchJson).toHaveBeenCalledWith("social/feed?size=20&cursor=cursor-1");
+  });
+
+  it("loadCursorFeedPage_anyCursorFeed_composesTheSameWay", async () => {
+    const fetchJson = fetcherFor({
+      "social/clubs/c1/activity": { items: [item("a1")], nextCursor: null },
+      "profiles/cards": [card],
+      "ascents/summaries": [summary("a1")],
+    });
+
+    const view = await loadCursorFeedPage(fetchJson as JsonFetcher, "social/clubs/c1/activity?size=20");
+
+    expect(view.entries).toHaveLength(1);
+    expect(fetchJson).toHaveBeenCalledWith("social/clubs/c1/activity?size=20");
   });
 
   it("loadFeedPage_feedFailing_propagates", async () => {

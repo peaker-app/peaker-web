@@ -1308,7 +1308,6 @@
       "edit": "编辑俱乐部",
       "cardOnlyTitle": "私密俱乐部",
       "cardOnlyDescription": "只有成员能看到简介和成员列表。申请加入即可成为其中一员。",
-      "membersHeading": "成员",
       "metaDescription": "{name}，Peaker 上的登山俱乐部。"
     },
     "form": {
@@ -1420,6 +1419,36 @@
       "explore": "查找俱乐部",
       "pendingHeading": "待处理的申请",
       "pending": "待处理"
+    },
+    "tabs": {
+      "label": "俱乐部内容",
+      "peaks": "山峰",
+      "members": "成员",
+      "activity": "动态"
+    },
+    "stats": {
+      "peaks": "{count, plural, other {# 座山峰}}",
+      "ascents": "{count, plural, other {# 次登顶}}"
+    },
+    "peaks": {
+      "caption": "俱乐部成员登过的山峰",
+      "peak": "山峰",
+      "altitude": "海拔",
+      "members": "成员",
+      "ascents": "登顶次数",
+      "onlyPublic": "仅统计现有成员的公开登顶记录。",
+      "empty": "成员还没有登记公开的登顶记录",
+      "who": "查看是谁",
+      "whoLabel": "查看谁登过 {peak}",
+      "dialogTitle": "谁登过 {peak}",
+      "climberMeta": "{count, plural, other {# 次登顶}} · 最近一次 {date}",
+      "unnamed": "{count, plural, other {另有 # 名成员无法向你显示。}}",
+      "moreClimbers": "查看更多",
+      "close": "关闭"
+    },
+    "activity": {
+      "empty": "没有你能看到的动态",
+      "emptyHint": "这里会显示成员的登顶记录，每条都按作者设定的可见性展示。"
     }
   }
 }

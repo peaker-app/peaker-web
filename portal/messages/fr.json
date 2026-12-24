@@ -1308,7 +1308,6 @@
       "edit": "Modifier le club",
       "cardOnlyTitle": "Club privé",
       "cardOnlyDescription": "Seuls ses membres voient la description et la liste des membres. Demandez à rejoindre pour en faire partie.",
-      "membersHeading": "Membres",
       "metaDescription": "{name}, club de montagne sur Peaker."
     },
     "form": {
@@ -1420,6 +1419,36 @@
       "explore": "Rechercher des clubs",
       "pendingHeading": "Demandes en attente",
       "pending": "En attente"
+    },
+    "tabs": {
+      "label": "Contenu du club",
+      "peaks": "Sommets",
+      "members": "Membres",
+      "activity": "Activité"
+    },
+    "stats": {
+      "peaks": "{count, plural, one {# sommet} other {# sommets}}",
+      "ascents": "{count, plural, one {# ascension} other {# ascensions}}"
+    },
+    "peaks": {
+      "caption": "Sommets gravis par les membres du club",
+      "peak": "Sommet",
+      "altitude": "Altitude",
+      "members": "Membres",
+      "ascents": "Ascensions",
+      "onlyPublic": "Seules comptent les ascensions publiques des membres actuels.",
+      "empty": "Les membres n'ont encore enregistré aucune ascension publique",
+      "who": "Voir qui",
+      "whoLabel": "Voir qui a gravi {peak}",
+      "dialogTitle": "Qui a gravi {peak}",
+      "climberMeta": "{count, plural, one {# ascension} other {# ascensions}} · la dernière le {date}",
+      "unnamed": "{count, plural, one {Et # autre membre que nous ne pouvons pas vous montrer.} other {Et # autres membres que nous ne pouvons pas vous montrer.}}",
+      "moreClimbers": "Voir plus",
+      "close": "Fermer"
+    },
+    "activity": {
+      "empty": "Aucune activité que vous puissiez voir",
+      "emptyHint": "Les ascensions des membres apparaissent ici, chacune avec la visibilité choisie par son auteur."
     }
   }
 }
