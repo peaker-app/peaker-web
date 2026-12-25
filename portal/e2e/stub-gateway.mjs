@@ -180,6 +180,7 @@ const ascentSummary = {
   ascentDate: "2026-07-20",
   visibility: "Public",
   thumbnailUrl: null,
+  companionIds: [fixtures.followerId],
 };
 
 const followersOnlySummary = {
@@ -211,6 +212,7 @@ const foreignAscent = {
   ...ascent,
   id: fixtures.foreignAscentId,
   userId: fixtures.followerId,
+  companionIds: [fixtures.userId],
   photos: [
     {
       id: fixtures.foreignPhotoId,
@@ -299,6 +301,16 @@ const socialNotifications = [
     createdAtUtc: "2026-12-23T12:00:00Z",
     readAtUtc: "2026-12-23T13:00:00Z",
   },
+  {
+    id: "0193f2c4-eeee-7bbb-8ccc-123456789abc",
+    type: "CompanionTagged",
+    actorId: fixtures.followerId,
+    subjectType: "Ascent",
+    subjectId: fixtures.foreignAscentId,
+    payload: { peakName: fixtures.peakName },
+    createdAtUtc: "2026-12-23T11:00:00Z",
+    readAtUtc: "2026-12-23T13:00:00Z",
+  },
 ];
 
 const unreadNotifications = (url, request) =>
@@ -358,11 +370,12 @@ const feedItem = (ascentId, peakName, visibility, registeredAtUtc) => ({
   kudosCount: 0,
   commentCount: 0,
   hasKudoed: false,
+  companionIds: [],
 });
 
 const feedFirstPage = {
   items: [
-    feedItem(fixtures.ascentId, peak.name, "Public", "2026-12-22T10:00:00Z"),
+    { ...feedItem(fixtures.ascentId, peak.name, "Public", "2026-12-22T10:00:00Z"), companionIds: [fixtures.privateUserId] },
     feedItem(fixtures.followersOnlyAscentId, peak.name, "FollowersOnly", "2026-12-21T10:00:00Z"),
     feedItem(fixtures.feedOmittedAscentId, peak.name, "Public", "2026-12-20T10:00:00Z"),
   ],
@@ -657,6 +670,7 @@ const clubActivity = () => ({
       kudosCount: 1,
       commentCount: 0,
       hasKudoed: false,
+      companionIds: [],
     },
   ],
   nextCursor: null,
@@ -699,6 +713,7 @@ const methodRoutes = [
   ["DELETE", /^\/api\/social\/comments\/[0-9a-f-]{36}$/, noContent],
   ["GET", new RegExp(`^/api/ascents/${fixtures.foreignAscentId}$`), () => foreignAscent],
   ["GET", new RegExp(`^/api/ascents/${fixtures.hiddenAscentId}$`), () => hiddenAscent],
+  ["DELETE", /^\/api\/ascents\/[0-9a-f-]{36}\/companions\/me$/, noContent],
   ["GET", /^\/api\/social\/users\/[0-9a-f-]{36}\/summary$/, summary],
   ["GET", /^\/api\/social\/users\/[0-9a-f-]{36}\/(followers|following)$/, followList],
   ["POST", /^\/api\/social\/follows$/, follow],
@@ -815,6 +830,7 @@ const routes = [
   [/^\/api\/profiles\/by-slug\/missing/, () => notFound("Profile.NotFound")],
   [/^\/api\/profiles\/by-slug\//, () => profile],
   [/^\/api\/profiles\/[0-9a-f-]{36}/, () => profile],
+  [/^\/api\/ascents\/by-user\/[0-9a-f-]{36}\/tagged/, () => paged([{ ...ascentSummary, id: fixtures.foreignAscentId, userId: fixtures.followerId }], 20)],
   [/^\/api\/ascents\/by-user\//, () => paged([ascentSummary], 20)],
   [new RegExp(`^/api/ascents/${fixtures.ascentId}`), () => ascent],
   [/^\/api\/ascents\/[0-9a-f-]{36}/, () => notFound("Ascent.NotFound")],

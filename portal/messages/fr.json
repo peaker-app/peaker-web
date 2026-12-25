@@ -308,7 +308,14 @@
       "ascentsHeading": "Ascensions publiques",
       "empty": "Ce grimpeur n'a pas encore d'ascension publique.",
       "ascentsUnavailable": "Nous n'avons pas pu charger les ascensions pour le moment.",
-      "ascentsHidden": "Les ascensions de ce profil ne sont pas visibles."
+      "ascentsHidden": "Les ascensions de ce profil ne sont pas visibles.",
+      "taggedBy": "Enregistrée par {name}",
+      "taggedEmpty": "N’apparaît encore dans aucune ascension que vous pouvez voir.",
+      "tabs": {
+        "label": "Ascensions du profil",
+        "ascents": "Ascensions",
+        "tagged": "Identifié dans"
+      }
     },
     "header": {
       "avatarAlt": "Avatar de {name}",
@@ -345,7 +352,7 @@
     },
     "notes": {
       "routeHeading": "Notes d'itinéraire",
-      "companionsHeading": "Compagnons"
+      "companionsHeading": "Autres compagnons"
     },
     "mine": {
       "title": "Mes ascensions",
@@ -399,6 +406,14 @@
       "confirmBody": "{count, plural, =0 {L'ascension sera supprimée.} one {L'ascension et sa # photo seront supprimées.} other {L'ascension et ses # photos seront supprimées.}} Cette action est irréversible.",
       "deleted": "Ascension supprimée.",
       "saved": "Ascension mise à jour."
+    },
+    "companions": {
+      "heading": "Avec",
+      "summary": "{others, plural, =0 {avec {first}} one {avec {first} et # autre} other {avec {first} et # autres}}",
+      "removeMe": "Me retirer de cette ascension",
+      "confirmTitle": "Vous retirer de cette ascension ?",
+      "confirmBody": "Vous n’y apparaîtrez plus. La personne qui l’a enregistrée n’est pas prévenue et pourra vous identifier à nouveau.",
+      "removed": "Vous n’apparaissez plus dans cette ascension."
     }
   },
   "collections": {
@@ -680,7 +695,10 @@
       "PhotoUploadFailed": "Nous n'avons pas pu enregistrer l'image. Réessayez.",
       "PeakCatalogUnavailable": "Le catalogue des sommets ne répond pas. Réessayez dans un instant.",
       "ProfileDirectoryUnavailable": "Le service des profils ne répond pas. Réessayez dans un instant.",
-      "SummaryTooManyIds": "Vous pouvez demander au maximum 100 ascensions à la fois."
+      "SummaryTooManyIds": "Vous pouvez demander au maximum 100 ascensions à la fois.",
+      "TooManyCompanions": "Vous pouvez identifier au maximum 10 compagnons.",
+      "CompanionsRequirePublicAudience": "Les ascensions privées n’acceptent pas d’identifications.",
+      "RelationshipDirectoryUnavailable": "Impossible de vérifier vos compagnons pour le moment. Réessayez dans un instant."
     },
     "Collection": {
       "NameRequired": "Saisissez un nom pour la collection.",
@@ -809,7 +827,7 @@
       "tooMany": "Vous ne pouvez joindre que {max} photos."
     },
     "companions": {
-      "label": "Compagnons",
+      "label": "Autres compagnons (sans compte)",
       "placeholder": "Ana, Luis…",
       "counter": "{count} sur {max} caractères"
     },
@@ -840,6 +858,19 @@
     "catalogueUnavailable": {
       "title": "Le catalogue des sommets ne répond pas",
       "retry": "Réessayer"
+    },
+    "tagged": {
+      "label": "Compagnons sur Peaker",
+      "help": "Cherchez par nom ou identifiant. Ils recevront un avis et pourront se retirer quand ils le souhaitent.",
+      "privateDisabled": "Les ascensions privées n’acceptent pas d’identifications. Changez la visibilité pour identifier vos compagnons.",
+      "placeholder": "Chercher des alpinistes…",
+      "counter": "{count} sur {max} compagnons",
+      "full": "Vous avez atteint le maximum de {max} compagnons.",
+      "remove": "Retirer {name}",
+      "results": "{count, plural, =0 {Aucun résultat} one {# résultat} other {# résultats}}",
+      "empty": "Personne ne correspond à « {query} ».",
+      "minLength": "Saisissez au moins {min} caractères.",
+      "selectedLabel": "Compagnons identifiés"
     }
   },
   "settings": {
@@ -1494,7 +1525,8 @@
       "KudoReceived": "{name} a donné un bravo à votre ascension du {peak}",
       "CommentReceived": "{name} a commenté votre ascension du {peak}",
       "ClubJoinRequested": "{name} veut rejoindre {club}",
-      "ClubInvitation": "{name} vous a invité à rejoindre {club}"
+      "ClubInvitation": "{name} vous a invité à rejoindre {club}",
+      "CompanionTagged": "{name} vous a identifié dans son ascension du {peak}"
     }
   }
 }

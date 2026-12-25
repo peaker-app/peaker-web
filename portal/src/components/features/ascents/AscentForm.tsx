@@ -7,11 +7,13 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/Alert";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { Textarea } from "@/components/ui/Textarea";
+import { CompanionsPicker } from "@/components/features/companions/CompanionsPicker";
 import { Link } from "@/i18n/navigation";
+import { acceptsCompanions, maxCompanions } from "@/lib/ascents/companions";
 import { maxPhotos, type PhotoCandidate } from "@/lib/ascents/photos";
 import type { SubmitProgressState } from "@/lib/ascents/submitAscent";
 import { todayAsDateOnly } from "@/lib/format";
-import type { AscentVisibility } from "@/types/api";
+import type { AscentVisibility, ProfileCardResponse } from "@/types/api";
 import { ConditionsPicker, type ConditionsValue } from "./ConditionsPicker";
 import { PeakSearchCombobox, type SelectedPeak } from "./PeakSearchCombobox";
 import { PhotoUploader } from "./PhotoUploader";
@@ -34,6 +36,7 @@ export interface AscentFormValues {
   peak?: SelectedPeak;
   ascentDate: string;
   companions: string;
+  taggedCompanions: ProfileCardResponse[];
   routeNotes: string;
   conditions: ConditionsValue;
   visibility: AscentVisibility;
@@ -43,17 +46,22 @@ export interface AscentFormValues {
 export interface AscentFormProps {
   mode: "create" | "edit";
   initial: AscentFormValues;
-  fieldErrors?: Partial<Record<"peak" | "ascentDate" | "companions" | "routeNotes", string>>;
+  fieldErrors?: Partial<
+    Record<"peak" | "ascentDate" | "companions" | "taggedCompanions" | "routeNotes", string>
+  >;
   formError?: { title: string; body: string; retry?: () => void; resendHref?: string };
   progress?: SubmitProgressState;
   submitting: boolean;
   onSubmit: (values: AscentFormValues) => void;
   cancelHref: string;
+  companionSlots?: number;
+  ownerId?: string;
 }
 
 export const emptyAscentForm = (): AscentFormValues => ({
   ascentDate: todayAsDateOnly(),
   companions: "",
+  taggedCompanions: [],
   routeNotes: "",
   conditions: { snow: null, wind: null, trail: null },
   visibility: "Public",
@@ -69,6 +77,8 @@ export const AscentForm = ({
   submitting,
   onSubmit,
   cancelHref,
+  companionSlots = maxCompanions,
+  ownerId,
 }: AscentFormProps) => {
   const t = useTranslations("ascentForm");
   const [values, setValues] = useState(initial);
@@ -179,6 +189,26 @@ export const AscentForm = ({
           />
         </fieldset>
       ) : null}
+
+      <FormField
+        id="taggedCompanions"
+        label={t("tagged.label")}
+        help={acceptsCompanions(values.visibility) ? t("tagged.help") : t("tagged.privateDisabled")}
+        error={fieldErrors.taggedCompanions}
+      >
+        {({ describedBy, invalid }) => (
+          <CompanionsPicker
+            inputId="taggedCompanions"
+            value={values.taggedCompanions}
+            onChange={(taggedCompanions) => update("taggedCompanions", taggedCompanions)}
+            max={companionSlots}
+            disabled={!acceptsCompanions(values.visibility)}
+            excludedIds={ownerId ? [ownerId] : []}
+            describedBy={describedBy}
+            invalid={invalid}
+          />
+        )}
+      </FormField>
 
       <FormField
         id="companions"

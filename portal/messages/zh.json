@@ -308,7 +308,14 @@
       "ascentsHeading": "公开的登顶记录",
       "empty": "这位登山者还没有公开的登顶记录。",
       "ascentsUnavailable": "暂时无法加载登顶记录。",
-      "ascentsHidden": "该主页的登顶记录不可见。"
+      "ascentsHidden": "该主页的登顶记录不可见。",
+      "taggedBy": "由 {name} 记录",
+      "taggedEmpty": "还没有出现在你能看到的登顶记录中。",
+      "tabs": {
+        "label": "个人主页的登顶记录",
+        "ascents": "登顶记录",
+        "tagged": "被标记的登顶"
+      }
     },
     "header": {
       "avatarAlt": "{name} 的头像",
@@ -345,7 +352,7 @@
     },
     "notes": {
       "routeHeading": "路线笔记",
-      "companionsHeading": "同行者"
+      "companionsHeading": "其他同行者"
     },
     "mine": {
       "title": "我的登顶记录",
@@ -399,6 +406,14 @@
       "confirmBody": "{count, plural, =0 {该登顶记录将被删除。} other {该登顶记录及其 # 张照片将被删除。}} 此操作无法撤销。",
       "deleted": "登顶记录已删除。",
       "saved": "登顶记录已更新。"
+    },
+    "companions": {
+      "heading": "同行",
+      "summary": "{others, plural, =0 {与 {first} 同行} other {与 {first} 及另外 # 人同行}}",
+      "removeMe": "将我从这次登顶中移除",
+      "confirmTitle": "要将自己从这次登顶中移除吗？",
+      "confirmBody": "你将不再出现在其中。记录者不会收到通知，并且可以再次标记你。",
+      "removed": "你已不再出现在这次登顶中。"
     }
   },
   "collections": {
@@ -680,7 +695,10 @@
       "PhotoUploadFailed": "图片保存失败，请重试。",
       "PeakCatalogUnavailable": "山峰目录无响应，请稍后再试。",
       "ProfileDirectoryUnavailable": "个人资料服务无响应，请稍后再试。",
-      "SummaryTooManyIds": "一次最多只能请求 100 条登顶记录。"
+      "SummaryTooManyIds": "一次最多只能请求 100 条登顶记录。",
+      "TooManyCompanions": "最多可以标记 10 位同行者。",
+      "CompanionsRequirePublicAudience": "私密登顶记录不能标记同行者。",
+      "RelationshipDirectoryUnavailable": "暂时无法核实你的同行者，请稍后再试。"
     },
     "Collection": {
       "NameRequired": "请为收藏输入名称。",
@@ -809,7 +827,7 @@
       "tooMany": "最多只能附加 {max} 张照片。"
     },
     "companions": {
-      "label": "同行者",
+      "label": "其他同行者（无账号）",
       "placeholder": "Ana、Luis…",
       "counter": "{count} / {max} 个字符"
     },
@@ -840,6 +858,19 @@
     "catalogueUnavailable": {
       "title": "山峰目录无响应",
       "retry": "重试"
+    },
+    "tagged": {
+      "label": "Peaker 上的同行者",
+      "help": "按名字或用户名搜索。对方会收到通知，并可随时移除自己。",
+      "privateDisabled": "私密登顶记录不能标记同行者。请更改可见范围后再标记。",
+      "placeholder": "搜索登山者…",
+      "counter": "{count} / {max} 位同行者",
+      "full": "已达到 {max} 位同行者的上限。",
+      "remove": "移除 {name}",
+      "results": "{count, plural, =0 {没有结果} other {# 个结果}}",
+      "empty": "没有与“{query}”匹配的人。",
+      "minLength": "请至少输入 {min} 个字符。",
+      "selectedLabel": "已标记的同行者"
     }
   },
   "settings": {
@@ -1494,7 +1525,8 @@
       "KudoReceived": "{name} 为你登顶 {peak} 的记录点了赞",
       "CommentReceived": "{name} 评论了你登顶 {peak} 的记录",
       "ClubJoinRequested": "{name} 申请加入 {club}",
-      "ClubInvitation": "{name} 邀请你加入 {club}"
+      "ClubInvitation": "{name} 邀请你加入 {club}",
+      "CompanionTagged": "{name} 在登顶 {peak} 的记录中标记了你"
     }
   }
 }

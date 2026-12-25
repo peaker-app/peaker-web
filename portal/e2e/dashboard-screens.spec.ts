@@ -106,7 +106,7 @@ test.describe("SC-13 · registrar cumbre", () => {
 
   test("registrar una cumbre lleva a su detalle", async ({ page }) => {
     await page.goto(`/en/dashboard/ascents/new?peakId=${fixtures.peakId}`);
-    await page.getByLabel("Companions").fill("Ana, Luis");
+    await page.getByLabel("Other companions (no account)").fill("Ana, Luis");
     await page.getByRole("button", { name: "Save ascent" }).click();
 
     await expect(page).toHaveURL(

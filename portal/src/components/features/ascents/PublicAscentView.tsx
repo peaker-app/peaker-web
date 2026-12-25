@@ -10,6 +10,7 @@ import { Breadcrumb } from "@/components/layout/Breadcrumb";
 import type { Locale } from "@/i18n/config";
 import { Link } from "@/i18n/navigation";
 import { CommentThread } from "@/components/features/comments/CommentThread";
+import { CompanionTags } from "@/components/features/companions/CompanionTags";
 import { HiddenContentBanner } from "@/components/features/moderation/HiddenContentBanner";
 import { ReportButton } from "@/components/features/moderation/ReportButton";
 import { KudosButton } from "@/components/features/social/KudosButton";
@@ -21,13 +22,16 @@ import type { AscentResponse } from "@/types/api";
 interface PublicAscentViewProps extends PublicAscentData {
   locale: Locale;
   kudoMode: KudoMode;
+  viewerId?: string;
 }
 
-const AscentNotesColumn = async ({ ascent }: { ascent: AscentResponse }) => {
+const AscentNotesColumn = async ({ ascent, viewerId }: { ascent: AscentResponse; viewerId?: string }) => {
   const notes = await getTranslations("ascents.notes");
 
   return (
     <div className="flex flex-col gap-6">
+      <CompanionTags ascentId={ascent.id} companionIds={ascent.companionIds} viewerId={viewerId} />
+
       {ascent.routeNotes ? (
         <section className="flex flex-col gap-2">
           <h2 className="text-lg leading-relaxed font-semibold text-start">
@@ -53,7 +57,15 @@ const AscentNotesColumn = async ({ ascent }: { ascent: AscentResponse }) => {
   );
 };
 
-export const PublicAscentView = async ({ ascent, author, peak, kudos, locale, kudoMode }: PublicAscentViewProps) => {
+export const PublicAscentView = async ({
+  ascent,
+  author,
+  peak,
+  kudos,
+  locale,
+  kudoMode,
+  viewerId,
+}: PublicAscentViewProps) => {
   const t = await getTranslations("ascents.public");
   const report = await getTranslations("moderation.report");
   const reportable = kudoMode === "member";
@@ -109,7 +121,7 @@ export const PublicAscentView = async ({ ascent, author, peak, kudos, locale, ku
       ) : null}
 
       <div className="grid gap-6 md:grid-cols-2">
-        <AscentNotesColumn ascent={ascent} />
+        <AscentNotesColumn ascent={ascent} viewerId={viewerId} />
         <div className="flex flex-col gap-6">
           <PeakLinkCard peak={peakCardFromAscent(ascent, peak)} />
           <ConditionsSummary conditions={ascent.conditions} />

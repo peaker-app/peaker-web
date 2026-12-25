@@ -1,6 +1,8 @@
 import { buildQuery } from "@/lib/api/client";
 import { endpoints } from "@/lib/api/endpoints";
+import { shownCompanions } from "@/lib/ascents/companions";
 import { cardsPath } from "@/lib/social/profileAccess";
+import { fetchProfileCards } from "@/lib/social/profileCards";
 import type {
   AscentFeedSummaryResponse,
   CursorPage,
@@ -18,6 +20,7 @@ export interface FeedEntry {
   item: FeedItemResponse;
   author: ProfileCardResponse | undefined;
   thumbnailUrl: string | null;
+  companions: ProfileCardResponse[];
 }
 
 export interface FeedPageView {
@@ -53,6 +56,7 @@ export const composeFeedEntries = (
       item,
       author: authors?.get(item.userId),
       thumbnailUrl: visible?.get(item.ascentId)?.thumbnailUrl ?? null,
+      companions: shownCompanions(item.companionIds ?? [], authors),
     }));
 };
 
@@ -66,8 +70,9 @@ export const loadCursorFeedPage = async (fetchJson: JsonFetcher, path: string): 
     return { entries: [], nextCursor: page.nextCursor };
   }
 
+  const people = [...page.items.map((item) => item.userId), ...page.items.flatMap((item) => item.companionIds ?? [])];
   const [cards, summaries] = await Promise.all([
-    settle(fetchJson<ProfileCardResponse[]>(cardsPath(endpoints.profiles.cards, page.items.map((item) => item.userId)))),
+    settle(fetchProfileCards(fetchJson, people)),
     settle(fetchJson<AscentFeedSummaryResponse[]>(cardsPath(endpoints.ascents.summaries, page.items.map((item) => item.ascentId)))),
   ]);
 

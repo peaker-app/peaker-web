@@ -80,6 +80,7 @@ const feedItem = (ascentId: string, userId: string): FeedItemResponse => ({
   kudosCount: 2,
   commentCount: 0,
   hasKudoed: false,
+  companionIds: [],
 });
 
 const serve = (routes: [string, unknown][]) =>

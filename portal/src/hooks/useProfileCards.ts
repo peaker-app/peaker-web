@@ -3,19 +3,13 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { shouldRetry } from "@/hooks/usePagedQuery";
 import { apiFetch } from "@/lib/api/client";
-import { endpoints } from "@/lib/api/endpoints";
-import { cardsById, cardsPath } from "@/lib/social/profileAccess";
-import type { ProfileCardResponse } from "@/types/api";
+import { cardsById } from "@/lib/social/profileAccess";
+import { fetchProfileCards } from "@/lib/social/profileCards";
 
 export const useProfileCards = (userIds: readonly string[], { keepPrevious = false } = {}) =>
   useQuery({
     queryKey: ["profiles", "cards", [...userIds].sort()],
-    queryFn: async () =>
-      cardsById(
-        await apiFetch<ProfileCardResponse[]>(
-          cardsPath(endpoints.profiles.cards, userIds),
-        ),
-      ),
+    queryFn: async () => cardsById(await fetchProfileCards(apiFetch, userIds)),
     enabled: userIds.length > 0,
     placeholderData: keepPrevious ? keepPreviousData : undefined,
     retry: shouldRetry,

@@ -35,6 +35,7 @@ describe("toInboxEntries", () => {
       notification("CommentReceived", { peakName: "Aneto", ascentId: "a1" }),
       notification("ClubJoinRequested", { clubName: "Cumbres", clubSlug: "cumbres" }),
       notification("ClubInvitation", { clubName: "Cumbres", clubSlug: "cumbres" }),
+      notification("CompanionTagged", { peakName: "Aneto" }, { subjectId: "a2" }),
     ]);
 
     expect(entries.map((entry) => entry.kind === "social" && entry.type)).toEqual([
@@ -45,8 +46,10 @@ describe("toInboxEntries", () => {
       "CommentReceived",
       "ClubJoinRequested",
       "ClubInvitation",
+      "CompanionTagged",
     ]);
     expect(entries[3]).toMatchObject({ peakName: "Aneto", ascentId: "a1" });
+    expect(entries[7]).toMatchObject({ peakName: "Aneto", ascentId: "a2" });
   });
 
   it("toInboxEntries_dropsUnknownTypesBrokenPayloadsAndMissingActors", () => {
@@ -94,6 +97,7 @@ describe("socialNotificationHref", () => {
     [social({ type: "CommentReceived", ascentId: "a1" }), "ana", "/dashboard/ascents/a1#comments"],
     [social({ type: "ClubJoinRequested", clubSlug: "cumbres" }), "ana", "/dashboard/clubs/cumbres/members"],
     [social({ type: "ClubInvitation", clubSlug: "cumbres" }), "ana", "/dashboard/clubs"],
+    [social({ type: "CompanionTagged", ascentId: "a2" }), "ana", "/ascents/a2"],
   ])("socialNotificationHref_%#", (entry, slug, href) => {
     expect(socialNotificationHref(entry, slug)).toBe(href);
   });
