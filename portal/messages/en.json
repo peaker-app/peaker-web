@@ -885,6 +885,10 @@
       "AlreadyStarted": "The goal can only change before the challenge month starts.",
       "AlreadyJoined": "You've already joined this challenge.",
       "NotFound": "This challenge is no longer available."
+    },
+    "Ranking": {
+      "MetricInvalid": "Choose a valid ranking metric.",
+      "PeriodInvalid": "Choose a valid ranking period."
     }
   },
   "settings": {
@@ -1502,7 +1506,8 @@
       "peaks": "Peaks",
       "members": "Members",
       "activity": "Activity",
-      "challenges": "Challenges"
+      "challenges": "Challenges",
+      "ranking": "Ranking"
     },
     "stats": {
       "peaks": "{count, plural, one {# peak} other {# peaks}}",
@@ -1526,6 +1531,35 @@
     "activity": {
       "empty": "There's no activity you can see",
       "emptyHint": "Members' ascents show up here, each with the visibility its author chose."
+    },
+    "ranking": {
+      "caption": "Club members ranked by {metric}",
+      "metricLabel": "Metric",
+      "periodLabel": "Period",
+      "metrics": {
+        "DistinctPeaks": "Distinct peaks",
+        "Ascents": "Ascents",
+        "AltitudeMeters": "Accumulated metres"
+      },
+      "periods": {
+        "Year": "This year",
+        "AllTime": "All time"
+      },
+      "position": "Position",
+      "climber": "Climber",
+      "onlyPublic": "Only public ascents of current members count. Accumulated metres add up the summit altitude of each ascent.",
+      "empty": "Nobody has scored in this period yet",
+      "me": {
+        "ranked": "You are in position {position} with {value}.",
+        "unranked": "You have not scored in this period yet.",
+        "hidden": "You do not appear in this ranking. Your figure: {value}."
+      },
+      "toggle": {
+        "label": "Appear in the ranking",
+        "help": "If you turn it off, you disappear from this club's ranking, but your ascents still count towards its peaks.",
+        "enabled": "You appear in the ranking again",
+        "disabled": "You no longer appear in the ranking"
+      }
     }
   },
   "notifications": {

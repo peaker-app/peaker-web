@@ -7,6 +7,7 @@ import type { ClubDetailResponse } from "@/types/api";
 import { ClubActivity } from "./ClubActivity";
 import { ClubMembersList } from "./ClubMembersList";
 import { ClubPeaksTable } from "./ClubPeaksTable";
+import { ClubRanking } from "./ClubRanking";
 
 export interface ClubTabsProps {
   club: ClubDetailResponse;
@@ -23,6 +24,7 @@ export const ClubTabs = ({ club, viewerId }: ClubTabsProps) => {
         <TabsTrigger value="members">{t("members")}</TabsTrigger>
         <TabsTrigger value="activity">{t("activity")}</TabsTrigger>
         <TabsTrigger value="challenges">{t("challenges")}</TabsTrigger>
+        <TabsTrigger value="ranking">{t("ranking")}</TabsTrigger>
       </TabsList>
       <TabsContent value="peaks">
         <ClubPeaksTable clubId={club.id} />
@@ -35,6 +37,9 @@ export const ClubTabs = ({ club, viewerId }: ClubTabsProps) => {
       </TabsContent>
       <TabsContent value="challenges">
         <ClubChallenges clubId={club.id} canJoin={viewerId !== undefined && club.myStatus === "Active"} />
+      </TabsContent>
+      <TabsContent value="ranking">
+        <ClubRanking clubId={club.id} viewerId={viewerId} />
       </TabsContent>
     </Tabs>
   );

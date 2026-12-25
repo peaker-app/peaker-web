@@ -103,6 +103,8 @@ export const endpoints = {
     clubChallenges: (clubId: string) => `social/clubs/${clubId}/challenges`,
     clubChallengeMembers: (clubId: string, challengeId: string) => `social/clubs/${clubId}/challenges/${challengeId}/members`,
     userBadges: (userId: string) => `social/users/${userId}/badges`,
+    clubRanking: (clubId: string) => `social/clubs/${clubId}/ranking`,
+    myClubRanking: (clubId: string) => `social/clubs/${clubId}/members/me/ranking`,
     adminChallenges: "admin/social/challenges",
     adminChallenge: (challengeId: string) => `admin/social/challenges/${challengeId}`,
   },

@@ -763,6 +763,35 @@ const clubActivity = () => ({
   nextCursor: null,
 });
 
+const rankingMetrics = ["DistinctPeaks", "Ascents", "AltitudeMeters"];
+let rankingVisible = true;
+
+const myRanking = () => (rankingVisible ? { position: null, value: 0, visible: true } : { position: null, value: 0, visible: false });
+
+const clubRanking = (url, request) => {
+  const metric = url.searchParams.get("metric") ?? "DistinctPeaks";
+  const period = url.searchParams.get("period") ?? "Year";
+
+  if (!rankingMetrics.includes(metric)) {
+    return problem(400, "Ranking.MetricInvalid");
+  }
+
+  const unit = (metric === "AltitudeMeters" ? fixtures.peakAltitudeMeters : 1) * (period === "AllTime" ? 2 : 1);
+  const items = [
+    { position: 1, userId: fixtures.followerId, value: 3 * unit },
+    { position: 2, userId: fixtures.privateUserId, value: 2 * unit },
+    { position: 2, userId: null, value: 2 * unit },
+  ];
+
+  return { metric, period, page: paged(items, 20), me: isSignedIn(request) ? myRanking() : null };
+};
+
+const setRankingVisibility = async (url, request) => {
+  rankingVisible = (await readBody(request)).visible;
+
+  return noContent();
+};
+
 const challengeRoutes = [
   ["GET", /^\/api\/social\/challenges$/, challengeList],
   ["POST", /^\/api\/social\/challenges\/[0-9a-f-]{36}\/participants$/, () => ({ status: 201, body: null })],
@@ -777,6 +806,8 @@ const challengeRoutes = [
 ];
 
 const clubRoutes = [
+  ["GET", /^\/api\/social\/clubs\/[0-9a-f-]{36}\/ranking$/, clubRanking],
+  ["PUT", /^\/api\/social\/clubs\/[0-9a-f-]{36}\/members\/me\/ranking$/, setRankingVisibility],
   ["GET", /^\/api\/social\/clubs\/[0-9a-f-]{36}\/peaks$/, clubPeaks],
   ["GET", /^\/api\/social\/clubs\/[0-9a-f-]{36}\/peaks\/[0-9a-f-]{36}\/members$/, clubPeakMembers],
   ["GET", /^\/api\/social\/clubs\/[0-9a-f-]{36}\/activity$/, clubActivity],

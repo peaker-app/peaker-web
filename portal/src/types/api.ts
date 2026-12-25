@@ -601,6 +601,33 @@ export interface ClubChallengeMemberResponse {
   badgeEarnedAtUtc: string | null;
 }
 
+export type RankingMetric = "DistinctPeaks" | "Ascents" | "AltitudeMeters";
+
+export type RankingPeriod = "Year" | "AllTime";
+
+export interface ClubRankingEntryResponse {
+  position: number;
+  userId: string | null;
+  value: number;
+}
+
+export interface MyClubRankingResponse {
+  position: number | null;
+  value: number;
+  visible: boolean;
+}
+
+export interface ClubRankingResponse {
+  metric: RankingMetric;
+  period: RankingPeriod;
+  page: PagedResponse<ClubRankingEntryResponse>;
+  me: MyClubRankingResponse | null;
+}
+
+export interface ClubRankingVisibilityRequest {
+  visible: boolean;
+}
+
 export interface BadgeResponse {
   challenge: ChallengeInfo;
   earnedAtUtc: string;

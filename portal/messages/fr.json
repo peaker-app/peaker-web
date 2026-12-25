@@ -801,6 +801,10 @@
       "AlreadyStarted": "L'objectif ne se modifie qu'avant le début du mois du défi.",
       "AlreadyJoined": "Vous participez déjà à ce défi.",
       "NotFound": "Ce défi n'est plus disponible."
+    },
+    "Ranking": {
+      "MetricInvalid": "Choisissez une mesure de classement valide.",
+      "PeriodInvalid": "Choisissez une période de classement valide."
     }
   },
   "ascentForm": {
@@ -1502,7 +1506,8 @@
       "peaks": "Sommets",
       "members": "Membres",
       "activity": "Activité",
-      "challenges": "Défis"
+      "challenges": "Défis",
+      "ranking": "Classement"
     },
     "stats": {
       "peaks": "{count, plural, one {# sommet} other {# sommets}}",
@@ -1526,6 +1531,35 @@
     "activity": {
       "empty": "Aucune activité que vous puissiez voir",
       "emptyHint": "Les ascensions des membres apparaissent ici, chacune avec la visibilité choisie par son auteur."
+    },
+    "ranking": {
+      "caption": "Classement des membres du club par {metric}",
+      "metricLabel": "Mesure",
+      "periodLabel": "Période",
+      "metrics": {
+        "DistinctPeaks": "Sommets distincts",
+        "Ascents": "Ascensions",
+        "AltitudeMeters": "Mètres cumulés"
+      },
+      "periods": {
+        "Year": "Cette année",
+        "AllTime": "Depuis toujours"
+      },
+      "position": "Rang",
+      "climber": "Alpiniste",
+      "onlyPublic": "Seules comptent les ascensions publiques des membres actuels. Les mètres cumulés additionnent l'altitude du sommet de chaque ascension.",
+      "empty": "Personne n'a encore de points sur cette période",
+      "me": {
+        "ranked": "Vous êtes au rang {position} avec {value}.",
+        "unranked": "Vous n'avez pas encore de points sur cette période.",
+        "hidden": "Vous n'apparaissez pas dans ce classement. Votre chiffre : {value}."
+      },
+      "toggle": {
+        "label": "Apparaître dans le classement",
+        "help": "Si vous le désactivez, vous disparaissez du classement de ce club, mais vos ascensions comptent toujours pour ses sommets.",
+        "enabled": "Vous apparaissez de nouveau dans le classement",
+        "disabled": "Vous n'apparaissez plus dans le classement"
+      }
     }
   },
   "notifications": {

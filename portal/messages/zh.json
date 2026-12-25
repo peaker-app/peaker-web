@@ -801,6 +801,10 @@
       "AlreadyStarted": "只能在挑战月份开始前修改目标。",
       "AlreadyJoined": "你已经参加了这个挑战。",
       "NotFound": "该挑战已不可用。"
+    },
+    "Ranking": {
+      "MetricInvalid": "请选择有效的排行指标。",
+      "PeriodInvalid": "请选择有效的排行时段。"
     }
   },
   "ascentForm": {
@@ -1502,7 +1506,8 @@
       "peaks": "山峰",
       "members": "成员",
       "activity": "动态",
-      "challenges": "挑战"
+      "challenges": "挑战",
+      "ranking": "排行榜"
     },
     "stats": {
       "peaks": "{count, plural, other {# 座山峰}}",
@@ -1526,6 +1531,35 @@
     "activity": {
       "empty": "没有你能看到的动态",
       "emptyHint": "这里会显示成员的登顶记录，每条都按作者设定的可见性展示。"
+    },
+    "ranking": {
+      "caption": "俱乐部成员按{metric}排行",
+      "metricLabel": "指标",
+      "periodLabel": "时段",
+      "metrics": {
+        "DistinctPeaks": "不同山峰",
+        "Ascents": "登顶次数",
+        "AltitudeMeters": "累计米数"
+      },
+      "periods": {
+        "Year": "今年",
+        "AllTime": "历来"
+      },
+      "position": "名次",
+      "climber": "登山者",
+      "onlyPublic": "只计算现有成员的公开登顶。累计米数是每次登顶的峰顶海拔之和。",
+      "empty": "这一时段还没有人上榜",
+      "me": {
+        "ranked": "你排在第 {position} 名，成绩 {value}。",
+        "unranked": "你在这一时段还没有成绩。",
+        "hidden": "你没有出现在此排行榜中。你的成绩：{value}。"
+      },
+      "toggle": {
+        "label": "出现在排行榜中",
+        "help": "关闭后，你会从这个俱乐部的排行榜中消失，但你的登顶仍计入它的山峰。",
+        "enabled": "你重新出现在排行榜中",
+        "disabled": "你不再出现在排行榜中"
+      }
     }
   },
   "notifications": {
