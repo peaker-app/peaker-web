@@ -801,6 +801,10 @@
       "AlreadyStarted": "El objetivo solo se cambia antes de que empiece el mes del reto.",
       "AlreadyJoined": "Ya estás apuntado a este reto.",
       "NotFound": "Este reto ya no está disponible."
+    },
+    "Ranking": {
+      "MetricInvalid": "Elige una métrica del ranking válida.",
+      "PeriodInvalid": "Elige un periodo del ranking válido."
     }
   },
   "ascentForm": {
@@ -1502,7 +1506,8 @@
       "peaks": "Picos",
       "members": "Miembros",
       "activity": "Actividad",
-      "challenges": "Retos"
+      "challenges": "Retos",
+      "ranking": "Ranking"
     },
     "stats": {
       "peaks": "{count, plural, one {# pico} other {# picos}}",
@@ -1526,6 +1531,35 @@
     "activity": {
       "empty": "No hay actividad que puedas ver",
       "emptyHint": "Aquí aparecen las ascensiones de los miembros, cada una con la visibilidad que le dio su autor."
+    },
+    "ranking": {
+      "caption": "Ranking de los miembros del club por {metric}",
+      "metricLabel": "Métrica",
+      "periodLabel": "Periodo",
+      "metrics": {
+        "DistinctPeaks": "Picos distintos",
+        "Ascents": "Ascensiones",
+        "AltitudeMeters": "Metros acumulados"
+      },
+      "periods": {
+        "Year": "Este año",
+        "AllTime": "Histórico"
+      },
+      "position": "Puesto",
+      "climber": "Montañero",
+      "onlyPublic": "Cuentan las ascensiones públicas de los miembros actuales. Los metros acumulados suman la altitud de la cima de cada ascensión.",
+      "empty": "Todavía nadie suma en este periodo",
+      "me": {
+        "ranked": "Vas en el puesto {position} con {value}.",
+        "unranked": "Todavía no sumas en este periodo.",
+        "hidden": "No apareces en este ranking. Tu cifra: {value}."
+      },
+      "toggle": {
+        "label": "Aparecer en el ranking",
+        "help": "Si lo apagas, desapareces del ranking de este club, pero tus ascensiones siguen contando en sus picos.",
+        "enabled": "Vuelves a aparecer en el ranking",
+        "disabled": "Ya no apareces en el ranking"
+      }
     }
   },
   "notifications": {
