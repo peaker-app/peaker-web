@@ -308,7 +308,14 @@
       "ascentsHeading": "Public ascents",
       "empty": "This climber has no public ascents yet.",
       "ascentsUnavailable": "We couldn't load the ascents right now.",
-      "ascentsHidden": "This profile's ascents aren't visible."
+      "ascentsHidden": "This profile's ascents aren't visible.",
+      "taggedBy": "Logged by {name}",
+      "taggedEmpty": "Not tagged in any ascent you can see yet.",
+      "tabs": {
+        "label": "Profile ascents",
+        "ascents": "Ascents",
+        "tagged": "Tagged in"
+      }
     },
     "header": {
       "avatarAlt": "{name}'s avatar",
@@ -398,7 +405,15 @@
     },
     "notes": {
       "routeHeading": "Route notes",
-      "companionsHeading": "Companions"
+      "companionsHeading": "Other companions"
+    },
+    "companions": {
+      "heading": "With",
+      "summary": "{others, plural, =0 {with {first}} one {with {first} and # more} other {with {first} and # more}}",
+      "removeMe": "Remove me from this ascent",
+      "confirmTitle": "Remove yourself from this ascent?",
+      "confirmBody": "You'll no longer appear in it. Whoever logged it won't be notified and can tag you again.",
+      "removed": "You no longer appear in this ascent."
     }
   },
   "collections": {
@@ -621,7 +636,7 @@
       "tooMany": "You can only attach {max} photos."
     },
     "companions": {
-      "label": "Companions",
+      "label": "Other companions (no account)",
       "placeholder": "Ana, Luis…",
       "counter": "{count} of {max} characters"
     },
@@ -652,6 +667,19 @@
     "catalogueUnavailable": {
       "title": "The peak catalogue isn't responding",
       "retry": "Try again"
+    },
+    "tagged": {
+      "label": "Companions on Peaker",
+      "help": "Search by name or username. They'll get a notice and can remove themselves at any time.",
+      "privateDisabled": "Private ascents can't have tags. Change the visibility to tag your companions.",
+      "placeholder": "Search climbers…",
+      "counter": "{count} of {max} companions",
+      "full": "You've reached the maximum of {max} companions.",
+      "remove": "Remove {name}",
+      "results": "{count, plural, =0 {No results} one {# result} other {# results}}",
+      "empty": "No one matches “{query}”.",
+      "minLength": "Type at least {min} characters.",
+      "selectedLabel": "Tagged companions"
     }
   },
   "errors": {
@@ -751,7 +779,10 @@
       "PhotoUploadFailed": "We couldn't save the image. Try again.",
       "PeakCatalogUnavailable": "The peak catalogue isn't responding. Try again in a moment.",
       "ProfileDirectoryUnavailable": "The profile service isn't responding. Try again in a moment.",
-      "SummaryTooManyIds": "You can request at most 100 ascents at once."
+      "SummaryTooManyIds": "You can request at most 100 ascents at once.",
+      "TooManyCompanions": "You can tag at most 10 companions.",
+      "CompanionsRequirePublicAudience": "Private ascents can't have tags.",
+      "RelationshipDirectoryUnavailable": "We couldn't check your companions right now. Try again in a moment."
     },
     "Collection": {
       "NameRequired": "Enter a name for the collection.",
@@ -1494,7 +1525,8 @@
       "KudoReceived": "{name} gave kudos to your ascent of {peak}",
       "CommentReceived": "{name} commented on your ascent of {peak}",
       "ClubJoinRequested": "{name} wants to join {club}",
-      "ClubInvitation": "{name} invited you to join {club}"
+      "ClubInvitation": "{name} invited you to join {club}",
+      "CompanionTagged": "{name} tagged you in their ascent of {peak}"
     }
   }
 }

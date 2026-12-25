@@ -308,7 +308,14 @@
       "ascentsHeading": "الصعودات العامة",
       "empty": "ليس لدى هذا المتسلق صعودات عامة بعد.",
       "ascentsUnavailable": "تعذّر تحميل الصعودات في الوقت الحالي.",
-      "ascentsHidden": "صعودات هذا الملف غير ظاهرة."
+      "ascentsHidden": "صعودات هذا الملف غير ظاهرة.",
+      "taggedBy": "سجّله {name}",
+      "taggedEmpty": "لا يظهر بعد في أي صعود يمكنك رؤيته.",
+      "tabs": {
+        "label": "صعودات الملف الشخصي",
+        "ascents": "الصعودات",
+        "tagged": "مُشار إليه فيها"
+      }
     },
     "header": {
       "avatarAlt": "الصورة الرمزية لـ {name}",
@@ -345,7 +352,7 @@
     },
     "notes": {
       "routeHeading": "ملاحظات المسار",
-      "companionsHeading": "المرافقون"
+      "companionsHeading": "مرافقون آخرون"
     },
     "mine": {
       "title": "صعوداتي",
@@ -399,6 +406,14 @@
       "confirmBody": "{count, plural, zero {سيُحذف الصعود.} one {سيُحذف الصعود وصورته الواحدة.} two {سيُحذف الصعود وصورتاه.} few {سيُحذف الصعود و# صور له.} many {سيُحذف الصعود و# صورة له.} other {سيُحذف الصعود و# صورة له.}} لا يمكن التراجع عن هذا.",
       "deleted": "تم حذف الصعود.",
       "saved": "تم تحديث الصعود."
+    },
+    "companions": {
+      "heading": "مع",
+      "summary": "{others, plural, =0 {مع {first}} one {مع {first} وشخص آخر} two {مع {first} وشخصين آخرين} few {مع {first} و# آخرين} many {مع {first} و# آخرين} other {مع {first} و# آخرين}}",
+      "removeMe": "أزلني من هذا الصعود",
+      "confirmTitle": "هل تريد إزالة نفسك من هذا الصعود؟",
+      "confirmBody": "لن تظهر فيه بعد الآن. لن يصل أي إشعار إلى من سجّله، ويمكنه الإشارة إليك مجددًا.",
+      "removed": "لم تعد تظهر في هذا الصعود."
     }
   },
   "collections": {
@@ -680,7 +695,10 @@
       "PhotoUploadFailed": "تعذّر حفظ الصورة. أعد المحاولة.",
       "PeakCatalogUnavailable": "دليل القمم لا يستجيب. أعد المحاولة بعد لحظات.",
       "ProfileDirectoryUnavailable": "خدمة الملفات الشخصية لا تستجيب. أعد المحاولة بعد لحظات.",
-      "SummaryTooManyIds": "يمكنك طلب 100 عملية صعود كحد أقصى في المرة الواحدة."
+      "SummaryTooManyIds": "يمكنك طلب 100 عملية صعود كحد أقصى في المرة الواحدة.",
+      "TooManyCompanions": "يمكنك الإشارة إلى 10 مرافقين على الأكثر.",
+      "CompanionsRequirePublicAudience": "لا تقبل الصعودات الخاصة الإشارات.",
+      "RelationshipDirectoryUnavailable": "تعذّر التحقق من مرافقيك الآن. أعد المحاولة بعد لحظات."
     },
     "Collection": {
       "NameRequired": "اكتب اسمًا للمجموعة.",
@@ -809,7 +827,7 @@
       "tooMany": "يمكنك إرفاق {max} صور فقط."
     },
     "companions": {
-      "label": "المرافقون",
+      "label": "مرافقون آخرون (بلا حساب)",
       "placeholder": "Ana، Luis…",
       "counter": "{count} من {max} حرفًا"
     },
@@ -840,6 +858,19 @@
     "catalogueUnavailable": {
       "title": "دليل القمم لا يستجيب",
       "retry": "إعادة المحاولة"
+    },
+    "tagged": {
+      "label": "مرافقون على Peaker",
+      "help": "ابحث بالاسم أو باسم المستخدم. سيصلهم إشعار ويمكنهم إزالة أنفسهم متى شاؤوا.",
+      "privateDisabled": "لا تقبل الصعودات الخاصة الإشارات. غيّر مستوى الظهور للإشارة إلى مرافقيك.",
+      "placeholder": "ابحث عن متسلقين…",
+      "counter": "{count} من {max} مرافقين",
+      "full": "بلغت الحد الأقصى وهو {max} مرافقين.",
+      "remove": "إزالة {name}",
+      "results": "{count, plural, =0 {لا نتائج} one {نتيجة واحدة} two {نتيجتان} few {# نتائج} many {# نتيجة} other {# نتيجة}}",
+      "empty": "لا أحد يطابق «{query}».",
+      "minLength": "اكتب {min} أحرف على الأقل.",
+      "selectedLabel": "المرافقون المشار إليهم"
     }
   },
   "settings": {
@@ -1494,7 +1525,8 @@
       "KudoReceived": "أعجب {name} بصعودك إلى {peak}",
       "CommentReceived": "علّق {name} على صعودك إلى {peak}",
       "ClubJoinRequested": "يريد {name} الانضمام إلى {club}",
-      "ClubInvitation": "دعاك {name} إلى الانضمام إلى {club}"
+      "ClubInvitation": "دعاك {name} إلى الانضمام إلى {club}",
+      "CompanionTagged": "أشار إليك {name} في صعوده إلى {peak}"
     }
   }
 }

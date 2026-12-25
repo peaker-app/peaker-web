@@ -131,6 +131,7 @@ export interface FeedItemResponse {
   kudosCount: number;
   commentCount: number;
   hasKudoed: boolean;
+  companionIds: string[];
 }
 
 export interface AscentFeedSummaryResponse {
@@ -261,6 +262,7 @@ export interface AscentResponse {
   visibility: AscentVisibility;
   photos: AscentPhotoResponse[];
   moderationStatus?: ModerationStatus;
+  companionIds: string[];
 }
 
 export interface MostClimbedPeakResponse {
@@ -279,6 +281,7 @@ export interface AscentSummaryResponse {
   visibility: AscentVisibility;
   thumbnailUrl: string | null;
   moderationStatus?: ModerationStatus;
+  companionIds: string[];
 }
 
 export interface RegisterRequest {
@@ -324,6 +327,7 @@ export interface RegisterAscentRequest {
   wind: WindCondition | null;
   trail: TrailCondition | null;
   visibility: AscentVisibility | null;
+  companionIds?: string[];
 }
 
 export type UpdateAscentRequest = Omit<RegisterAscentRequest, "peakId">;

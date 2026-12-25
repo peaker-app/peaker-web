@@ -188,7 +188,7 @@ describe("RegisterAscentForm", () => {
     );
     render(<RegisterAscentForm preselectedPeak={peak} />, { wrapper: Wrapper });
 
-    await userEvent.type(screen.getByLabelText("Companions"), "Ana");
+    await userEvent.type(screen.getByLabelText("Other companions (no account)"), "Ana");
     await save();
 
     await waitFor(() =>
@@ -196,7 +196,7 @@ describe("RegisterAscentForm", () => {
         screen.getByText("Confirm your email before logging an ascent"),
       ).toBeInTheDocument(),
     );
-    expect(screen.getByLabelText("Companions")).toHaveValue("Ana");
+    expect(screen.getByLabelText("Other companions (no account)")).toHaveValue("Ana");
     expect(
       screen.getByRole("link", { name: "Send me the link again" }),
     ).toBeInTheDocument();
@@ -257,5 +257,48 @@ describe("RegisterAscentForm", () => {
         screen.getByText("The ascent date can't be in the future."),
       ).toBeInTheDocument(),
     );
+  });
+
+  it("registerAscent_withoutTags_sendsAnEmptyCompanionList", async () => {
+    submitAscent.mockResolvedValue({ ascentId: "ascent-1", failedPhotos: 0 });
+    render(<RegisterAscentForm preselectedPeak={peak} />, { wrapper: Wrapper });
+
+    await save();
+
+    await waitFor(() => expect(submitAscent).toHaveBeenCalled());
+    const [call] = submitAscent.mock.calls as [[{ request: Record<string, unknown> }]];
+    expect(call[0].request.companionIds).toEqual([]);
+  });
+
+  it("registerAscent_privateVisibility_disablesTaggingAndExplainsWhy", async () => {
+    render(<RegisterAscentForm preselectedPeak={peak} />, { wrapper: Wrapper });
+
+    await userEvent.click(screen.getByRole("radio", { name: /^Private/ }));
+
+    expect(screen.getByLabelText("Companions on Peaker")).toBeDisabled();
+    expect(
+      screen.getByText("Private ascents can't have tags. Change the visibility to tag your companions."),
+    ).toBeInTheDocument();
+  });
+
+  it("registerAscent_tooManyCompanions_isShownOnTheTaggingField", async () => {
+    submitAscent.mockRejectedValue(new ApiError({ status: 400, title: "Ascent.TooManyCompanions" }));
+    render(<RegisterAscentForm preselectedPeak={peak} />, { wrapper: Wrapper });
+
+    await save();
+
+    expect(await screen.findByText("You can tag at most 10 companions.")).toBeInTheDocument();
+  });
+
+  it("registerAscent_relationshipsUnavailable_offersToRetry", async () => {
+    submitAscent.mockRejectedValue(new ApiError({ status: 503, title: "Ascent.RelationshipDirectoryUnavailable" }));
+    render(<RegisterAscentForm preselectedPeak={peak} />, { wrapper: Wrapper });
+
+    await save();
+
+    expect(
+      await screen.findByText("We couldn't check your companions right now. Try again in a moment."),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Try again" })).toBeInTheDocument();
   });
 });

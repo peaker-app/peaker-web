@@ -33,6 +33,7 @@ const ascent: AscentResponse = {
   routeNotes: null,
   conditions: { snow: null, wind: null, trail: null },
   photos: [],
+  companionIds: [],
 };
 
 const author: PublicProfileResponse = {

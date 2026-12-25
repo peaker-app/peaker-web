@@ -7,7 +7,8 @@ import { ApiError } from "@/lib/api/client";
 import { endpoints } from "@/lib/api/endpoints";
 import { serverFetch } from "@/lib/api/server";
 import { noIndex } from "@/lib/seo";
-import type { AscentResponse } from "@/types/api";
+import { cardsPath } from "@/lib/social/profileAccess";
+import type { AscentResponse, ProfileCardResponse } from "@/types/api";
 
 interface EditAscentPageProps {
   params: Promise<{ locale: string; id: string }>;
@@ -24,6 +25,20 @@ const loadAscent = async (id: string): Promise<AscentResponse | undefined> => {
     }
 
     throw error;
+  }
+};
+
+const loadCompanionCards = async (ids: readonly string[]): Promise<ProfileCardResponse[] | undefined> => {
+  if (ids.length === 0) {
+    return [];
+  }
+
+  try {
+    return await serverFetch<ProfileCardResponse[]>(cardsPath(endpoints.profiles.cards, ids), {
+      authenticated: true,
+    });
+  } catch {
+    return undefined;
   }
 };
 
@@ -46,6 +61,7 @@ export default async function EditAscentPage({ params }: EditAscentPageProps) {
     notFound();
   }
 
+  const companionCards = await loadCompanionCards(ascent.companionIds);
   const t = await getTranslations("ascentForm");
   const nav = await getTranslations("nav");
 
@@ -61,7 +77,7 @@ export default async function EditAscentPage({ params }: EditAscentPageProps) {
       <h1 className="text-3xl leading-relaxed font-semibold text-start">
         {t("editTitle")}
       </h1>
-      <EditAscentForm ascent={ascent} />
+      <EditAscentForm ascent={ascent} companionCards={companionCards} />
     </div>
   );
 }

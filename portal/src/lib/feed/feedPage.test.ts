@@ -19,6 +19,7 @@ const item = (ascentId: string, userId = "u1"): FeedItemResponse => ({
   kudosCount: 0,
   commentCount: 0,
   hasKudoed: false,
+  companionIds: [],
 });
 
 const summary = (id: string, thumbnailUrl: string | null = null): AscentFeedSummaryResponse => ({
@@ -91,6 +92,25 @@ describe("feedPage", () => {
     expect(view.entries).toHaveLength(1);
     expect(fetchJson).toHaveBeenCalledWith("profiles/cards?ids=u1");
     expect(fetchJson).toHaveBeenCalledWith("ascents/summaries?ids=a1");
+  });
+
+  it("loadFeedPage_asksForTheCompanionsWithTheAuthorsAndShowsTheOnesWithACard", async () => {
+    const page: CursorPage<FeedItemResponse> = {
+      items: [{ ...item("a1"), companionIds: ["u2", "hidden"] }],
+      nextCursor: null,
+    };
+    const luis: ProfileCardResponse = { ...card, userId: "u2", displayName: "Luis", slug: "luis" };
+    const fetchJson = fetcherFor({
+      "social/feed": page,
+      "profiles/cards": [card, luis],
+      "ascents/summaries": [summary("a1")],
+    });
+
+    const view = await loadFeedPage(fetchJson as JsonFetcher);
+
+    expect(fetchJson).toHaveBeenCalledWith("profiles/cards?ids=u1&ids=u2&ids=hidden");
+    expect(view.entries[0]?.author?.userId).toBe("u1");
+    expect(view.entries[0]?.companions.map((companion) => companion.userId)).toEqual(["u2"]);
   });
 
   it("loadFeedPage_failingLookups_neverBreakTheFeed", async () => {

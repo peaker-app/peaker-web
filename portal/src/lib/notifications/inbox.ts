@@ -12,7 +12,8 @@ export type SocialNotificationType =
   | "KudoReceived"
   | "CommentReceived"
   | "ClubJoinRequested"
-  | "ClubInvitation";
+  | "ClubInvitation"
+  | "CompanionTagged";
 
 export interface SocialNotification {
   kind: "social";
@@ -50,7 +51,7 @@ const socialFields = (notification: NotificationResponse): Partial<SocialNotific
     return {};
   }
 
-  if (type === "KudoReceived") {
+  if (type === "KudoReceived" || type === "CompanionTagged") {
     return text(payload, "peakName") ? { peakName: text(payload, "peakName"), ascentId: notification.subjectId } : undefined;
   }
 
@@ -97,6 +98,8 @@ export const socialNotificationHref = (entry: SocialNotification, actorSlug: str
       return actorSlug ? `/climbers/${actorSlug}` : undefined;
     case "KudoReceived":
       return `/dashboard/ascents/${entry.ascentId}`;
+    case "CompanionTagged":
+      return `/ascents/${entry.ascentId}`;
     case "CommentReceived":
       return `/dashboard/ascents/${entry.ascentId}#comments`;
     case "ClubJoinRequested":

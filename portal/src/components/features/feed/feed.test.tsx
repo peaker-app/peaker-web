@@ -52,6 +52,7 @@ const item = (ascentId: string, overrides: Partial<FeedItemResponse> = {}): Feed
   kudosCount: 0,
   commentCount: 0,
   hasKudoed: false,
+  companionIds: [],
   ...overrides,
 });
 
@@ -59,6 +60,7 @@ const entry = (ascentId: string, overrides: Partial<FeedItemResponse> = {}): Fee
   item: item(ascentId, overrides),
   author: { userId: "u1", displayName: "Ana Peña", slug: "ana", avatarUrl: null, visibility: "Public" },
   thumbnailUrl: null,
+  companions: [],
 });
 
 const Wrapper = ({ children }: { children: ReactNode }) => (

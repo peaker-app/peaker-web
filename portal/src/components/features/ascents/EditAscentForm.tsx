@@ -10,7 +10,14 @@ import { useRouter } from "@/i18n/navigation";
 import { ApiError, apiFetch } from "@/lib/api/client";
 import { endpoints } from "@/lib/api/endpoints";
 import { hasCode } from "@/lib/api/problem";
-import type { AscentResponse } from "@/types/api";
+import {
+  companionIdsToSend,
+  maxCompanions,
+  sameCompanions,
+  shownCompanions,
+} from "@/lib/ascents/companions";
+import { cardsById } from "@/lib/social/profileAccess";
+import type { AscentResponse, ProfileCardResponse } from "@/types/api";
 import {
   AscentForm,
   type AscentFormProps,
@@ -23,10 +30,26 @@ const fieldOf: [string, keyof FieldErrors][] = [
   ["Ascent.DateInFuture", "ascentDate"],
   ["Ascent.DateTooOld", "ascentDate"],
   ["Ascent.CompanionsTooLong", "companions"],
+  ["Ascent.TooManyCompanions", "taggedCompanions"],
+  ["Ascent.CompanionsRequirePublicAudience", "taggedCompanions"],
   ["Ascent.RouteNotesTooLong", "routeNotes"],
 ];
 
-export const EditAscentForm = ({ ascent }: { ascent: AscentResponse }) => {
+const companionsOf = (ascent: AscentResponse, cards: readonly ProfileCardResponse[] | undefined) => {
+  const shown = shownCompanions(ascent.companionIds, cardsById(cards ?? []));
+
+  return {
+    shown,
+    kept: ascent.companionIds.filter((id) => !shown.some((card) => card.userId === id)),
+  };
+};
+
+export interface EditAscentFormProps {
+  ascent: AscentResponse;
+  companionCards?: readonly ProfileCardResponse[];
+}
+
+export const EditAscentForm = ({ ascent, companionCards }: EditAscentFormProps) => {
   const t = useTranslations("ascents.danger");
   const errors = useTranslations("errors");
   const router = useRouter();
@@ -36,6 +59,7 @@ export const EditAscentForm = ({ ascent }: { ascent: AscentResponse }) => {
     useState<AscentFormProps["formError"]>(undefined);
   const [submitting, setSubmitting] = useState(false);
   const [confirming, setConfirming] = useState(false);
+  const companions = companionsOf(ascent, companionCards);
 
   const initial: AscentFormValues = {
     peak: {
@@ -45,6 +69,7 @@ export const EditAscentForm = ({ ascent }: { ascent: AscentResponse }) => {
     },
     ascentDate: ascent.ascentDate,
     companions: ascent.companions ?? "",
+    taggedCompanions: companions.shown,
     routeNotes: ascent.routeNotes ?? "",
     conditions: ascent.conditions,
     visibility: ascent.visibility,
@@ -57,6 +82,11 @@ export const EditAscentForm = ({ ascent }: { ascent: AscentResponse }) => {
       return;
     }
 
+    if (hasCode(error.problem, "Ascent.RelationshipDirectoryUnavailable")) {
+      setFormError({ title: errors("Ascent.RelationshipDirectoryUnavailable"), body: "" });
+      return;
+    }
+
     const match = fieldOf.find(([code]) => hasCode(error.problem, code));
 
     if (match) {
@@ -65,6 +95,12 @@ export const EditAscentForm = ({ ascent }: { ascent: AscentResponse }) => {
     }
 
     setFormError({ title: errors(`status.${error.problem.status}`), body: "" });
+  };
+
+  const companionIdsChange = (values: AscentFormValues) => {
+    const ids = companionIdsToSend(values.visibility, values.taggedCompanions, companions.kept);
+
+    return sameCompanions(ids, ascent.companionIds) ? {} : { companionIds: ids };
   };
 
   const save = async (values: AscentFormValues) => {
@@ -83,6 +119,7 @@ export const EditAscentForm = ({ ascent }: { ascent: AscentResponse }) => {
           wind: values.conditions.wind,
           trail: values.conditions.trail,
           visibility: values.visibility,
+          ...companionIdsChange(values),
         }),
       });
 
@@ -115,6 +152,8 @@ export const EditAscentForm = ({ ascent }: { ascent: AscentResponse }) => {
         submitting={submitting}
         onSubmit={(values) => void save(values)}
         cancelHref={`/dashboard/ascents/${ascent.id}`}
+        companionSlots={maxCompanions - companions.kept.length}
+        ownerId={ascent.userId}
       />
 
       <section className="flex flex-col gap-3 border-t border-destructive/40 pt-6">

@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { ConditionsSummary } from "@/components/features/ascents/ConditionsSummary";
 import { PhotoManager } from "@/components/features/ascents/PhotoManager";
 import { CommentThread } from "@/components/features/comments/CommentThread";
+import { CompanionTags } from "@/components/features/companions/CompanionTags";
 import { HiddenContentBanner } from "@/components/features/moderation/HiddenContentBanner";
 import { KudosButton } from "@/components/features/social/KudosButton";
 import { VisibilityBadge } from "@/components/features/ascents/VisibilityBadge";
@@ -146,6 +147,8 @@ export default async function AscentDetailPage({
 
       <div className="grid gap-6 md:grid-cols-2">
         <div className="flex flex-col gap-6">
+          <CompanionTags ascentId={ascent.id} companionIds={ascent.companionIds} />
+
           {ascent.routeNotes ? (
             <section className="flex flex-col gap-2">
               <h2 className="text-lg leading-relaxed font-semibold text-start">

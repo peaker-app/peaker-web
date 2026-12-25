@@ -1,6 +1,7 @@
 import { ImageIcon } from "lucide-react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
+import type { ReactNode } from "react";
 import { VisibilityBadge } from "@/components/features/ascents/VisibilityBadge";
 import { HiddenBadge } from "@/components/features/moderation/HiddenBadge";
 import type { Locale } from "@/i18n/config";
@@ -9,11 +10,17 @@ import { formatAltitude, parseDateOnly } from "@/lib/format";
 import { peakThumbnail } from "@/lib/peakImage";
 import type { AscentSummaryResponse } from "@/types/api";
 
+export type AscentCardData = Pick<
+  AscentSummaryResponse,
+  "id" | "peakName" | "peakAltitudeMeters" | "ascentDate" | "visibility" | "thumbnailUrl" | "moderationStatus"
+>;
+
 export interface AscentCardProps {
-  ascent: AscentSummaryResponse;
+  ascent: AscentCardData;
   href: string;
   showVisibility?: boolean;
   peakImageUrl?: string | null;
+  meta?: ReactNode;
 }
 
 const thumbnailSize = 64;
@@ -23,6 +30,7 @@ export const AscentCard = ({
   href,
   showVisibility = false,
   peakImageUrl,
+  meta,
 }: AscentCardProps) => {
   const t = useTranslations("ascents.card");
   const locale = useLocale() as Locale;
@@ -70,6 +78,7 @@ export const AscentCard = ({
           {" · "}
           {readableDate}
         </p>
+        {meta}
       </div>
       {showVisibility && ascent.moderationStatus === "Hidden" ? <HiddenBadge /> : null}
       {showVisibility ? <VisibilityBadge value={ascent.visibility} /> : null}

@@ -67,6 +67,7 @@ const ascent: AscentSummaryResponse = {
   ascentDate: "2026-07-20",
   visibility: "Public",
   thumbnailUrl: null,
+  companionIds: [],
 };
 
 const renderAsync = async (element: Promise<ReactNode>) =>

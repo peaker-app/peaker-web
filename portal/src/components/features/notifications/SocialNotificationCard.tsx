@@ -1,6 +1,15 @@
 "use client";
 
-import { FlagIcon, MailIcon, MessageCircleIcon, ThumbsUpIcon, UserCheckIcon, UserPlusIcon, type LucideIcon } from "lucide-react";
+import {
+  FlagIcon,
+  MailIcon,
+  MessageCircleIcon,
+  TagIcon,
+  ThumbsUpIcon,
+  UserCheckIcon,
+  UserPlusIcon,
+  type LucideIcon,
+} from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { ProfileAvatar } from "@/components/features/profile/ProfileAvatar";
 import { Link } from "@/i18n/navigation";
@@ -16,6 +25,7 @@ const icons: Record<SocialNotificationType, LucideIcon> = {
   CommentReceived: MessageCircleIcon,
   ClubJoinRequested: FlagIcon,
   ClubInvitation: MailIcon,
+  CompanionTagged: TagIcon,
 };
 
 export interface SocialNotificationCardProps {

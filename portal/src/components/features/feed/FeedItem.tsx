@@ -2,6 +2,7 @@ import { ImageIcon, MessageCircleIcon } from "lucide-react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
 import { VisibilityBadge } from "@/components/features/ascents/VisibilityBadge";
+import { CompanionsSummary } from "@/components/features/companions/CompanionsSummary";
 import { ProfileAvatar } from "@/components/features/profile/ProfileAvatar";
 import { KudosButton } from "@/components/features/social/KudosButton";
 import type { Locale } from "@/i18n/config";
@@ -79,6 +80,7 @@ export const FeedItem = ({ entry, kudoMode = "member", signInNext }: FeedItemPro
           {date ? format.dateTime(date, { dateStyle: "long" }) : item.ascentDate}
         </p>
         <AuthorLine entry={entry} name={name} />
+        <CompanionsSummary cards={entry.companions} />
         <div className="flex flex-wrap items-center gap-2">
           <KudosButton
             ascentId={item.ascentId}

@@ -16,6 +16,7 @@ import type {
   PublicProfileResponse,
   RelationshipSummaryResponse,
 } from "@/types/api";
+import { ProfileAscentTabs } from "./ProfileAscentTabs";
 import { ProfileHeader } from "./ProfileHeader";
 import { PublicAscentsList } from "./PublicAscentsList";
 import { StatsGrid } from "./StatsGrid";
@@ -106,9 +107,14 @@ const FullProfileSections = ({
         <h2 className="text-lg leading-relaxed font-semibold text-start">
           {t("ascentsHeading")}
         </h2>
-        <Suspense fallback={<AscentsSkeleton />}>
-          <PublicAscentsList userId={profile.userId} audience={audience} />
-        </Suspense>
+        <ProfileAscentTabs
+          userId={profile.userId}
+          ascents={
+            <Suspense fallback={<AscentsSkeleton />}>
+              <PublicAscentsList userId={profile.userId} audience={audience} />
+            </Suspense>
+          }
+        />
       </section>
     </>
   );

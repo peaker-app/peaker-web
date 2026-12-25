@@ -308,7 +308,14 @@
       "ascentsHeading": "Ascensiones públicas",
       "empty": "Este montañero aún no tiene ascensiones públicas.",
       "ascentsUnavailable": "No hemos podido cargar las ascensiones ahora mismo.",
-      "ascentsHidden": "Las ascensiones de este perfil no están visibles."
+      "ascentsHidden": "Las ascensiones de este perfil no están visibles.",
+      "taggedBy": "Registrada por {name}",
+      "taggedEmpty": "Todavía no aparece en ninguna ascensión que puedas ver.",
+      "tabs": {
+        "label": "Ascensiones del perfil",
+        "ascents": "Ascensiones",
+        "tagged": "En las que sale"
+      }
     },
     "header": {
       "avatarAlt": "Avatar de {name}",
@@ -345,7 +352,7 @@
     },
     "notes": {
       "routeHeading": "Notas de vía",
-      "companionsHeading": "Compañeros"
+      "companionsHeading": "Otros compañeros"
     },
     "mine": {
       "title": "Mis ascensiones",
@@ -399,6 +406,14 @@
       "confirmBody": "{count, plural, =0 {Se borrará la ascensión.} one {Se borrarán la ascensión y su # foto.} other {Se borrarán la ascensión y sus # fotos.}} No se puede deshacer.",
       "deleted": "Ascensión borrada.",
       "saved": "Ascensión actualizada."
+    },
+    "companions": {
+      "heading": "Con",
+      "summary": "{others, plural, =0 {con {first}} one {con {first} y # más} other {con {first} y # más}}",
+      "removeMe": "Quitarme de esta ascensión",
+      "confirmTitle": "¿Quitarte de esta ascensión?",
+      "confirmBody": "Dejarás de aparecer en ella. Quien la registró no recibe ningún aviso y podrá volver a etiquetarte.",
+      "removed": "Ya no apareces en esta ascensión."
     }
   },
   "collections": {
@@ -680,7 +695,10 @@
       "PhotoUploadFailed": "No hemos podido guardar la imagen. Inténtalo de nuevo.",
       "PeakCatalogUnavailable": "El catálogo de picos no responde. Inténtalo en unos instantes.",
       "ProfileDirectoryUnavailable": "El servicio de perfiles no responde. Inténtalo en unos instantes.",
-      "SummaryTooManyIds": "Se pueden pedir como mucho 100 ascensiones a la vez."
+      "SummaryTooManyIds": "Se pueden pedir como mucho 100 ascensiones a la vez.",
+      "TooManyCompanions": "Puedes etiquetar como mucho a 10 compañeros.",
+      "CompanionsRequirePublicAudience": "Las ascensiones privadas no admiten etiquetas.",
+      "RelationshipDirectoryUnavailable": "No hemos podido comprobar a tus compañeros ahora mismo. Inténtalo en unos instantes."
     },
     "Collection": {
       "NameRequired": "Escribe un nombre para la colección.",
@@ -809,7 +827,7 @@
       "tooMany": "Solo puedes adjuntar {max} fotos."
     },
     "companions": {
-      "label": "Compañeros",
+      "label": "Otros compañeros (sin cuenta)",
       "placeholder": "Ana, Luis…",
       "counter": "{count} de {max} caracteres"
     },
@@ -840,6 +858,19 @@
     "catalogueUnavailable": {
       "title": "El catálogo de picos no responde",
       "retry": "Reintentar"
+    },
+    "tagged": {
+      "label": "Compañeros en Peaker",
+      "help": "Busca por nombre o usuario. Recibirán un aviso y podrán quitarse cuando quieran.",
+      "privateDisabled": "Las ascensiones privadas no admiten etiquetas. Cambia la visibilidad para etiquetar a tus compañeros.",
+      "placeholder": "Busca montañeros…",
+      "counter": "{count} de {max} compañeros",
+      "full": "Has llegado al máximo de {max} compañeros.",
+      "remove": "Quitar a {name}",
+      "results": "{count, plural, =0 {Sin resultados} one {# resultado} other {# resultados}}",
+      "empty": "Nadie coincide con «{query}».",
+      "minLength": "Escribe al menos {min} caracteres.",
+      "selectedLabel": "Compañeros etiquetados"
     }
   },
   "settings": {
@@ -1494,7 +1525,8 @@
       "KudoReceived": "{name} ha dado kudos a tu ascensión a {peak}",
       "CommentReceived": "{name} ha comentado tu ascensión a {peak}",
       "ClubJoinRequested": "{name} quiere unirse a {club}",
-      "ClubInvitation": "{name} te ha invitado a unirte a {club}"
+      "ClubInvitation": "{name} te ha invitado a unirte a {club}",
+      "CompanionTagged": "{name} te ha etiquetado en su ascensión a {peak}"
     }
   }
 }

@@ -36,6 +36,7 @@ export default async function ViewerAscentPage({ params }: ViewerAscentPageProps
       {...data}
       locale={locale as Locale}
       kudoMode={kudoModeFor(data.ascent.userId, session?.userId)}
+      viewerId={session?.userId}
     />
   );
 }
