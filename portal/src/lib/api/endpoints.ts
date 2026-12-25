@@ -97,6 +97,14 @@ export const endpoints = {
     unreadNotifications: "social/notifications/unread-count",
     notificationsRead: "social/notifications/read",
     notificationRead: (notificationId: string) => `social/notifications/${notificationId}/read`,
+    challenges: "social/challenges",
+    challengeParticipants: (challengeId: string) => `social/challenges/${challengeId}/participants`,
+    myChallengeParticipation: (challengeId: string) => `social/challenges/${challengeId}/participants/me`,
+    clubChallenges: (clubId: string) => `social/clubs/${clubId}/challenges`,
+    clubChallengeMembers: (clubId: string, challengeId: string) => `social/clubs/${clubId}/challenges/${challengeId}/members`,
+    userBadges: (userId: string) => `social/users/${userId}/badges`,
+    adminChallenges: "admin/social/challenges",
+    adminChallenge: (challengeId: string) => `admin/social/challenges/${challengeId}`,
   },
 } as const;
 
@@ -109,11 +117,16 @@ export const allowedGatewayPrefixes = [
   "social",
 ] as const;
 
+export const allowedAdminPath = ["admin", "social", "challenges"] as const;
+
+const isAllowedAdminPath = (segments: readonly string[]): boolean =>
+  allowedAdminPath.every((segment, index) => segments[index] === segment);
+
 export const isAllowedGatewayPath = (segments: readonly string[]): boolean => {
   const [prefix] = segments;
 
   return (
     prefix !== undefined &&
-    (allowedGatewayPrefixes as readonly string[]).includes(prefix)
+    ((allowedGatewayPrefixes as readonly string[]).includes(prefix) || isAllowedAdminPath(segments))
   );
 };

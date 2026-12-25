@@ -10,6 +10,8 @@ import {
   MountainIcon,
   NewspaperIcon,
   SettingsIcon,
+  ShieldCheckIcon,
+  TrophyIcon,
   UserIcon,
   UserRoundSearchIcon,
   UserXIcon,
@@ -43,13 +45,15 @@ interface SidebarItem {
     | "profile"
     | "publicProfile"
     | "account"
-    | "blocked";
+    | "blocked"
+    | "challenges"
+    | "adminChallenges";
   Icon: ComponentType<{ className?: string }>;
 }
 
 const feedHref = "/dashboard/feed";
 
-const sections = (publicProfileHref?: string): readonly SidebarItem[] => [
+const sections = (publicProfileHref: string | undefined, isAdmin: boolean): readonly SidebarItem[] => [
   { href: feedHref, labelKey: "feed", Icon: NewspaperIcon },
   { href: "/dashboard", labelKey: "dashboard", Icon: ActivityIcon },
   { href: "/dashboard/ascents", labelKey: "myAscents", Icon: MountainIcon },
@@ -60,6 +64,7 @@ const sections = (publicProfileHref?: string): readonly SidebarItem[] => [
   },
   { href: "/dashboard/requests", labelKey: "requests", Icon: InboxIcon },
   { href: "/dashboard/clubs", labelKey: "clubs", Icon: FlagIcon },
+  { href: "/dashboard/challenges", labelKey: "challenges", Icon: TrophyIcon },
   {
     href: "/dashboard/notifications",
     labelKey: "notifications",
@@ -89,6 +94,9 @@ const sections = (publicProfileHref?: string): readonly SidebarItem[] => [
     labelKey: "blocked",
     Icon: UserXIcon,
   },
+  ...(isAdmin
+    ? ([{ href: "/dashboard/admin/challenges", labelKey: "adminChallenges", Icon: ShieldCheckIcon }] as const)
+    : []),
 ];
 
 const isActive = (pathname: string, href: string): boolean => {
@@ -135,7 +143,7 @@ const SectionBadge = ({ labelKey, requests, unread }: { labelKey: string; reques
   ) : null;
 };
 
-export const Sidebar = ({ className }: { className?: string }) => {
+export const Sidebar = ({ className, isAdmin = false }: { className?: string; isAdmin?: boolean }) => {
   const t = useTranslations("nav");
   const pathname = usePathname();
   const publicProfileHref = usePublicProfileHref();
@@ -144,7 +152,7 @@ export const Sidebar = ({ className }: { className?: string }) => {
 
   return (
     <nav aria-label={t("label")} className={cn("flex flex-col gap-1", className)}>
-      {sections(publicProfileHref).map(({ href, labelKey, Icon }) => {
+      {sections(publicProfileHref, isAdmin).map(({ href, labelKey, Icon }) => {
         const active = labelKey !== "publicProfile" && isActive(pathname, href);
 
         return (

@@ -5,6 +5,7 @@ import { CheckCheckIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
+import { BadgeNotificationCard } from "@/components/features/notifications/BadgeNotificationCard";
 import { SocialNotificationCard } from "@/components/features/notifications/SocialNotificationCard";
 import { EmptyState } from "@/components/feedback/EmptyState";
 import { ErrorState } from "@/components/feedback/ErrorState";
@@ -24,7 +25,7 @@ import {
   unreadNotificationsKey,
   type InboxEntry,
 } from "@/lib/notifications/inbox";
-import type { CursorPage, NotificationResponse } from "@/types/api";
+import type { CursorPage, NotificationResponse, ProfileCardResponse } from "@/types/api";
 import { ModerationDecisionCard } from "./ModerationDecisionCard";
 
 const isCursorInvalid = (error: unknown): boolean =>
@@ -115,6 +116,28 @@ const useReading = () => {
   };
 };
 
+const InboxEntryCard = ({
+  entry,
+  actor,
+  contactEmail,
+  onOpen,
+}: {
+  entry: InboxEntry;
+  actor: ProfileCardResponse | undefined;
+  contactEmail: string;
+  onOpen: (entry: InboxEntry) => void;
+}) => {
+  if (entry.kind === "social") {
+    return <SocialNotificationCard entry={entry} actor={actor} onOpen={onOpen} />;
+  }
+
+  return entry.kind === "badge" ? (
+    <BadgeNotificationCard entry={entry} onOpen={onOpen} />
+  ) : (
+    <ModerationDecisionCard entry={entry} contactEmail={contactEmail} unread={isUnread(entry)} onOpen={() => onOpen(entry)} />
+  );
+};
+
 const InboxList = ({ entries, contactEmail, onOpen }: { entries: readonly InboxEntry[]; contactEmail: string; onOpen: (entry: InboxEntry) => void }) => {
   const { data: cards } = useProfileCards(entries.flatMap((entry) => (entry.kind === "social" ? [entry.actorId] : [])));
 
@@ -122,11 +145,7 @@ const InboxList = ({ entries, contactEmail, onOpen }: { entries: readonly InboxE
     <ul className="flex flex-col gap-3">
       {entries.map((entry) => (
         <li key={entry.id}>
-          {entry.kind === "social" ? (
-            <SocialNotificationCard entry={entry} actor={cards?.get(entry.actorId)} onOpen={onOpen} />
-          ) : (
-            <ModerationDecisionCard entry={entry} contactEmail={contactEmail} unread={isUnread(entry)} onOpen={() => onOpen(entry)} />
-          )}
+          <InboxEntryCard entry={entry} actor={entry.kind === "social" ? cards?.get(entry.actorId) : undefined} contactEmail={contactEmail} onOpen={onOpen} />
         </li>
       ))}
     </ul>

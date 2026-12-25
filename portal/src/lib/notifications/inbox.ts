@@ -1,7 +1,7 @@
 import { apiFetch } from "@/lib/api/client";
 import { endpoints } from "@/lib/api/endpoints";
 import { toModerationDecisions, type ModerationDecision } from "@/lib/moderation/notifications";
-import type { NotificationResponse } from "@/types/api";
+import type { ChallengeInfo, ChallengeKind, NotificationResponse } from "@/types/api";
 
 export const unreadNotificationsKey = ["social", "notifications", "unread-count"] as const;
 
@@ -34,7 +34,16 @@ export interface ModerationEntry extends ModerationDecision {
   readAtUtc: string | null;
 }
 
-export type InboxEntry = SocialNotification | ModerationEntry;
+export interface BadgeEntry {
+  kind: "badge";
+  id: string;
+  challengeId: string;
+  challenge: Pick<ChallengeInfo, "kind" | "target" | "minAltitudeMeters" | "year" | "month">;
+  createdAtUtc: string;
+  readAtUtc: string | null;
+}
+
+export type InboxEntry = SocialNotification | ModerationEntry | BadgeEntry;
 
 const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === "object" && value !== null;
 
@@ -83,11 +92,42 @@ const toSocial = (notification: NotificationResponse): SocialNotification[] => {
     : [];
 };
 
+const challengeKinds = new Set<string>(["Ascents", "DistinctPeaks", "PeaksAboveAltitude", "NewPeaks"]);
+
+const integer = (payload: unknown, key: string): number | undefined =>
+  isRecord(payload) && typeof payload[key] === "number" ? payload[key] : undefined;
+
+const badgeChallenge = (payload: unknown): BadgeEntry["challenge"] | undefined => {
+  const kind = text(payload, "kind");
+  const target = integer(payload, "target");
+  const year = integer(payload, "year");
+  const month = integer(payload, "month");
+
+  return kind && challengeKinds.has(kind) && target && year && month
+    ? { kind: kind as ChallengeKind, target, year, month, minAltitudeMeters: integer(payload, "minAltitudeMeters") ?? null }
+    : undefined;
+};
+
+const toBadge = (notification: NotificationResponse): BadgeEntry[] => {
+  const challenge = notification.type === "ChallengeCompleted" ? badgeChallenge(notification.payload) : undefined;
+
+  return challenge
+    ? [{
+        kind: "badge",
+        id: notification.id,
+        challengeId: notification.subjectId,
+        challenge,
+        createdAtUtc: notification.createdAtUtc,
+        readAtUtc: notification.readAtUtc,
+      }]
+    : [];
+};
+
 const toModeration = (notification: NotificationResponse): ModerationEntry[] =>
   toModerationDecisions([notification]).map((decision) => ({ ...decision, kind: "moderation", readAtUtc: notification.readAtUtc }));
 
 export const toInboxEntries = (notifications: readonly NotificationResponse[]): InboxEntry[] =>
-  notifications.flatMap((notification) => [...toModeration(notification), ...toSocial(notification)]);
+  notifications.flatMap((notification) => [...toModeration(notification), ...toSocial(notification), ...toBadge(notification)]);
 
 export const socialNotificationHref = (entry: SocialNotification, actorSlug: string | undefined): string | undefined => {
   switch (entry.type) {

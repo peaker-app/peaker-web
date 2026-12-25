@@ -52,6 +52,34 @@ describe("toInboxEntries", () => {
     expect(entries[7]).toMatchObject({ peakName: "Aneto", ascentId: "a2" });
   });
 
+  it("toInboxEntries_challengeCompleted_becomesABadgeWithoutAnActor", () => {
+    const [entry] = toInboxEntries([
+      notification(
+        "ChallengeCompleted",
+        { kind: "PeaksAboveAltitude", target: 3, minAltitudeMeters: 3000, year: 2027, month: 1 },
+        { actorId: null, subjectType: "Challenge", subjectId: "c1" },
+      ),
+    ]);
+
+    expect(entry).toEqual({
+      kind: "badge",
+      id: "n-ChallengeCompleted",
+      challengeId: "c1",
+      challenge: { kind: "PeaksAboveAltitude", target: 3, minAltitudeMeters: 3000, year: 2027, month: 1 },
+      createdAtUtc: "2026-12-24T10:00:00Z",
+      readAtUtc: null,
+    });
+  });
+
+  it("toInboxEntries_challengeCompletedWithABrokenPayload_isDropped", () => {
+    expect(
+      toInboxEntries([
+        notification("ChallengeCompleted", { kind: "Mountains", target: 3, year: 2027, month: 1 }, { actorId: null }),
+        notification("ChallengeCompleted", { kind: "Ascents", year: 2027, month: 1 }, { actorId: null }),
+      ]),
+    ).toEqual([]);
+  });
+
   it("toInboxEntries_dropsUnknownTypesBrokenPayloadsAndMissingActors", () => {
     expect(
       toInboxEntries([

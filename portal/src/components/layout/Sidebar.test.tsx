@@ -56,7 +56,7 @@ afterEach(() => {
 });
 
 describe("Sidebar", () => {
-  it("sidebar_withoutAProfileYet_listsTheTenSections", async () => {
+  it("sidebar_withoutAProfileYet_listsTheElevenSections", async () => {
     pathname.mockReturnValue("/dashboard");
     render(<Sidebar />, { wrapper: Wrapper });
 
@@ -68,11 +68,22 @@ describe("Sidebar", () => {
       "Collections",
       "Requests",
       "Clubs",
+      "Challenges",
       "Notifications",
       "Profile",
       "Account",
       "Blocked",
     ]);
+  });
+
+  it("sidebar_forAnAdmin_addsTheChallengeAdministrationLast", async () => {
+    pathname.mockReturnValue("/dashboard");
+    render(<Sidebar isAdmin />, { wrapper: Wrapper });
+
+    await waitFor(() => expect(apiFetch).toHaveBeenCalledWith("profiles/me"));
+    const links = screen.getAllByRole("link");
+    expect(links.at(-1)).toHaveTextContent("Admin · Challenges");
+    expect(links.at(-1)).toHaveAttribute("href", "/dashboard/admin/challenges");
   });
 
   it("sidebar_withAProfile_addsPublicProfileUnderProfile", async () => {
@@ -90,6 +101,7 @@ describe("Sidebar", () => {
         "Collections",
         "Requests",
         "Clubs",
+        "Challenges",
         "Notifications",
         "Profile",
         "Public profile",

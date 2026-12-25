@@ -70,7 +70,9 @@
     "pendingRequests": "{count, plural, zero {لا طلبات معلّقة} one {طلب معلّق واحد} two {طلبان معلّقان} few {# طلبات معلّقة} many {# طلبًا معلّقًا} other {# طلب معلّق}}",
     "notifications": "الإشعارات",
     "clubs": "الأندية",
-    "unreadNotifications": "{count, plural, zero {لا إشعارات غير مقروءة} one {إشعار واحد غير مقروء} two {إشعاران غير مقروءين} few {# إشعارات غير مقروءة} many {# إشعارًا غير مقروء} other {# إشعار غير مقروء}}"
+    "unreadNotifications": "{count, plural, zero {لا إشعارات غير مقروءة} one {إشعار واحد غير مقروء} two {إشعاران غير مقروءين} few {# إشعارات غير مقروءة} many {# إشعارًا غير مقروء} other {# إشعار غير مقروء}}",
+    "challenges": "التحديات",
+    "adminChallenges": "الإدارة · التحديات"
   },
   "footer": {
     "tagline": "ابحث عن جبال العالم وسجّل صعوداتك.",
@@ -787,6 +789,18 @@
     "Suggestion": {
       "OwnProfile": "لا يمكنك استبعاد نفسك.",
       "SizeOutOfRange": "عدد الاقتراحات غير صالح."
+    },
+    "Challenge": {
+      "MonthInvalid": "يجب أن يكون شهر التحدي بين 1 و12.",
+      "KindInvalid": "اختر نوع تحدٍّ صالحًا.",
+      "MonthInPast": "لا تُنشر التحديات إلا للشهر الحالي أو لشهر قادم.",
+      "TargetOutOfRange": "يجب أن يكون الهدف بين 1 و100.",
+      "AltitudeRequired": "لا يُحدَّد الحد الأدنى للارتفاع إلا في تحديات القمم فوق ارتفاع معيّن.",
+      "AltitudeOutOfRange": "يجب أن يكون الحد الأدنى للارتفاع بين 500 و8849 م.",
+      "MonthFull": "هذا الشهر فيه 10 تحديات منشورة بالفعل.",
+      "AlreadyStarted": "لا يُغيَّر الهدف إلا قبل بدء شهر التحدي.",
+      "AlreadyJoined": "أنت مشارك في هذا التحدي بالفعل.",
+      "NotFound": "هذا التحدي لم يعد متاحًا."
     }
   },
   "ascentForm": {
@@ -1487,7 +1501,8 @@
       "label": "محتوى النادي",
       "peaks": "القمم",
       "members": "الأعضاء",
-      "activity": "النشاط"
+      "activity": "النشاط",
+      "challenges": "التحديات"
     },
     "stats": {
       "peaks": "{count, plural, zero {لا قمم} one {قمة واحدة} two {قمتان} few {# قمم} many {# قمة} other {# قمة}}",
@@ -1526,7 +1541,92 @@
       "CommentReceived": "علّق {name} على صعودك إلى {peak}",
       "ClubJoinRequested": "يريد {name} الانضمام إلى {club}",
       "ClubInvitation": "دعاك {name} إلى الانضمام إلى {club}",
-      "CompanionTagged": "أشار إليك {name} في صعوده إلى {peak}"
+      "CompanionTagged": "أشار إليك {name} في صعوده إلى {peak}",
+      "ChallengeCompleted": "حصلت على الشارة: {title}"
+    }
+  },
+  "challenges": {
+    "title": {
+      "Ascents": "{target, plural, one {اصعد قمة واحدة في {month}} two {اصعد قمتين في {month}} few {اصعد # قمم في {month}} many {اصعد # قمة في {month}} other {اصعد # قمة في {month}}}",
+      "DistinctPeaks": "{target, plural, one {اصعد قمة واحدة مختلفة في {month}} two {اصعد قمتين مختلفتين في {month}} few {اصعد # قمم مختلفة في {month}} many {اصعد # قمة مختلفة في {month}} other {اصعد # قمة مختلفة في {month}}}",
+      "PeaksAboveAltitude": "{target, plural, one {اصعد قمة واحدة بارتفاع {altitude} م أو أكثر في {month}} two {اصعد قمتين بارتفاع {altitude} م أو أكثر في {month}} few {اصعد # قمم بارتفاع {altitude} م أو أكثر في {month}} many {اصعد # قمة بارتفاع {altitude} م أو أكثر في {month}} other {اصعد # قمة بارتفاع {altitude} م أو أكثر في {month}}}",
+      "NewPeaks": "{target, plural, one {اصعد قمة واحدة جديدة عليك في {month}} two {اصعد قمتين جديدتين عليك في {month}} few {اصعد # قمم جديدة عليك في {month}} many {اصعد # قمة جديدة عليك في {month}} other {اصعد # قمة جديدة عليك في {month}}}"
+    },
+    "page": {
+      "heading": "التحديات",
+      "note": "تُحتسب عمليات صعودك العامة في الشهر بدءًا من يوم انضمامك. أكمله لتحتفظ بالشارة إلى الأبد.",
+      "current": "هذا الشهر",
+      "upcoming": "الشهر القادم",
+      "emptyCurrent": "لا توجد تحديات هذا الشهر.",
+      "emptyUpcoming": "لا توجد تحديات للشهر القادم بعد.",
+      "unavailable": "تعذّر تحميل التحديات الآن."
+    },
+    "card": {
+      "dates": "من {start} إلى {end}",
+      "participants": "{count, plural, =0 {لم ينضم أحد بعد} one {مشارك واحد} two {مشاركان} few {# مشاركين} many {# مشاركًا} other {# مشارك}}",
+      "progress": "{progress} من {target}",
+      "progressLabel": "التقدّم",
+      "earned": "حصلت على الشارة في {date}",
+      "join": "انضم",
+      "leave": "مغادرة التحدي",
+      "leaveTitle": "هل تريد مغادرة التحدي؟",
+      "leaveBody": "لن تظهر فيه بعد الآن وسيضيع تقدّمك. إذا كانت الشارة لديك بالفعل فستحتفظ بها.",
+      "joined": "انضممت إلى التحدي.",
+      "left": "غادرت التحدي.",
+      "notAvailable": "هذا التحدي لم يعد متاحًا."
+    },
+    "admin": {
+      "heading": "إدارة التحديات",
+      "intro": "انشر تحديات كل شهر. يُنشأ العنوان باللغات الخمس من النوع والهدف والشهر.",
+      "form": {
+        "legend": "نشر تحدٍّ",
+        "month": "الشهر",
+        "monthHelp": "يشمل التحدي الشهر الميلادي كاملًا. الشهر الحالي أو شهر قادم فقط.",
+        "kind": "نوع التحدي",
+        "kinds": {
+          "Ascents": "عدد القمم",
+          "DistinctPeaks": "قمم مختلفة",
+          "PeaksAboveAltitude": "قمم فوق ارتفاع معيّن",
+          "NewPeaks": "قمم جديدة على كل متسلق"
+        },
+        "target": "الهدف (1–100)",
+        "altitude": "الحد الأدنى للارتفاع بالأمتار (500–8849)",
+        "preview": "سيُنشر بعنوان: «{title}»",
+        "submit": "نشر التحدي",
+        "published": "نُشر التحدي.",
+        "failed": "تعذّر حفظ التحدي. حاول مرة أخرى."
+      },
+      "list": {
+        "heading": "التحديات المنشورة",
+        "empty": "لا توجد تحديات بعد.",
+        "unavailable": "تعذّر تحميل التحديات الآن.",
+        "counts": "{participants, plural, one {مشارك واحد} two {مشاركان} few {# مشاركين} many {# مشاركًا} other {# مشارك}} · {badges, plural, one {شارة واحدة} two {شارتان} few {# شارات} many {# شارة} other {# شارة}}",
+        "status": {
+          "Published": "منشور",
+          "Withdrawn": "مسحوب"
+        },
+        "edit": "تعديل الهدف",
+        "editTitle": "تعديل الهدف",
+        "editSubmit": "حفظ",
+        "amended": "حُدِّث الهدف.",
+        "withdraw": "سحب",
+        "withdrawTitle": "هل تريد سحب هذا التحدي؟",
+        "withdrawBody": "سيختفي من القائمة ومن الأندية ولن يمنح شارات أخرى. وتبقى الشارات التي حُصل عليها.",
+        "withdrawn": "سُحب التحدي."
+      }
+    },
+    "club": {
+      "counts": "{members, plural, =0 {لا أعضاء مشاركين} one {عضو مشارك واحد} two {عضوان مشاركان} few {# أعضاء مشاركين} many {# عضوًا مشاركًا} other {# عضو مشارك}} · {completed, plural, =0 {لم يكمله أحد بعد} one {أكمله واحد} two {أكمله اثنان} few {أكمله #} many {أكمله #} other {أكمله #}}",
+      "showMembers": "عرض الأعضاء",
+      "hideMembers": "إخفاء الأعضاء",
+      "membersEmpty": "لم ينضم أي عضو يمكنك رؤيته.",
+      "empty": "لا توجد تحديات هذا الشهر.",
+      "unavailable": "تعذّر تحميل تحديات النادي الآن."
+    },
+    "badges": {
+      "heading": "الشارات",
+      "empty": "لا شارات بعد.",
+      "earnedOn": "حصل عليها في {date}"
     }
   }
 }

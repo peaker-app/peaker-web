@@ -70,7 +70,9 @@
     "pendingRequests": "{count, plural, one {# demande en attente} other {# demandes en attente}}",
     "notifications": "Notifications",
     "clubs": "Clubs",
-    "unreadNotifications": "{count, plural, one {# notification non lue} other {# notifications non lues}}"
+    "unreadNotifications": "{count, plural, one {# notification non lue} other {# notifications non lues}}",
+    "challenges": "Défis",
+    "adminChallenges": "Administration · Défis"
   },
   "footer": {
     "tagline": "Explorez les montagnes du monde entier et consignez vos ascensions.",
@@ -787,6 +789,18 @@
     "Suggestion": {
       "OwnProfile": "Vous ne pouvez pas vous écarter vous-même.",
       "SizeOutOfRange": "Le nombre de suggestions n’est pas valide."
+    },
+    "Challenge": {
+      "MonthInvalid": "Le mois du défi doit être compris entre 1 et 12.",
+      "KindInvalid": "Choisissez un type de défi valide.",
+      "MonthInPast": "Les défis ne se publient que pour le mois en cours ou un mois futur.",
+      "TargetOutOfRange": "L'objectif doit être compris entre 1 et 100.",
+      "AltitudeRequired": "L'altitude minimale ne s'indique que pour les défis de sommets au-dessus d'une altitude.",
+      "AltitudeOutOfRange": "L'altitude minimale doit être comprise entre 500 et 8849 m.",
+      "MonthFull": "Ce mois compte déjà 10 défis publiés.",
+      "AlreadyStarted": "L'objectif ne se modifie qu'avant le début du mois du défi.",
+      "AlreadyJoined": "Vous participez déjà à ce défi.",
+      "NotFound": "Ce défi n'est plus disponible."
     }
   },
   "ascentForm": {
@@ -1487,7 +1501,8 @@
       "label": "Contenu du club",
       "peaks": "Sommets",
       "members": "Membres",
-      "activity": "Activité"
+      "activity": "Activité",
+      "challenges": "Défis"
     },
     "stats": {
       "peaks": "{count, plural, one {# sommet} other {# sommets}}",
@@ -1526,7 +1541,92 @@
       "CommentReceived": "{name} a commenté votre ascension du {peak}",
       "ClubJoinRequested": "{name} veut rejoindre {club}",
       "ClubInvitation": "{name} vous a invité à rejoindre {club}",
-      "CompanionTagged": "{name} vous a identifié dans son ascension du {peak}"
+      "CompanionTagged": "{name} vous a identifié dans son ascension du {peak}",
+      "ChallengeCompleted": "Vous avez obtenu le badge : {title}"
+    }
+  },
+  "challenges": {
+    "title": {
+      "Ascents": "{target, plural, one {Gravissez # sommet en {month}} other {Gravissez # sommets en {month}}}",
+      "DistinctPeaks": "{target, plural, one {Gravissez # sommet différent en {month}} other {Gravissez # sommets différents en {month}}}",
+      "PeaksAboveAltitude": "{target, plural, one {Gravissez # sommet de {altitude} m ou plus en {month}} other {Gravissez # sommets de {altitude} m ou plus en {month}}}",
+      "NewPeaks": "{target, plural, one {Gravissez # nouveau sommet pour vous en {month}} other {Gravissez # nouveaux sommets pour vous en {month}}}"
+    },
+    "page": {
+      "heading": "Défis",
+      "note": "Vos ascensions publiques du mois comptent à partir du jour où vous vous inscrivez. Réussissez-le et le badge est à vous pour toujours.",
+      "current": "Ce mois-ci",
+      "upcoming": "Le mois prochain",
+      "emptyCurrent": "Il n'y a pas de défi ce mois-ci.",
+      "emptyUpcoming": "Il n'y a pas encore de défi pour le mois prochain.",
+      "unavailable": "Impossible de charger les défis pour le moment."
+    },
+    "card": {
+      "dates": "Du {start} au {end}",
+      "participants": "{count, plural, =0 {Personne n'est encore inscrit} one {# inscrit} other {# inscrits}}",
+      "progress": "{progress} sur {target}",
+      "progressLabel": "Progression",
+      "earned": "Badge obtenu le {date}",
+      "join": "M'inscrire",
+      "leave": "Quitter le défi",
+      "leaveTitle": "Quitter le défi ?",
+      "leaveBody": "Vous n'y apparaîtrez plus et votre progression sera perdue. Si vous avez déjà le badge, vous le gardez.",
+      "joined": "Vous êtes inscrit au défi.",
+      "left": "Vous avez quitté le défi.",
+      "notAvailable": "Ce défi n'est plus disponible."
+    },
+    "admin": {
+      "heading": "Administration des défis",
+      "intro": "Publiez les défis de chaque mois. Le titre est généré dans les cinq langues à partir du type, de l'objectif et du mois.",
+      "form": {
+        "legend": "Publier un défi",
+        "month": "Mois",
+        "monthHelp": "Le défi couvre tout le mois calendaire. Mois en cours ou futur uniquement.",
+        "kind": "Type de défi",
+        "kinds": {
+          "Ascents": "Nombre de sommets",
+          "DistinctPeaks": "Sommets différents",
+          "PeaksAboveAltitude": "Sommets au-dessus d'une altitude",
+          "NewPeaks": "Sommets nouveaux pour chacun"
+        },
+        "target": "Objectif (1–100)",
+        "altitude": "Altitude minimale en mètres (500–8849)",
+        "preview": "Il sera publié sous le titre : « {title} »",
+        "submit": "Publier le défi",
+        "published": "Défi publié.",
+        "failed": "Impossible d'enregistrer le défi. Réessayez."
+      },
+      "list": {
+        "heading": "Défis publiés",
+        "empty": "Il n'y a pas encore de défi.",
+        "unavailable": "Impossible de charger les défis pour le moment.",
+        "counts": "{participants, plural, one {# inscrit} other {# inscrits}} · {badges, plural, one {# badge} other {# badges}}",
+        "status": {
+          "Published": "Publié",
+          "Withdrawn": "Retiré"
+        },
+        "edit": "Modifier l'objectif",
+        "editTitle": "Modifier l'objectif",
+        "editSubmit": "Enregistrer",
+        "amended": "Objectif mis à jour.",
+        "withdraw": "Retirer",
+        "withdrawTitle": "Retirer ce défi ?",
+        "withdrawBody": "Il disparaîtra de la liste et des clubs et ne donnera plus de badges. Les badges déjà obtenus sont conservés.",
+        "withdrawn": "Défi retiré."
+      }
+    },
+    "club": {
+      "counts": "{members, plural, =0 {Aucun membre inscrit} one {# membre inscrit} other {# membres inscrits}} · {completed, plural, =0 {personne ne l'a encore réussi} one {# l'a réussi} other {# l'ont réussi}}",
+      "showMembers": "Voir les membres",
+      "hideMembers": "Masquer les membres",
+      "membersEmpty": "Aucun membre visible pour vous ne s'est inscrit.",
+      "empty": "Il n'y a pas de défi ce mois-ci.",
+      "unavailable": "Impossible de charger les défis du club pour le moment."
+    },
+    "badges": {
+      "heading": "Badges",
+      "empty": "Aucun badge pour l'instant.",
+      "earnedOn": "Obtenu le {date}"
     }
   }
 }

@@ -554,3 +554,62 @@ export interface MyClubsResponse {
   memberships: MyClubResponse[];
   pendingRequests: ClubCardResponse[];
 }
+
+export type ChallengeKind = "Ascents" | "DistinctPeaks" | "PeaksAboveAltitude" | "NewPeaks";
+
+export type ChallengeStatus = "Published" | "Withdrawn";
+
+export interface ChallengeInfo {
+  id: string;
+  year: number;
+  month: number;
+  startsOn: string;
+  endsOn: string;
+  kind: ChallengeKind;
+  target: number;
+  minAltitudeMeters: number | null;
+}
+
+export interface MyChallengeResponse {
+  joinedOn: string;
+  progress: number;
+  badgeEarnedAtUtc: string | null;
+}
+
+export interface ChallengeResponse {
+  challenge: ChallengeInfo;
+  participants: number;
+  me: MyChallengeResponse | null;
+}
+
+export interface AdminChallengeResponse {
+  challenge: ChallengeInfo;
+  status: ChallengeStatus;
+  participants: number;
+  badges: number;
+}
+
+export interface ClubChallengeResponse {
+  challenge: ChallengeInfo;
+  members: number;
+  completed: number;
+}
+
+export interface ClubChallengeMemberResponse {
+  userId: string | null;
+  progress: number;
+  badgeEarnedAtUtc: string | null;
+}
+
+export interface BadgeResponse {
+  challenge: ChallengeInfo;
+  earnedAtUtc: string;
+}
+
+export interface PublishChallengeRequest {
+  year: number;
+  month: number;
+  kind: ChallengeKind;
+  target: number;
+  minAltitudeMeters: number | null;
+}

@@ -1,6 +1,7 @@
 import { LockIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Suspense } from "react";
+import { ProfileBadges } from "@/components/features/challenges/ProfileBadges";
 import { HiddenContentBanner } from "@/components/features/moderation/HiddenContentBanner";
 import { BlockedProfileNotice } from "@/components/features/social/BlockedProfileNotice";
 import { FollowButton } from "@/components/features/social/FollowButton";
@@ -103,6 +104,7 @@ const FullProfileSections = ({
   return (
     <>
       <StatsGrid stats={stats} note={statsT("publicOnly")} />
+      <ProfileBadges userId={profile.userId} />
       <section className="flex flex-col gap-4">
         <h2 className="text-lg leading-relaxed font-semibold text-start">
           {t("ascentsHeading")}

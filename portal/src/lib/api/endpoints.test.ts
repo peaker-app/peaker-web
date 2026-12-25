@@ -13,6 +13,20 @@ describe("isAllowedGatewayPath", () => {
     expect(isAllowedGatewayPath(segments)).toBe(true);
   });
 
+  it.each([[["admin", "social", "challenges"]], [["admin", "social", "challenges", "abc"]]])(
+    "isAllowedGatewayPath_challengeAdministration_returnsTrue",
+    (segments) => {
+      expect(isAllowedGatewayPath(segments)).toBe(true);
+    },
+  );
+
+  it.each([[["admin"]], [["admin", "social", "reports"]], [["admin", "social"]], [["admin", "users", "abc", "roles"]]])(
+    "isAllowedGatewayPath_restOfAdministration_returnsFalse",
+    (segments) => {
+      expect(isAllowedGatewayPath(segments)).toBe(false);
+    },
+  );
+
   it.each([[["admin"]], [["internal", "metrics"]], [[".well-known"]], [[]]])(
     "isAllowedGatewayPath_unknownPrefix_returnsFalse",
     (segments) => {

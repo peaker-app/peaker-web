@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { ClubChallenges } from "@/components/features/challenges/ClubChallenges";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/Tabs";
 import type { ClubDetailResponse } from "@/types/api";
 import { ClubActivity } from "./ClubActivity";
@@ -21,6 +22,7 @@ export const ClubTabs = ({ club, viewerId }: ClubTabsProps) => {
         <TabsTrigger value="peaks">{t("peaks")}</TabsTrigger>
         <TabsTrigger value="members">{t("members")}</TabsTrigger>
         <TabsTrigger value="activity">{t("activity")}</TabsTrigger>
+        <TabsTrigger value="challenges">{t("challenges")}</TabsTrigger>
       </TabsList>
       <TabsContent value="peaks">
         <ClubPeaksTable clubId={club.id} />
@@ -30,6 +32,9 @@ export const ClubTabs = ({ club, viewerId }: ClubTabsProps) => {
       </TabsContent>
       <TabsContent value="activity">
         <ClubActivity clubId={club.id} slug={club.slug} viewerId={viewerId} />
+      </TabsContent>
+      <TabsContent value="challenges">
+        <ClubChallenges clubId={club.id} canJoin={viewerId !== undefined && club.myStatus === "Active"} />
       </TabsContent>
     </Tabs>
   );

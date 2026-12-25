@@ -70,7 +70,9 @@
     "pendingRequests": "{count, plural, one {# pending request} other {# pending requests}}",
     "notifications": "Notifications",
     "clubs": "Clubs",
-    "unreadNotifications": "{count, plural, one {# unread notification} other {# unread notifications}}"
+    "unreadNotifications": "{count, plural, one {# unread notification} other {# unread notifications}}",
+    "challenges": "Challenges",
+    "adminChallenges": "Admin · Challenges"
   },
   "footer": {
     "tagline": "Search the world's mountains and log your ascents.",
@@ -871,6 +873,18 @@
     "Suggestion": {
       "OwnProfile": "You can't dismiss yourself.",
       "SizeOutOfRange": "The number of suggestions isn't valid."
+    },
+    "Challenge": {
+      "MonthInvalid": "The challenge month must be between 1 and 12.",
+      "KindInvalid": "Choose a valid challenge type.",
+      "MonthInPast": "Challenges can only be published for the current month or a future one.",
+      "TargetOutOfRange": "The goal must be between 1 and 100.",
+      "AltitudeRequired": "A minimum altitude only goes with peaks-above-an-altitude challenges.",
+      "AltitudeOutOfRange": "The minimum altitude must be between 500 and 8849 m.",
+      "MonthFull": "That month already has 10 published challenges.",
+      "AlreadyStarted": "The goal can only change before the challenge month starts.",
+      "AlreadyJoined": "You've already joined this challenge.",
+      "NotFound": "This challenge is no longer available."
     }
   },
   "settings": {
@@ -1487,7 +1501,8 @@
       "label": "Club content",
       "peaks": "Peaks",
       "members": "Members",
-      "activity": "Activity"
+      "activity": "Activity",
+      "challenges": "Challenges"
     },
     "stats": {
       "peaks": "{count, plural, one {# peak} other {# peaks}}",
@@ -1526,7 +1541,92 @@
       "CommentReceived": "{name} commented on your ascent of {peak}",
       "ClubJoinRequested": "{name} wants to join {club}",
       "ClubInvitation": "{name} invited you to join {club}",
-      "CompanionTagged": "{name} tagged you in their ascent of {peak}"
+      "CompanionTagged": "{name} tagged you in their ascent of {peak}",
+      "ChallengeCompleted": "You earned the badge: {title}"
+    }
+  },
+  "challenges": {
+    "title": {
+      "Ascents": "{target, plural, one {Climb # summit in {month}} other {Climb # summits in {month}}}",
+      "DistinctPeaks": "{target, plural, one {Climb # different peak in {month}} other {Climb # different peaks in {month}}}",
+      "PeaksAboveAltitude": "{target, plural, one {Climb # peak of {altitude} m or higher in {month}} other {Climb # peaks of {altitude} m or higher in {month}}}",
+      "NewPeaks": "{target, plural, one {Climb # peak that's new to you in {month}} other {Climb # peaks that are new to you in {month}}}"
+    },
+    "page": {
+      "heading": "Challenges",
+      "note": "Your public ascents of the month count from the day you join. Complete it and you keep the badge forever.",
+      "current": "This month",
+      "upcoming": "Next month",
+      "emptyCurrent": "There are no challenges this month.",
+      "emptyUpcoming": "There are no challenges for next month yet.",
+      "unavailable": "We couldn't load the challenges right now."
+    },
+    "card": {
+      "dates": "{start} to {end}",
+      "participants": "{count, plural, =0 {Nobody has joined yet} one {# taking part} other {# taking part}}",
+      "progress": "{progress} of {target}",
+      "progressLabel": "Progress",
+      "earned": "Badge earned on {date}",
+      "join": "Join",
+      "leave": "Leave challenge",
+      "leaveTitle": "Leave the challenge?",
+      "leaveBody": "You'll no longer appear in it and your progress will be lost. If you already have the badge, you keep it.",
+      "joined": "You've joined the challenge.",
+      "left": "You've left the challenge.",
+      "notAvailable": "This challenge is no longer available."
+    },
+    "admin": {
+      "heading": "Challenge admin",
+      "intro": "Publish each month's challenges. The title is generated in all five languages from the type, goal and month.",
+      "form": {
+        "legend": "Publish a challenge",
+        "month": "Month",
+        "monthHelp": "The challenge covers the whole calendar month. Current or future months only.",
+        "kind": "Challenge type",
+        "kinds": {
+          "Ascents": "Number of summits",
+          "DistinctPeaks": "Different peaks",
+          "PeaksAboveAltitude": "Peaks above an altitude",
+          "NewPeaks": "Peaks new to each climber"
+        },
+        "target": "Goal (1–100)",
+        "altitude": "Minimum altitude in metres (500–8849)",
+        "preview": "It will be published as: “{title}”",
+        "submit": "Publish challenge",
+        "published": "Challenge published.",
+        "failed": "We couldn't save the challenge. Try again."
+      },
+      "list": {
+        "heading": "Published challenges",
+        "empty": "There are no challenges yet.",
+        "unavailable": "We couldn't load the challenges right now.",
+        "counts": "{participants, plural, one {# taking part} other {# taking part}} · {badges, plural, one {# badge} other {# badges}}",
+        "status": {
+          "Published": "Published",
+          "Withdrawn": "Withdrawn"
+        },
+        "edit": "Edit goal",
+        "editTitle": "Edit the goal",
+        "editSubmit": "Save",
+        "amended": "Goal updated.",
+        "withdraw": "Withdraw",
+        "withdrawTitle": "Withdraw this challenge?",
+        "withdrawBody": "It will disappear from the list and from clubs and won't award more badges. Badges already earned are kept.",
+        "withdrawn": "Challenge withdrawn."
+      }
+    },
+    "club": {
+      "counts": "{members, plural, =0 {No members taking part} one {# member taking part} other {# members taking part}} · {completed, plural, =0 {nobody has completed it yet} one {# completed it} other {# completed it}}",
+      "showMembers": "Show members",
+      "hideMembers": "Hide members",
+      "membersEmpty": "No member you can see has joined.",
+      "empty": "There are no challenges this month.",
+      "unavailable": "We couldn't load the club's challenges right now."
+    },
+    "badges": {
+      "heading": "Badges",
+      "empty": "No badges yet.",
+      "earnedOn": "Earned on {date}"
     }
   }
 }

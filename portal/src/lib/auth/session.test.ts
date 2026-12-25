@@ -28,9 +28,19 @@ describe("getSession", () => {
     await expect(getSession()).resolves.toEqual({
       userId: "11111111-1111-1111-1111-111111111111",
       email: "ruben@correo.es",
+      isAdmin: false,
       accessToken: token,
     });
   });
+
+  it.each([["Admin", true], [["User", "Admin"], true], [["User"], false], [42, false]])(
+    "getSession_rolesClaim_%j_marksAdmin_%s",
+    async (roles, expected) => {
+      readAccessToken.mockResolvedValue(encode({ sub: "11111111-1111-1111-1111-111111111111", roles, exp: inSeconds(900) }));
+
+      expect((await getSession())?.isAdmin).toBe(expected);
+    },
+  );
 
   it("getSession_withoutCookie_returnsUndefined", async () => {
     readAccessToken.mockResolvedValue(undefined);
