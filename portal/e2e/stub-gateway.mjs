@@ -311,6 +311,16 @@ const socialNotifications = [
     createdAtUtc: "2026-12-23T11:00:00Z",
     readAtUtc: "2026-12-23T13:00:00Z",
   },
+  {
+    id: "0193f2c4-ffff-7bbb-8ccc-123456789abc",
+    type: "ChallengeCompleted",
+    actorId: null,
+    subjectType: "Challenge",
+    subjectId: fixtures.currentChallengeId,
+    payload: { kind: "NewPeaks", target: 1, minAltitudeMeters: null, year: 2027, month: 1 },
+    createdAtUtc: "2026-12-23T10:00:00Z",
+    readAtUtc: "2026-12-23T13:00:00Z",
+  },
 ];
 
 const unreadNotifications = (url, request) =>
@@ -493,32 +503,109 @@ const register = (body) =>
 const initialRefreshToken = "refresh-token";
 const rotatedRefreshToken = "rotated-refresh-token";
 
-const accessTokenFor = (secondsToLive) =>
+const adminRefreshToken = "admin-refresh-token";
+
+const accessTokenFor = (secondsToLive, roles = []) =>
   `header.${Buffer.from(
     JSON.stringify({
       sub: fixtures.userId,
       email: fixtures.validEmail,
       exp: Math.floor(Date.now() / 1000) + secondsToLive,
+      ...(roles.length > 0 ? { roles } : {}),
     }),
   ).toString("base64url")}.signature`;
 
 const tokenPair = (refreshToken) => ({
-  accessToken: accessTokenFor(900),
+  accessToken: accessTokenFor(900, refreshToken === adminRefreshToken ? ["Admin"] : []),
   refreshToken,
   expiresInSeconds: 900,
   tokenType: "Bearer",
 });
 
-const login = (body) =>
-  body.password === fixtures.validPassword
-    ? tokenPair(initialRefreshToken)
-    : problem(401, "User.InvalidCredentials");
+const login = (body) => {
+  if (body.password !== fixtures.validPassword) {
+    return problem(401, "User.InvalidCredentials");
+  }
 
-const refresh = (body) =>
-  body.refreshToken === initialRefreshToken ||
-  body.refreshToken === rotatedRefreshToken
+  return tokenPair(body.identifier === fixtures.adminUsername ? adminRefreshToken : initialRefreshToken);
+};
+
+const refresh = (body) => {
+  if (body.refreshToken === adminRefreshToken) {
+    return tokenPair(adminRefreshToken);
+  }
+
+  return body.refreshToken === initialRefreshToken || body.refreshToken === rotatedRefreshToken
     ? tokenPair(rotatedRefreshToken)
     : problem(401, "RefreshToken.InvalidOrExpired");
+};
+
+const isAdminRequest = (request) => {
+  const token = request.headers.authorization?.split(" ")[1]?.split(".")[1];
+
+  try {
+    return token !== undefined && (JSON.parse(Buffer.from(token, "base64url").toString("utf8")).roles ?? []).includes("Admin");
+  } catch {
+    return false;
+  }
+};
+
+const monthInfo = (offset) => {
+  const now = new Date();
+  const start = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + offset, 1));
+  const end = new Date(Date.UTC(start.getUTCFullYear(), start.getUTCMonth() + 1, 0));
+
+  return {
+    year: start.getUTCFullYear(),
+    month: start.getUTCMonth() + 1,
+    startsOn: start.toISOString().slice(0, 10),
+    endsOn: end.toISOString().slice(0, 10),
+  };
+};
+
+const currentChallenge = () => ({ id: fixtures.currentChallengeId, ...monthInfo(0), kind: "Ascents", target: 5, minAltitudeMeters: null });
+
+const upcomingChallenge = () => ({
+  id: fixtures.upcomingChallengeId,
+  ...monthInfo(1),
+  kind: "PeaksAboveAltitude",
+  target: 3,
+  minAltitudeMeters: 3000,
+});
+
+const challengeList = (url, request) => [
+  {
+    challenge: currentChallenge(),
+    participants: 12,
+    me: isSignedIn(request) ? { joinedOn: monthInfo(0).startsOn, progress: 3, badgeEarnedAtUtc: null } : null,
+  },
+  { challenge: upcomingChallenge(), participants: 0, me: null },
+];
+
+const adminOnly = (handler) => (url, request) =>
+  isAdminRequest(request) ? handler(url, request) : { status: 403, body: { title: "Forbidden" } };
+
+const adminChallenges = adminOnly(() =>
+  paged(
+    [
+      { challenge: currentChallenge(), status: "Published", participants: 12, badges: 2 },
+      { challenge: upcomingChallenge(), status: "Published", participants: 0, badges: 0 },
+    ],
+    20,
+  ));
+
+const clubChallenges = () => [{ challenge: currentChallenge(), members: 3, completed: 1 }];
+
+const clubChallengeMembers = () =>
+  paged(
+    [
+      { userId: fixtures.followerId, progress: 5, badgeEarnedAtUtc: "2026-12-20T10:00:00Z" },
+      { userId: null, progress: 2, badgeEarnedAtUtc: null },
+    ],
+    20,
+  );
+
+const userBadges = () => [{ challenge: currentChallenge(), earnedAtUtc: "2026-12-20T10:00:00Z" }];
 
 const confirmEmail = (body) => {
   if (body.token === fixtures.confirmedToken) {
@@ -676,6 +763,19 @@ const clubActivity = () => ({
   nextCursor: null,
 });
 
+const challengeRoutes = [
+  ["GET", /^\/api\/social\/challenges$/, challengeList],
+  ["POST", /^\/api\/social\/challenges\/[0-9a-f-]{36}\/participants$/, () => ({ status: 201, body: null })],
+  ["DELETE", /^\/api\/social\/challenges\/[0-9a-f-]{36}\/participants\/me$/, noContent],
+  ["GET", /^\/api\/social\/clubs\/[0-9a-f-]{36}\/challenges$/, clubChallenges],
+  ["GET", /^\/api\/social\/clubs\/[0-9a-f-]{36}\/challenges\/[0-9a-f-]{36}\/members$/, clubChallengeMembers],
+  ["GET", /^\/api\/social\/users\/[0-9a-f-]{36}\/badges$/, userBadges],
+  ["GET", /^\/api\/admin\/social\/challenges$/, adminChallenges],
+  ["POST", /^\/api\/admin\/social\/challenges$/, adminOnly(() => ({ status: 201, body: fixtures.upcomingChallengeId }))],
+  ["PUT", /^\/api\/admin\/social\/challenges\/[0-9a-f-]{36}$/, adminOnly(noContent)],
+  ["DELETE", /^\/api\/admin\/social\/challenges\/[0-9a-f-]{36}$/, adminOnly(noContent)],
+];
+
 const clubRoutes = [
   ["GET", /^\/api\/social\/clubs\/[0-9a-f-]{36}\/peaks$/, clubPeaks],
   ["GET", /^\/api\/social\/clubs\/[0-9a-f-]{36}\/peaks\/[0-9a-f-]{36}\/members$/, clubPeakMembers],
@@ -695,6 +795,7 @@ const clubRoutes = [
 ];
 
 const methodRoutes = [
+  ...challengeRoutes,
   ...clubRoutes,
   ["POST", /^\/api\/social\/reports$/, fileReport],
   ["POST", /^\/api\/social\/notices$/, submitNotice],

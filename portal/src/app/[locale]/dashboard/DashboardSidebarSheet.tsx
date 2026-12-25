@@ -12,7 +12,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/Sheet";
 
-export const DashboardSidebarSheet = () => {
+export const DashboardSidebarSheet = ({ isAdmin = false }: { isAdmin?: boolean }) => {
   const t = useTranslations("nav");
   const [open, setOpen] = useState(false);
 
@@ -29,7 +29,7 @@ export const DashboardSidebarSheet = () => {
           <SheetTitle className="text-lg leading-relaxed font-semibold text-start">
             {t("label")}
           </SheetTitle>
-          <Sidebar />
+          <Sidebar isAdmin={isAdmin} />
         </SheetContent>
       </Sheet>
     </div>

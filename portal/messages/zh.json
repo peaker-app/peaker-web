@@ -70,7 +70,9 @@
     "pendingRequests": "{count, plural, other {# 个待处理请求}}",
     "notifications": "通知",
     "clubs": "俱乐部",
-    "unreadNotifications": "{count, plural, other {# 条未读通知}}"
+    "unreadNotifications": "{count, plural, other {# 条未读通知}}",
+    "challenges": "挑战",
+    "adminChallenges": "管理 · 挑战"
   },
   "footer": {
     "tagline": "搜索世界各地的山峰，记录你的每一次登顶。",
@@ -787,6 +789,18 @@
     "Suggestion": {
       "OwnProfile": "你不能排除自己。",
       "SizeOutOfRange": "推荐数量无效。"
+    },
+    "Challenge": {
+      "MonthInvalid": "挑战月份必须在 1 到 12 之间。",
+      "KindInvalid": "请选择有效的挑战类型。",
+      "MonthInPast": "只能为当月或之后的月份发布挑战。",
+      "TargetOutOfRange": "目标必须在 1 到 100 之间。",
+      "AltitudeRequired": "只有“海拔以上的山峰”类挑战才需要填写最低海拔。",
+      "AltitudeOutOfRange": "最低海拔必须在 500 到 8849 米之间。",
+      "MonthFull": "该月份已发布 10 个挑战。",
+      "AlreadyStarted": "只能在挑战月份开始前修改目标。",
+      "AlreadyJoined": "你已经参加了这个挑战。",
+      "NotFound": "该挑战已不可用。"
     }
   },
   "ascentForm": {
@@ -1487,7 +1501,8 @@
       "label": "俱乐部内容",
       "peaks": "山峰",
       "members": "成员",
-      "activity": "动态"
+      "activity": "动态",
+      "challenges": "挑战"
     },
     "stats": {
       "peaks": "{count, plural, other {# 座山峰}}",
@@ -1526,7 +1541,92 @@
       "CommentReceived": "{name} 评论了你登顶 {peak} 的记录",
       "ClubJoinRequested": "{name} 申请加入 {club}",
       "ClubInvitation": "{name} 邀请你加入 {club}",
-      "CompanionTagged": "{name} 在登顶 {peak} 的记录中标记了你"
+      "CompanionTagged": "{name} 在登顶 {peak} 的记录中标记了你",
+      "ChallengeCompleted": "你获得了徽章：{title}"
+    }
+  },
+  "challenges": {
+    "title": {
+      "Ascents": "{target, plural, other {{month}登顶 # 次}}",
+      "DistinctPeaks": "{target, plural, other {{month}登顶 # 座不同的山峰}}",
+      "PeaksAboveAltitude": "{target, plural, other {{month}登顶 # 座海拔 {altitude} 米及以上的山峰}}",
+      "NewPeaks": "{target, plural, other {{month}登顶 # 座你从未登过的山峰}}"
+    },
+    "page": {
+      "heading": "挑战",
+      "note": "从你参加当天起，你本月的公开登顶记录都会计入。完成后即可永久获得徽章。",
+      "current": "本月",
+      "upcoming": "下个月",
+      "emptyCurrent": "本月没有挑战。",
+      "emptyUpcoming": "下个月暂时还没有挑战。",
+      "unavailable": "暂时无法加载挑战。"
+    },
+    "card": {
+      "dates": "{start}至{end}",
+      "participants": "{count, plural, =0 {还没有人参加} other {# 人参加}}",
+      "progress": "{progress} / {target}",
+      "progressLabel": "进度",
+      "earned": "于 {date} 获得徽章",
+      "join": "参加",
+      "leave": "退出挑战",
+      "leaveTitle": "要退出挑战吗？",
+      "leaveBody": "你将不再出现在挑战中，进度也会丢失。如果你已经获得徽章，徽章会保留。",
+      "joined": "你已参加该挑战。",
+      "left": "你已退出该挑战。",
+      "notAvailable": "该挑战已不可用。"
+    },
+    "admin": {
+      "heading": "挑战管理",
+      "intro": "发布每个月的挑战。标题会根据类型、目标和月份自动生成五种语言版本。",
+      "form": {
+        "legend": "发布挑战",
+        "month": "月份",
+        "monthHelp": "挑战覆盖整个自然月。仅限当月或之后的月份。",
+        "kind": "挑战类型",
+        "kinds": {
+          "Ascents": "登顶次数",
+          "DistinctPeaks": "不同的山峰",
+          "PeaksAboveAltitude": "海拔以上的山峰",
+          "NewPeaks": "每位登山者的新山峰"
+        },
+        "target": "目标（1–100）",
+        "altitude": "最低海拔（米，500–8849）",
+        "preview": "将以此标题发布：“{title}”",
+        "submit": "发布挑战",
+        "published": "挑战已发布。",
+        "failed": "无法保存挑战，请重试。"
+      },
+      "list": {
+        "heading": "已发布的挑战",
+        "empty": "还没有挑战。",
+        "unavailable": "暂时无法加载挑战。",
+        "counts": "{participants, plural, other {# 人参加}} · {badges, plural, other {# 枚徽章}}",
+        "status": {
+          "Published": "已发布",
+          "Withdrawn": "已撤回"
+        },
+        "edit": "修改目标",
+        "editTitle": "修改目标",
+        "editSubmit": "保存",
+        "amended": "目标已更新。",
+        "withdraw": "撤回",
+        "withdrawTitle": "要撤回这个挑战吗？",
+        "withdrawBody": "它将从列表和俱乐部中消失，不再颁发徽章。已获得的徽章会保留。",
+        "withdrawn": "挑战已撤回。"
+      }
+    },
+    "club": {
+      "counts": "{members, plural, =0 {没有成员参加} other {# 名成员参加}} · {completed, plural, =0 {还没有人完成} other {# 人已完成}}",
+      "showMembers": "查看成员",
+      "hideMembers": "隐藏成员",
+      "membersEmpty": "你能看到的成员中没有人参加。",
+      "empty": "本月没有挑战。",
+      "unavailable": "暂时无法加载俱乐部的挑战。"
+    },
+    "badges": {
+      "heading": "徽章",
+      "empty": "还没有徽章。",
+      "earnedOn": "于 {date} 获得"
     }
   }
 }

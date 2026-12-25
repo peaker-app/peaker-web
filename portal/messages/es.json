@@ -70,7 +70,9 @@
     "pendingRequests": "{count, plural, one {# solicitud pendiente} other {# solicitudes pendientes}}",
     "notifications": "Notificaciones",
     "clubs": "Clubes",
-    "unreadNotifications": "{count, plural, one {# notificación sin leer} other {# notificaciones sin leer}}"
+    "unreadNotifications": "{count, plural, one {# notificación sin leer} other {# notificaciones sin leer}}",
+    "challenges": "Retos",
+    "adminChallenges": "Administración · Retos"
   },
   "footer": {
     "tagline": "Busca las montañas del mundo y registra tus ascensiones.",
@@ -787,6 +789,18 @@
     "Suggestion": {
       "OwnProfile": "No puedes descartarte a ti mismo.",
       "SizeOutOfRange": "El número de sugerencias no es válido."
+    },
+    "Challenge": {
+      "MonthInvalid": "El mes del reto debe estar entre 1 y 12.",
+      "KindInvalid": "Elige un tipo de reto válido.",
+      "MonthInPast": "Solo se publican retos para el mes en curso o uno futuro.",
+      "TargetOutOfRange": "El objetivo debe estar entre 1 y 100.",
+      "AltitudeRequired": "La altitud mínima solo se indica en los retos de picos por encima de una altitud.",
+      "AltitudeOutOfRange": "La altitud mínima debe estar entre 500 y 8849 m.",
+      "MonthFull": "Ese mes ya tiene 10 retos publicados.",
+      "AlreadyStarted": "El objetivo solo se cambia antes de que empiece el mes del reto.",
+      "AlreadyJoined": "Ya estás apuntado a este reto.",
+      "NotFound": "Este reto ya no está disponible."
     }
   },
   "ascentForm": {
@@ -1487,7 +1501,8 @@
       "label": "Contenido del club",
       "peaks": "Picos",
       "members": "Miembros",
-      "activity": "Actividad"
+      "activity": "Actividad",
+      "challenges": "Retos"
     },
     "stats": {
       "peaks": "{count, plural, one {# pico} other {# picos}}",
@@ -1526,7 +1541,92 @@
       "CommentReceived": "{name} ha comentado tu ascensión a {peak}",
       "ClubJoinRequested": "{name} quiere unirse a {club}",
       "ClubInvitation": "{name} te ha invitado a unirte a {club}",
-      "CompanionTagged": "{name} te ha etiquetado en su ascensión a {peak}"
+      "CompanionTagged": "{name} te ha etiquetado en su ascensión a {peak}",
+      "ChallengeCompleted": "Has conseguido la insignia: {title}"
+    }
+  },
+  "challenges": {
+    "title": {
+      "Ascents": "{target, plural, one {Sube # cumbre en {month}} other {Sube # cumbres en {month}}}",
+      "DistinctPeaks": "{target, plural, one {Sube # pico distinto en {month}} other {Sube # picos distintos en {month}}}",
+      "PeaksAboveAltitude": "{target, plural, one {Sube # pico de {altitude} m o más en {month}} other {Sube # picos de {altitude} m o más en {month}}}",
+      "NewPeaks": "{target, plural, one {Sube # pico nuevo para ti en {month}} other {Sube # picos nuevos para ti en {month}}}"
+    },
+    "page": {
+      "heading": "Retos",
+      "note": "Cuentan tus ascensiones públicas del mes desde el día en que te apuntas. Al conseguirlo ganas una insignia para siempre.",
+      "current": "Este mes",
+      "upcoming": "El mes que viene",
+      "emptyCurrent": "No hay retos este mes.",
+      "emptyUpcoming": "Todavía no hay retos para el mes que viene.",
+      "unavailable": "No hemos podido cargar los retos ahora mismo."
+    },
+    "card": {
+      "dates": "Del {start} al {end}",
+      "participants": "{count, plural, =0 {Nadie apuntado todavía} one {# apuntado} other {# apuntados}}",
+      "progress": "{progress} de {target}",
+      "progressLabel": "Progreso",
+      "earned": "Insignia conseguida el {date}",
+      "join": "Apuntarme",
+      "leave": "Salir del reto",
+      "leaveTitle": "¿Salir del reto?",
+      "leaveBody": "Dejarás de aparecer en él y se perderá tu progreso. Si ya tienes la insignia, la conservas.",
+      "joined": "Te has apuntado al reto.",
+      "left": "Has salido del reto.",
+      "notAvailable": "Este reto ya no está disponible."
+    },
+    "admin": {
+      "heading": "Administración de retos",
+      "intro": "Publica los retos de cada mes. El título se genera solo en los cinco idiomas a partir del tipo, el objetivo y el mes.",
+      "form": {
+        "legend": "Publicar un reto",
+        "month": "Mes",
+        "monthHelp": "El reto ocupa el mes natural completo. Solo el mes en curso o uno futuro.",
+        "kind": "Tipo de reto",
+        "kinds": {
+          "Ascents": "Número de cumbres",
+          "DistinctPeaks": "Picos distintos",
+          "PeaksAboveAltitude": "Picos por encima de una altitud",
+          "NewPeaks": "Picos nuevos para cada montañero"
+        },
+        "target": "Objetivo (1–100)",
+        "altitude": "Altitud mínima en metros (500–8849)",
+        "preview": "Se publicará como: «{title}»",
+        "submit": "Publicar reto",
+        "published": "Reto publicado.",
+        "failed": "No hemos podido guardar el reto. Inténtalo de nuevo."
+      },
+      "list": {
+        "heading": "Retos publicados",
+        "empty": "Todavía no hay retos.",
+        "unavailable": "No hemos podido cargar los retos ahora mismo.",
+        "counts": "{participants, plural, one {# apuntado} other {# apuntados}} · {badges, plural, one {# insignia} other {# insignias}}",
+        "status": {
+          "Published": "Publicado",
+          "Withdrawn": "Retirado"
+        },
+        "edit": "Editar objetivo",
+        "editTitle": "Editar el objetivo",
+        "editSubmit": "Guardar",
+        "amended": "Objetivo actualizado.",
+        "withdraw": "Retirar",
+        "withdrawTitle": "¿Retirar este reto?",
+        "withdrawBody": "Desaparecerá de la lista y de los clubes y no dará más insignias. Las ya conseguidas se conservan.",
+        "withdrawn": "Reto retirado."
+      }
+    },
+    "club": {
+      "counts": "{members, plural, =0 {Ningún miembro apuntado} one {# miembro apuntado} other {# miembros apuntados}} · {completed, plural, =0 {nadie lo ha conseguido aún} one {# lo ha conseguido} other {# lo han conseguido}}",
+      "showMembers": "Ver miembros",
+      "hideMembers": "Ocultar miembros",
+      "membersEmpty": "Ningún miembro que puedas ver se ha apuntado.",
+      "empty": "No hay retos este mes.",
+      "unavailable": "No hemos podido cargar los retos del club ahora mismo."
+    },
+    "badges": {
+      "heading": "Insignias",
+      "empty": "Todavía no tiene insignias.",
+      "earnedOn": "Conseguida el {date}"
     }
   }
 }

@@ -6,8 +6,11 @@ export interface Session {
   userId: string;
   email: string;
   emailVerified: boolean | undefined;
+  isAdmin: boolean;
   accessToken: string;
 }
+
+export const adminRole = "Admin";
 
 export const sessionFrom = (
   accessToken: string | undefined,
@@ -30,6 +33,7 @@ export const sessionFrom = (
     userId: claims.userId,
     email: claims.email,
     emailVerified: claims.emailVerified,
+    isAdmin: claims.roles.includes(adminRole),
     accessToken,
   };
 };
