@@ -79,6 +79,7 @@ export const FeedItem = ({ entry, kudoMode = "member", signInNext }: FeedItemPro
           {" · "}
           {date ? format.dateTime(date, { dateStyle: "long" }) : item.ascentDate}
         </p>
+        {item.visibility === "Public" ? null : <VisibilityBadge value={item.visibility} />}
         <AuthorLine entry={entry} name={name} />
         <CompanionsSummary cards={entry.companions} />
         <div className="flex flex-wrap items-center gap-2">
@@ -97,7 +98,6 @@ export const FeedItem = ({ entry, kudoMode = "member", signInNext }: FeedItemPro
           </Link>
         </div>
       </div>
-      {item.visibility === "Public" ? null : <VisibilityBadge value={item.visibility} />}
     </article>
   );
 };

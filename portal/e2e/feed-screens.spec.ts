@@ -41,6 +41,19 @@ test.describe("SC-33 · el feed es la home con sesion", () => {
     ).toHaveAttribute("href", `/en/ascents/${fixtures.ascentId}`);
   });
 
+  test("la etiqueta de visibilidad va debajo de la fecha y no quita ancho al texto", async ({ page }) => {
+    await signIn(page);
+
+    const entry = page.getByRole("article").filter({ hasText: "Followers only" });
+    const date = await entry.locator("p").first().boundingBox();
+    const badge = await entry.getByText("Followers only", { exact: true }).boundingBox();
+    const publicDate = await page.getByRole("article").first().locator("p").first().boundingBox();
+
+    expect(badge?.x).toBe(date?.x);
+    expect(badge?.y).toBeGreaterThanOrEqual((date?.y ?? 0) + (date?.height ?? 0));
+    expect(date?.width).toBe(publicDate?.width);
+  });
+
   test("la etiqueta de visibilidad no se estira en el feed ni en la ficha propia", async ({ page }) => {
     await signIn(page);
 
