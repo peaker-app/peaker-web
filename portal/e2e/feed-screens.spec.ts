@@ -41,6 +41,22 @@ test.describe("SC-33 · el feed es la home con sesion", () => {
     ).toHaveAttribute("href", `/en/ascents/${fixtures.ascentId}`);
   });
 
+  test("la etiqueta de visibilidad no se estira en el feed ni en la ficha propia", async ({ page }) => {
+    await signIn(page);
+
+    const inFeed = await page.getByText("Followers only", { exact: true }).boundingBox();
+
+    await page.goto(`/en/dashboard/ascents/${fixtures.ascentId}`);
+
+    const inDetail = await page
+      .locator("main")
+      .getByText("Public", { exact: true })
+      .boundingBox();
+
+    expect(inFeed?.height).toBeLessThan(32);
+    expect(inDetail?.width).toBeLessThan(80);
+  });
+
   test("cargar mas trae la pagina siguiente, la anuncia y lleva el foco a la primera nueva", async ({ page }) => {
     await signIn(page);
 
