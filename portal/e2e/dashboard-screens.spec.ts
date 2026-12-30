@@ -131,6 +131,17 @@ test.describe("SC-13 · registrar cumbre", () => {
     );
   });
 
+  test("el formulario en arabe no desborda en horizontal", async ({ page }) => {
+    await page.goto("/ar/dashboard/ascents/new");
+    await expect(page.getByRole("radio").first()).toBeVisible();
+
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+
+    expect(overflow).toBe(0);
+  });
+
   test("la visibilidad por defecto es publica", async ({ page }) => {
     await page.goto(`/en/dashboard/ascents/new?peakId=${fixtures.peakId}`);
 
