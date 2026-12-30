@@ -66,6 +66,17 @@ test.describe("SC-36 · ficha del club", () => {
     await expect(dialog.getByText("And 1 more member we can't show you.")).toBeVisible();
   });
 
+  test("en arabe las pestanas empiezan por la derecha", async ({ page }) => {
+    await page.goto(`/ar/clubs/${fixtures.clubSlug}`);
+
+    const list = await page.getByRole("tablist").boundingBox();
+    const first = await page.getByRole("tab").first().boundingBox();
+    const second = await page.getByRole("tab").nth(1).boundingBox();
+
+    expect((first?.x ?? 0) + (first?.width ?? 0)).toBeCloseTo((list?.x ?? 0) + (list?.width ?? 0), 0);
+    expect(second?.x ?? 0).toBeLessThan(first?.x ?? 0);
+  });
+
   test("la actividad reutiliza el feed y pide entrar para dar kudos", async ({ page }) => {
     await page.goto(`/en/clubs/${fixtures.clubSlug}`);
 
