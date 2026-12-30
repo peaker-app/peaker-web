@@ -85,7 +85,10 @@ const RequestsList = ({ tab }: { tab: RequestsTab }) => {
         {failure ?? (cards.isError ? t("cardsUnavailable") : "")}
       </p>
       {items.length === 0 ? (
-        <EmptyState title={t(`empty.${tab}.title`)} description={t(`empty.${tab}.description`)} />
+        <EmptyState
+          title={t(`empty.${tab}.title`)}
+          description={tab === "received" ? t("empty.received.description") : undefined}
+        />
       ) : (
         <ul className="flex flex-col gap-3">
           {items.map((item) => (

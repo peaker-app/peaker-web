@@ -21,9 +21,11 @@ export const DashboardGreeting = async () => {
         <h1 className="text-3xl leading-relaxed font-semibold text-start">
           {displayName ? t("titleNamed", { name: displayName }) : t("title")}
         </h1>
-        <p className="max-w-prose leading-relaxed text-muted-foreground text-start">
-          {profile.status === "pending" ? pending("body") : t("body")}
-        </p>
+        {profile.status === "pending" ? (
+          <p className="max-w-prose leading-relaxed text-muted-foreground text-start">
+            {pending("body")}
+          </p>
+        ) : null}
       </div>
       <Button asChild>
         <Link href="/dashboard/ascents/new">{t("logAscent")}</Link>

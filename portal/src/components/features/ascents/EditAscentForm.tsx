@@ -161,9 +161,6 @@ export const EditAscentForm = ({ ascent, companionCards }: EditAscentFormProps) 
           <TriangleAlertIcon aria-hidden className="size-5 text-destructive" />
           {t("heading")}
         </h2>
-        <p className="max-w-prose leading-relaxed text-muted-foreground text-start">
-          {t("body")}
-        </p>
         <Button
           variant="destructive"
           className="self-start"

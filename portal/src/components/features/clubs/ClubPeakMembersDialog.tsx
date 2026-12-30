@@ -43,7 +43,7 @@ export const ClubPeakMembersDialog = ({ clubId, peak, onClose }: ClubPeakMembers
       <DialogContent>
         <DialogHeader>
           <DialogTitle dir="auto">{t("dialogTitle", { peak: peak?.peakName ?? "" })}</DialogTitle>
-          <DialogDescription>{t("onlyPublic")}</DialogDescription>
+          <DialogDescription className="sr-only">{t("onlyPublic")}</DialogDescription>
         </DialogHeader>
         {query.isPending ? <Skeleton aria-hidden className="h-24 w-full" /> : null}
         {query.isError ? <p role="alert" className="text-sm text-destructive">{toMessage(query.error)}</p> : null}

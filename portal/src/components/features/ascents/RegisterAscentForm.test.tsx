@@ -277,7 +277,7 @@ describe("RegisterAscentForm", () => {
 
     expect(screen.getByLabelText("Companions on Peaker")).toBeDisabled();
     expect(
-      screen.getByText("Private ascents can't have tags. Change the visibility to tag your companions."),
+      screen.getByText("Private ascents can't have tags."),
     ).toBeInTheDocument();
   });
 

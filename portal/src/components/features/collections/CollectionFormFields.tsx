@@ -36,7 +36,6 @@ export const CollectionFormFields = ({
       <FormField
         id={`${idPrefix}-name`}
         label={t("name")}
-        help={t("nameHelp", { max: collectionNameMaxLength })}
         error={nameError}
       >
         {({ describedBy, invalid }) => (

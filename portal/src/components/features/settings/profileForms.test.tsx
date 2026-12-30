@@ -94,11 +94,11 @@ describe("ProfileDataForm", () => {
     expect(apiFetch).not.toHaveBeenCalled();
   });
 
-  it("profileDataForm_helpText_saysTheUsernameCannotBeChanged", () => {
+  it("profileDataForm_helpText_saysItDoesNotChangeTheUsername", () => {
     render(<ProfileDataForm profile={profile} />, { wrapper: IntlWrapper });
 
     expect(
-      screen.getByText(/it isn't your username: that one can't be changed/),
+      screen.getByText(/It doesn't change your username/),
     ).toBeInTheDocument();
   });
 
@@ -111,7 +111,7 @@ describe("ProfileDataForm", () => {
     await user.click(screen.getByRole("button", { name: "Save details" }));
 
     expect(screen.getByRole("alertdialog")).toHaveTextContent(
-      "your public ascents will stop being visible",
+      "Only your accepted followers will see your ascents",
     );
     expect(apiFetch).not.toHaveBeenCalled();
   });
@@ -157,7 +157,7 @@ describe("SlugForm", () => {
     render(<SlugForm slug="ruben" />, { wrapper: IntlWrapper });
 
     expect(
-      screen.getByText(/Changing it breaks every link you shared/),
+      screen.getByText(/the links you've already shared will stop working/),
     ).toBeInTheDocument();
   });
 

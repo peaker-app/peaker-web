@@ -82,15 +82,13 @@ afterEach(() => {
 });
 
 describe("DashboardStats", () => {
-  it("dashboardStats_available_showsTheFiguresWithTheEventualConsistencyNote", async () => {
+  it("dashboardStats_available_showsTheFiguresWithoutANote", async () => {
     serverFetch.mockResolvedValue(stats);
 
     await renderAsync(DashboardStats());
 
     expect(screen.getByText("12")).toBeInTheDocument();
-    expect(
-      screen.getByText("Updated in a few seconds."),
-    ).toBeInTheDocument();
+    expect(screen.queryByText(/few seconds/)).not.toBeInTheDocument();
   });
 
   it("dashboardStats_profileNotReadyYet_explainsInsteadOfShowingA404", async () => {

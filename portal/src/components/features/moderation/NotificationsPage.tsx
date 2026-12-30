@@ -179,7 +179,7 @@ export const NotificationsPage = ({ contactEmail }: { contactEmail: string }) =>
         </Button>
       ) : null}
       {entries.length === 0 && !query.hasNextPage ? (
-        <EmptyState title={t("emptyTitle")} description={t("emptyDescription")} />
+        <EmptyState title={t("emptyTitle")} />
       ) : (
         <InboxList entries={entries} contactEmail={contactEmail} onOpen={reading.open} />
       )}

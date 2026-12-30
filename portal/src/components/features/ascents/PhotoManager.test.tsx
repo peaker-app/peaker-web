@@ -67,7 +67,7 @@ describe("PhotoManager", () => {
     renderManager([]);
 
     expect(
-      screen.getByText("No photos yet. Add the ones you took on the summit."),
+      screen.getByText("No photos yet."),
     ).toBeInTheDocument();
     expect(screen.getByText("Add photo")).toBeInTheDocument();
   });

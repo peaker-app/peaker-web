@@ -44,7 +44,7 @@ describe("SuggestionSettingsCard", () => {
 
     await waitFor(() => expect(toggle).toBeEnabled());
     expect(toggle).not.toBeChecked();
-    expect(toggle).toHaveAccessibleDescription(expect.stringContaining("Only your public ascents"));
+    expect(toggle).toHaveAccessibleDescription(expect.stringContaining("only uses your public ascents"));
     expect(apiFetch).toHaveBeenCalledWith("social/me/suggestion-settings", undefined);
   });
 

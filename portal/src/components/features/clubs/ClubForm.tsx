@@ -114,7 +114,7 @@ export const ClubForm = ({ club }: ClubFormProps) => {
       {problem && !problem.field ? (
         <Alert variant="destructive" role="alert"><AlertDescription>{problem.message}</AlertDescription></Alert>
       ) : null}
-      <FormField id="club-name" label={t("name")} help={t("nameHelp", { max: clubNameMaxLength })} error={errorFor("name")}>
+      <FormField id="club-name" label={t("name")} help={t("nameHelp")} error={errorFor("name")}>
         {({ describedBy, invalid }) => (
           <Input id="club-name" dir="auto" maxLength={clubNameMaxLength} aria-invalid={invalid} aria-describedby={describedBy}
             value={draft.name} onChange={(event) => set({ name: event.target.value })} />

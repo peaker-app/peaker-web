@@ -12,8 +12,6 @@
     },
     "states": {
       "loading": "Loading…",
-      "emptyTitle": "Nothing here yet",
-      "emptyDescription": "There is no data to show for now.",
       "errorTitle": "Something went wrong",
       "retry": "Try again"
     },
@@ -27,29 +25,17 @@
       "summary": "Page {page} of {totalPages}"
     },
     "confirm": {
-      "cancel": "Cancel",
-      "confirm": "Confirm"
+      "cancel": "Cancel"
     },
     "breadcrumb": {
       "label": "Breadcrumb",
       "home": "Home"
-    },
-    "showMore": "Read more",
-    "showLess": "Show less",
-    "actions": {
-      "save": "Save",
-      "saved": "Saved",
-      "cancel": "Cancel",
-      "delete": "Delete",
-      "edit": "Edit",
-      "back": "Back"
     }
   },
   "nav": {
     "label": "Main navigation",
     "feed": "Feed",
     "openMenu": "Open menu",
-    "closeMenu": "Close menu",
     "home": "Home",
     "peaks": "Peaks",
     "nearby": "Nearby",
@@ -64,7 +50,6 @@
     "signIn": "Sign in",
     "signUp": "Create account",
     "signOut": "Sign out",
-    "accountMenu": "Account menu",
     "climbers": "Climbers",
     "requests": "Requests",
     "pendingRequests": "{count, plural, one {# pending request} other {# pending requests}}",
@@ -96,8 +81,8 @@
     "Public": "Public",
     "FollowersOnly": "Followers only",
     "Private": "Private",
-    "publicHint": "Anyone can see it on your public profile. If your profile is private, only your followers.",
-    "followersOnlyHint": "Only your accepted followers, even if your profile is public.",
+    "publicHint": "Anyone can see it. If your profile is private, only your followers.",
+    "followersOnlyHint": "Only your accepted followers.",
     "privateHint": "Only you can see it."
   },
   "conditions": {
@@ -131,14 +116,12 @@
     "highestAltitude": "Highest altitude",
     "lastAscent": "Last ascent",
     "none": "None yet",
-    "publicOnly": "Public ascents only",
-    "eventualConsistency": "Updated in a few seconds."
+    "publicOnly": "Public ascents only"
   },
   "landing": {
     "hero": {
       "title": "Every mountain on Earth, and every summit you reach",
       "subtitle": "Search peaks worldwide and keep a reliable log of your ascents.",
-      "searchCta": "Search peaks",
       "nearbyCta": "See peaks near me",
       "mostClimbedCta": "See the most climbed peaks"
     },
@@ -182,8 +165,7 @@
       "accessibleName": "{name}, {altitude} metres",
       "accessibleNameEstimated": "{name}, about {altitude} metres (estimated altitude)",
       "distance": "{value} away",
-      "ascents": "{count, plural, one {# ascent} other {# ascents}}",
-      "unknownCountry": "Unknown location"
+      "ascents": "{count, plural, one {# ascent} other {# ascents}}"
     },
     "link": {
       "heading": "The peak",
@@ -227,8 +209,6 @@
     "map": {
       "label": "Map of peaks",
       "textualAlternative": "The map is decorative: every peak is listed below with its coordinates.",
-      "zoomIn": "Zoom in",
-      "zoomOut": "Zoom out",
       "consentRequired": "The map loads from {mapProvider}, which will see your IP address.",
       "loadMap": "Load the map"
     },
@@ -245,7 +225,7 @@
       "apply": "Search here",
       "radius": "Search radius",
       "radiusValue": "{value} km",
-      "mapHint": "Click the map to move the starting point.",
+      "mapHint": "Pick another point on the map.",
       "noOrigin": "Pick a starting point to see the peaks around it.",
       "empty": "No peaks within {radius}",
       "emptyAction": "Widen the radius",
@@ -257,11 +237,10 @@
     "mostClimbed": {
       "title": "Most climbed peaks",
       "subtitle": "Ranked by the number of public ascents logged on Peaker.",
-      "empty": "There are no public ascents yet.",
-      "emptyHint": "Once climbers log public summits, they will show up here."
+      "empty": "There are no public ascents yet."
     },
     "catalogueEmpty": "The catalogue has no peaks yet.",
-    "catalogueEmptyHint": "Data is loaded from Wikidata; come back in a moment."
+    "catalogueEmptyHint": "Come back in a moment."
   },
   "peakDetail": {
     "photoCredit": {
@@ -285,9 +264,8 @@
     "actions": {
       "heading": "Actions",
       "logAscent": "Log an ascent",
-      "logAscentHint": "You'll need an account to log an ascent.",
       "addToCollection": "Add to a collection",
-      "addToCollectionHint": "You'll need an account to save peaks into collections."
+      "accountHint": "You'll need an account to log ascents and save peaks."
     },
     "followedClimbers": {
       "heading": "People you follow",
@@ -295,7 +273,7 @@
       "seeWho": "See who",
       "empty": "Nobody you follow has climbed this peak yet.",
       "dialogTitle": "People you follow who have climbed {peak}",
-      "dialogDescription": "Only ascents you can see on their own page count.",
+      "dialogDescription": "Only ascents you can see count.",
       "more": "See more",
       "close": "Close"
     },
@@ -345,12 +323,10 @@
         "date": "Date",
         "visibility": "Visibility",
         "actions": "Actions",
-        "view": "View",
         "edit": "Edit"
       },
       "empty": {
         "title": "You haven't logged any summit yet",
-        "body": "Every ascent you log shows up here, newest first.",
         "action": "Log your first summit"
       }
     },
@@ -369,14 +345,13 @@
       "full": "Maximum {max} photos.",
       "delete": "Delete photo {index} of {total}",
       "confirmTitle": "Delete this photo?",
-      "confirmBody": "It will be removed from the ascent and from our image storage. This can't be undone.",
+      "confirmBody": "This can't be undone.",
       "confirmAction": "Delete photo",
       "deleted": "Photo deleted.",
-      "empty": "No photos yet. Add the ones you took on the summit."
+      "empty": "No photos yet."
     },
     "danger": {
       "heading": "Danger zone",
-      "body": "Deleting an ascent also deletes its photos. This can't be undone.",
       "delete": "Delete ascent",
       "confirmTitle": "Delete this ascent?",
       "confirmBody": "{count, plural, =0 {The ascent will be deleted.} one {The ascent and its # photo will be deleted.} other {The ascent and its # photos will be deleted.}} This can't be undone.",
@@ -385,7 +360,6 @@
     },
     "card": {
       "accessibleName": "Ascent of {peak} on {date}",
-      "noPhoto": "No photo",
       "altitude": "{value} m"
     },
     "public": {
@@ -430,7 +404,6 @@
     },
     "form": {
       "name": "Name",
-      "nameHelp": "Up to {max} characters.",
       "description": "Description",
       "descriptionCounter": "{count} of {max} characters",
       "nameRequired": "Enter a name."
@@ -483,10 +456,9 @@
       "email": "Email address",
       "emailHelp": "We'll send you a link to confirm it.",
       "username": "Username",
-      "usernameHelp": "3 to 30 characters: letters, digits, dots, hyphens or underscores. It must start and end with a letter or digit, and can't have two separators in a row.",
-      "usernameCase": "Capitals are kept as you type them, but two usernames can't differ only in capitalisation.",
+      "usernameHelp": "3 to 30 characters: letters, digits, dots, hyphens and underscores.",
       "password": "Password",
-      "passwordHelp": "At least {min} characters. Length beats complexity.",
+      "passwordHelp": "At least {min} characters.",
       "showPassword": "Show password",
       "hidePassword": "Hide password",
       "identifier": "Email or username"
@@ -495,12 +467,10 @@
       "label": "Password strength",
       "weak": "Weak",
       "fair": "Fair",
-      "strong": "Strong",
-      "hint": "This is only a hint and never blocks you."
+      "strong": "Strong"
     },
     "register": {
       "title": "Create your account",
-      "subtitle": "Log the summits you reach, wherever they are.",
       "submit": "Create account",
       "submitting": "Creating account…",
       "haveAccount": "Already have an account?",
@@ -511,7 +481,6 @@
     },
     "login": {
       "title": "Sign in",
-      "subtitle": "Welcome back.",
       "submit": "Sign in",
       "submitting": "Signing in…",
       "noAccount": "Don't have an account?",
@@ -528,7 +497,6 @@
       "successTitle": "Your email is confirmed",
       "successBody": "You can now log your ascents.",
       "alreadyTitle": "Your email was already confirmed",
-      "alreadyBody": "Nothing else to do here.",
       "errorTitle": "We couldn't confirm your email",
       "errorBody": "This link isn't valid, has already been used, or has expired.",
       "missingToken": "This link has no token. Open the most recent email we sent you.",
@@ -539,12 +507,11 @@
     "resend": {
       "title": "Confirm your email",
       "body": "We've sent a link to your inbox. Open it to confirm your address.",
-      "warning": "Requesting a new link invalidates the previous ones: always use the most recent email.",
+      "warning": "Always use the most recent email: earlier links stop working.",
       "submit": "Resend link",
       "submitting": "Sending…",
       "sent": "Link sent. Check your inbox.",
       "cooldown": "You can ask for another link in <time>{value}</time>.",
-      "cooldownDisabled": "The button is disabled until the countdown ends.",
       "alreadyConfirmed": "Your email is already confirmed.",
       "goToDashboard": "Go to my activity"
     },
@@ -560,7 +527,6 @@
     },
     "resetPassword": {
       "title": "Choose a new password",
-      "subtitle": "This link works once and expires one hour after it was sent.",
       "newPassword": "New password",
       "submit": "Change my password",
       "submitting": "Changing…",
@@ -575,7 +541,6 @@
     "greeting": {
       "title": "Your activity",
       "titleNamed": "Hello, {name}",
-      "body": "Log the summits you reach and keep track of them.",
       "logAscent": "Log a summit"
     },
     "unconfirmed": {
@@ -596,20 +561,12 @@
     },
     "empty": {
       "title": "You haven't logged a summit yet",
-      "body": "Search for the mountain you climbed and log the date, the route and your photos.",
       "action": "Log your first summit"
     }
   },
   "ascentForm": {
     "newTitle": "Log a summit",
     "editTitle": "Edit ascent",
-    "steps": {
-      "peak": "Peak",
-      "date": "Date",
-      "photos": "Photos",
-      "details": "Details",
-      "visibility": "Visibility"
-    },
     "peak": {
       "label": "Which mountain did you climb?",
       "placeholder": "Start typing a name…",
@@ -622,8 +579,7 @@
       "lockedHelp": "To correct the peak, delete this ascent and log it again."
     },
     "date": {
-      "label": "Ascent date",
-      "help": "It can't be in the future."
+      "label": "Ascent date"
     },
     "photos": {
       "label": "Photos",
@@ -667,13 +623,12 @@
       "retry": "Try again"
     },
     "catalogueUnavailable": {
-      "title": "The peak catalogue isn't responding",
-      "retry": "Try again"
+      "title": "The peak catalogue isn't responding"
     },
     "tagged": {
       "label": "Companions on Peaker",
-      "help": "Search by name or username. They'll get a notice and can remove themselves at any time.",
-      "privateDisabled": "Private ascents can't have tags. Change the visibility to tag your companions.",
+      "help": "They'll be notified and can remove themselves at any time.",
+      "privateDisabled": "Private ascents can't have tags.",
       "placeholder": "Search climbers…",
       "counter": "{count} of {max} companions",
       "full": "You've reached the maximum of {max} companions.",
@@ -905,7 +860,7 @@
         "tooLarge": "The image can't be larger than {size} MB.",
         "unsupported": "Only JPEG, PNG and WebP images are supported.",
         "confirmRemoveTitle": "Remove your photo?",
-        "confirmRemoveBody": "Your profile will show your initials instead. You can upload a new one whenever you want.",
+        "confirmRemoveBody": "Your initials will be shown instead.",
         "confirmRemoveAction": "Remove photo",
         "removed": "Photo removed.",
         "uploaded": "Photo updated."
@@ -913,15 +868,15 @@
       "data": {
         "heading": "Your details",
         "displayName": "Display name",
-        "displayNameHelp": "How other climbers see you. It doesn't have to be unique, and it isn't your username: that one can't be changed.",
+        "displayNameHelp": "How others see you. It doesn't change your username.",
         "bio": "Bio",
         "bioCounter": "{count} of {max} characters",
         "country": "Country",
         "countryPlaceholder": "No country",
         "visibility": "Profile visibility",
-        "visibilityHelp": "A private profile still appears in search with your name and avatar, but only your approved followers see your ascents, bio and stats. When you make it public, pending requests are accepted automatically.",
+        "visibilityHelp": "When private, only your accepted followers see your ascents, bio and stats; you still appear in search. When you go public, pending requests are accepted automatically.",
         "confirmPrivateTitle": "Make your profile private?",
-        "confirmPrivateBody": "Anyone opening your public address will get a not-found page, and your public ascents will stop being visible. You can undo this whenever you want.",
+        "confirmPrivateBody": "Only your accepted followers will see your ascents, bio and stats. You can undo this whenever you want.",
         "confirmPrivateAction": "Make it private",
         "save": "Save details",
         "saved": "Details saved."
@@ -929,16 +884,15 @@
       "slug": {
         "heading": "Public address",
         "label": "Your address",
-        "preview": "This is where your public profile lives.",
-        "warning": "Changing it breaks every link you shared with the old address: there is no redirect.",
-        "help": "Lowercase letters, digits and hyphens, up to {max} characters.",
+        "warning": "If you change it, the links you've already shared will stop working.",
+        "help": "Lowercase letters, digits and hyphens.",
         "save": "Save address",
         "saved": "Address saved."
       },
       "suggestions": {
         "heading": "Suggestions",
         "label": "Suggest me to other climbers",
-        "help": "You appear in “Who to follow” for people who have climbed the same peaks as you or are from your country. Only your public ascents and your profile's country count; if your profile is private, the reason isn't shown. Turning it off doesn't change the suggestions you see.",
+        "help": "You appear in “Who to follow” for people who share peaks or a country with you. It only uses your public ascents and your country.",
         "enabled": "You'll appear in suggestions again.",
         "disabled": "You'll no longer appear in other climbers' suggestions."
       }
@@ -957,13 +911,10 @@
         "signOutAll": "Sign out on all devices"
       },
       "preferences": {
-        "heading": "Language and units",
-        "units": "Units",
-        "metric": "Metres"
+        "heading": "Language"
       },
       "danger": {
         "heading": "Danger zone",
-        "body": "Closing your account deletes everything you've logged.",
         "close": "Close my account",
         "confirmTitle": "Close your account?",
         "consequences": {
@@ -979,7 +930,7 @@
       },
       "privacy": {
         "heading": "Your data",
-        "body": "Download everything Peaker holds about you: your account, your profile, your collections and every ascent with its photos.",
+        "body": "Your account, your profile, your collections and your ascents with their photos.",
         "download": "Download my data"
       }
     }
@@ -1057,7 +1008,7 @@
     },
     "requests": {
       "title": "Follow requests",
-      "intro": "People who request to follow you can't see your ascents or bio until you accept.",
+      "intro": "Until you accept, they can't see your ascents or bio.",
       "tabsLabel": "Requests",
       "tabs": {
         "received": "Received",
@@ -1076,11 +1027,10 @@
       "empty": {
         "received": {
           "title": "You have no pending requests",
-          "description": "Requests only arrive if your profile is private: a public profile is followed directly."
+          "description": "You only get them if your profile is private."
         },
         "sent": {
-          "title": "You have no sent requests",
-          "description": "When you request to follow a private profile, the request stays here until they answer."
+          "title": "You have no sent requests"
         }
       },
       "cardsUnavailable": "We couldn't load the names of these requests."
@@ -1107,7 +1057,7 @@
     },
     "blocked": {
       "title": "Blocked",
-      "intro": "People on this list can't follow you or see your profile while signed in, and you can't see theirs. They aren't notified.",
+      "intro": "They can't follow you or see your profile while signed in, and you can't see theirs.",
       "since": "Blocked {when}",
       "unblock": "Unblock",
       "unblockLabel": "Unblock {name}",
@@ -1151,7 +1101,6 @@
   },
   "feed": {
     "title": "Feed",
-    "intro": "Ascents by the people you follow, newest first.",
     "loadMore": "Load more",
     "loadingMore": "Loading…",
     "loaded": "{count, plural, =0 {No new entries} one {# new entry} other {# new entries}}",
@@ -1244,9 +1193,7 @@
     },
     "notifications": {
       "title": "Notifications",
-      "intro": "This is where we tell you who follows you or wants to, about kudos and comments on your ascents, about your clubs and about moderation decisions on your content.",
       "emptyTitle": "You have no notifications",
-      "emptyDescription": "When someone follows you, values your ascents or invites you to a club, you'll see it here.",
       "loadMore": "Load more",
       "loadingMore": "Loading…",
       "loaded": "{count, plural, =0 {No more notifications} one {# more notification} other {# more notifications}}"
@@ -1331,7 +1278,7 @@
       "save": "Save",
       "delete": "Delete",
       "deleteTitle": "Delete this comment?",
-      "deleteDescription": "It will be deleted for good. This can't be undone."
+      "deleteDescription": "This can't be undone."
     }
   },
   "clubs": {
@@ -1368,7 +1315,7 @@
       "withdraw": "Withdraw request",
       "leave": "Leave",
       "requested": "Request awaiting approval.",
-      "ownerHint": "You're the owner. To leave the club, first transfer ownership from member management.",
+      "ownerHint": "To leave the club, transfer ownership first.",
       "refused": "You can't join this club.",
       "requestSent": "Request sent to {name}.",
       "done": {
@@ -1388,16 +1335,16 @@
       "manage": "Manage members",
       "edit": "Edit club",
       "cardOnlyTitle": "Private club",
-      "cardOnlyDescription": "Only its members see the description and the member list. Request to join to be part of it.",
+      "cardOnlyDescription": "Only its members see the description and the member list.",
       "metaDescription": "{name}, a mountain club on Peaker."
     },
     "form": {
       "createTitle": "Create club",
       "editTitle": "Edit club",
       "name": "Name",
-      "nameHelp": "Between 3 and {max} characters. It has to be unique.",
+      "nameHelp": "At least 3 characters.",
       "slug": "Address",
-      "slugHelp": "Optional: if you leave it empty it's created from the name. It will be /clubs/{slug}.",
+      "slugHelp": "If you leave it empty, it's created from the name: /clubs/{slug}.",
       "slugEditHelp": "If you change it, old links will stop working. Now: /clubs/{slug}.",
       "description": "Description",
       "descriptionHelp": "{count} of {max} characters.",
@@ -1416,7 +1363,6 @@
     },
     "delete": {
       "heading": "Delete the club",
-      "description": "The club and all its memberships are deleted. This can't be undone.",
       "action": "Delete the club",
       "confirmTitle": "Delete {name}?",
       "confirmBody": "The club and its memberships will be gone for good.",
@@ -1484,7 +1430,6 @@
     },
     "mine": {
       "title": "My clubs",
-      "intro": "The clubs you belong to, your pending requests and your invitations.",
       "create": "Create club",
       "invitationsHeading": "Invitations",
       "accept": "Accept",
@@ -1529,8 +1474,7 @@
       "close": "Close"
     },
     "activity": {
-      "empty": "There's no activity you can see",
-      "emptyHint": "Members' ascents show up here, each with the visibility its author chose."
+      "empty": "There's no activity you can see"
     },
     "ranking": {
       "caption": "Club members ranked by {metric}",
@@ -1547,7 +1491,7 @@
       },
       "position": "Position",
       "climber": "Climber",
-      "onlyPublic": "Only public ascents of current members count. Accumulated metres add up the summit altitude of each ascent.",
+      "onlyPublic": "Only public ascents of current members count.",
       "empty": "Nobody has scored in this period yet",
       "me": {
         "ranked": "You are in position {position} with {value}.",
@@ -1556,10 +1500,11 @@
       },
       "toggle": {
         "label": "Appear in the ranking",
-        "help": "If you turn it off, you disappear from this club's ranking, but your ascents still count towards its peaks.",
+        "help": "If you turn it off, you leave the ranking; your ascents still count towards the club's peaks.",
         "enabled": "You appear in the ranking again",
         "disabled": "You no longer appear in the ranking"
-      }
+      },
+      "altitudeHint": "The summit altitude of each ascent is added up."
     }
   },
   "notifications": {
@@ -1588,7 +1533,7 @@
     },
     "page": {
       "heading": "Challenges",
-      "note": "Your public ascents of the month count from the day you join. Complete it and you keep the badge forever.",
+      "note": "Your public ascents of the month count from the day you join.",
       "current": "This month",
       "upcoming": "Next month",
       "emptyCurrent": "There are no challenges this month.",
@@ -1611,11 +1556,10 @@
     },
     "admin": {
       "heading": "Challenge admin",
-      "intro": "Publish each month's challenges. The title is generated in all five languages from the type, goal and month.",
       "form": {
         "legend": "Publish a challenge",
         "month": "Month",
-        "monthHelp": "The challenge covers the whole calendar month. Current or future months only.",
+        "monthHelp": "Current or future months only.",
         "kind": "Challenge type",
         "kinds": {
           "Ascents": "Number of summits",

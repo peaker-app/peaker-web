@@ -81,7 +81,7 @@ describe("PeakActions", () => {
 
     await waitFor(() =>
       expect(
-        screen.getByText("You'll need an account to log an ascent."),
+        screen.getByText("You'll need an account to log ascents and save peaks."),
       ).toBeInTheDocument(),
     );
   });

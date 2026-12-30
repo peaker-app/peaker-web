@@ -34,7 +34,6 @@ export const DeleteClubSection = ({ club }: { club: ClubDetailResponse }) => {
   return (
     <section className="flex max-w-xl flex-col gap-3 rounded-md border border-destructive p-4">
       <h2 className="text-lg leading-relaxed font-semibold text-start">{t("heading")}</h2>
-      <p className="text-sm leading-relaxed text-muted-foreground text-start">{t("description")}</p>
       <Button variant="destructive" className="self-start" onClick={() => setOpen(true)}>{t("action")}</Button>
       <ConfirmDialog
         open={open}

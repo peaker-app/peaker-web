@@ -25,10 +25,7 @@ export default async function MyClubsRoute({ params }: MyClubsRouteProps) {
   return (
     <div className="flex flex-col gap-6">
       <header className="flex flex-wrap items-start justify-between gap-4">
-        <div className="flex flex-col gap-2">
-          <h1 className="text-3xl leading-relaxed font-semibold text-start">{t("title")}</h1>
-          <p className="max-w-prose text-sm leading-relaxed text-muted-foreground text-start">{t("intro")}</p>
-        </div>
+        <h1 className="text-3xl leading-relaxed font-semibold text-start">{t("title")}</h1>
         <Button asChild>
           <Link href="/dashboard/clubs/new">{t("create")}</Link>
         </Button>
