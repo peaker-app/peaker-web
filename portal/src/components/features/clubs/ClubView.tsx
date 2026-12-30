@@ -54,7 +54,7 @@ const ClubHeader = ({ club, viewerId }: ClubViewProps) => {
       <div className="flex min-w-0 items-center gap-4">
         <ProfileAvatar displayName={club.name} avatarUrl={club.avatarUrl} alt={t("detail.avatarAlt", { name: club.name })} />
         <div className="flex min-w-0 flex-col gap-1">
-          <h1 dir="auto" className="text-3xl leading-relaxed font-semibold text-start wrap-break-word">{club.name}</h1>
+          <h1 className="text-3xl leading-relaxed font-semibold text-start wrap-break-word"><bdi>{club.name}</bdi></h1>
           <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
             <span>{t("card.members", { count: club.memberCount })}</span>
             {club.visibility === "Private" ? (
@@ -98,7 +98,7 @@ export const ClubView = ({ club, viewerId }: ClubViewProps) => {
       ) : (
         <>
           {club.description ? (
-            <p dir="auto" className="max-w-prose leading-relaxed whitespace-pre-wrap text-start">{club.description}</p>
+            <p dir="auto" className="w-fit max-w-prose leading-relaxed whitespace-pre-wrap text-start">{club.description}</p>
           ) : null}
           <ClubTabs club={club} viewerId={viewerId} />
         </>

@@ -156,7 +156,7 @@ export default async function AscentDetailPage({
               </h2>
               <p
                 dir="auto"
-                className="max-w-prose leading-relaxed whitespace-pre-wrap text-start"
+                className="w-fit max-w-prose leading-relaxed whitespace-pre-wrap text-start"
               >
                 {ascent.routeNotes}
               </p>
@@ -168,7 +168,7 @@ export default async function AscentDetailPage({
               <h2 className="text-lg leading-relaxed font-semibold text-start">
                 {notes("companionsHeading")}
               </h2>
-              <p dir="auto" className="max-w-prose leading-relaxed text-start">
+              <p dir="auto" className="w-fit max-w-prose leading-relaxed text-start">
                 {ascent.companions}
               </p>
             </section>

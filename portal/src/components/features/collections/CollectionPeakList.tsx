@@ -56,10 +56,9 @@ export const CollectionPeakList = ({
             <div className="flex flex-col gap-1">
               <Link
                 href={`/peaks/${peak.peakId}`}
-                dir="auto"
                 className="font-medium hover:underline"
               >
-                {peak.peakName}
+                <bdi>{peak.peakName}</bdi>
               </Link>
               <span className="text-sm text-muted-foreground">
                 {altitude(peak.peakAltitudeMeters)}

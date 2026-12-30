@@ -20,8 +20,8 @@ export interface PhotoGalleryProps {
   reportableAscentId?: string;
 }
 
-const thumbnailWidth = 320;
-const thumbnailHeight = 240;
+const thumbnailWidth = 480;
+const thumbnailHeight = 360;
 
 export const PhotoGallery = ({ photos, peakName, reportableAscentId }: PhotoGalleryProps) => {
   const t = useTranslations("ascents.gallery");
@@ -79,7 +79,7 @@ export const PhotoGallery = ({ photos, peakName, reportableAscentId }: PhotoGall
                 alt={t("photoAlt", { index: index + 1, peak: peakName })}
                 width={thumbnailWidth}
                 height={thumbnailHeight}
-                className="h-40 w-full object-cover"
+                className="h-40 w-full object-cover lg:h-56"
               />
             </button>
           </li>

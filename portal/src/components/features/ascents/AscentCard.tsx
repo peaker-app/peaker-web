@@ -62,14 +62,13 @@ export const AscentCard = ({
       <div className="min-w-0 flex-1">
         <Link
           href={href}
-          dir="auto"
           aria-label={t("accessibleName", {
             peak: ascent.peakName,
             date: readableDate,
           })}
           className="block wrap-break-word text-start font-medium hover:underline"
         >
-          {ascent.peakName}
+          <bdi>{ascent.peakName}</bdi>
         </Link>
         <p className="text-sm leading-relaxed text-muted-foreground">
           {t("altitude", {

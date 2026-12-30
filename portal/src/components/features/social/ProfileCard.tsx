@@ -22,14 +22,13 @@ const CardName = ({ card, linked }: { card: ProfileCardResponse; linked: boolean
   linked ? (
     <Link
       href={`/climbers/${card.slug}`}
-      dir="auto"
       className="wrap-break-word text-start font-medium outline-none after:absolute after:inset-0"
     >
-      {card.displayName}
+      <bdi>{card.displayName}</bdi>
     </Link>
   ) : (
-    <span dir="auto" className="wrap-break-word text-start font-medium">
-      {card.displayName}
+    <span className="wrap-break-word text-start font-medium">
+      <bdi>{card.displayName}</bdi>
     </span>
   );
 

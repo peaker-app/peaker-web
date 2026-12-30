@@ -65,7 +65,7 @@ describe("EditAscentForm", () => {
   it("editAscentForm_peak_isReadOnlyAndExplainsWhy", () => {
     render(<EditAscentForm ascent={ascent} />, { wrapper: Wrapper });
 
-    expect(screen.getByText("Aneto").tagName).toBe("OUTPUT");
+    expect(screen.getByText("Aneto").closest("output")).toBeInTheDocument();
     expect(
       screen.getByText(
         "To correct the peak, delete this ascent and log it again.",

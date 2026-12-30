@@ -56,11 +56,11 @@ export const SocialNotificationCard = ({ entry, actor, onOpen }: SocialNotificat
       <ProfileAvatar displayName={name} avatarUrl={actor?.avatarUrl ?? null} alt="" size="sm" />
       <div className="flex min-w-0 flex-1 flex-col gap-0.5">
         {href ? (
-          <Link href={href} dir="auto" onClick={() => onOpen(entry)} className="wrap-break-word text-start font-medium outline-none after:absolute after:inset-0">
+          <Link href={href} onClick={() => onOpen(entry)} className="wrap-break-word text-start font-medium outline-none after:absolute after:inset-0">
             {message}
           </Link>
         ) : (
-          <span dir="auto" className="wrap-break-word text-start font-medium">{message}</span>
+          <span className="wrap-break-word text-start font-medium">{message}</span>
         )}
         <p className="text-sm leading-relaxed text-muted-foreground text-start">
           {format.dateTime(new Date(entry.createdAtUtc), { dateStyle: "medium", timeStyle: "short" })}

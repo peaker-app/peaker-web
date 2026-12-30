@@ -31,8 +31,8 @@ const WhoButton = ({ peak, onChoose }: { peak: ClubPeakResponse; onChoose: PeakC
 };
 
 const PeakLink = ({ peak }: { peak: ClubPeakResponse }) => (
-  <Link href={`/peaks/${peak.peakId}`} dir="auto" className="wrap-break-word font-medium hover:underline">
-    {peak.peakName}
+  <Link href={`/peaks/${peak.peakId}`} className="wrap-break-word font-medium hover:underline">
+    <bdi>{peak.peakName}</bdi>
   </Link>
 );
 

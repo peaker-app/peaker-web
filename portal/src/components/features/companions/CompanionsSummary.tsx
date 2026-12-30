@@ -10,7 +10,7 @@ export const CompanionsSummary = ({ cards }: { cards: readonly ProfileCardRespon
   }
 
   return (
-    <span dir="auto" className="text-sm leading-relaxed text-muted-foreground">
+    <span className="text-sm leading-relaxed text-muted-foreground">
       {t("summary", { first: first.displayName, others: cards.length - 1 })}
     </span>
   );

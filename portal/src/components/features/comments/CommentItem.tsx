@@ -110,7 +110,7 @@ export const CommentItem = ({ comment, author, mode, onEdit, onDelete }: Comment
           onCancel={() => setEditing(false)}
         />
       ) : (
-        <p dir="auto" className="max-w-prose leading-relaxed whitespace-pre-wrap wrap-break-word text-start">
+        <p dir="auto" className="w-fit max-w-prose leading-relaxed whitespace-pre-wrap wrap-break-word text-start">
           {comment.body}
         </p>
       )}

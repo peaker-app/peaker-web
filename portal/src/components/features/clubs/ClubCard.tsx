@@ -24,10 +24,9 @@ export const ClubCard = ({ club, meta, actions }: ClubCardProps) => {
         <div className="flex min-w-0 flex-col gap-1">
           <Link
             href={clubHref(club)}
-            dir="auto"
             className="wrap-break-word text-start font-medium outline-none after:absolute after:inset-0"
           >
-            {club.name}
+            <bdi>{club.name}</bdi>
           </Link>
           <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
             <span>{t("members", { count: club.memberCount })}</span>

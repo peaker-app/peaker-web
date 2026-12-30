@@ -51,7 +51,7 @@ const TaggedList = ({
               href={`/ascents/${ascent.id}`}
               meta={
                 author ? (
-                  <span dir="auto" className="text-sm leading-relaxed text-muted-foreground">
+                  <span className="text-sm leading-relaxed text-muted-foreground">
                     {t("taggedBy", { name: author.displayName })}
                   </span>
                 ) : null
