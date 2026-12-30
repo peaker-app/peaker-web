@@ -10,7 +10,6 @@ export const DashboardStats = async () => {
     endpoints.profiles.myStats,
   );
   const t = await getTranslations("dashboard");
-  const figures = await getTranslations("stats");
   const common = await getTranslations("common.states");
 
   if (stats.status === "pending") {
@@ -31,7 +30,7 @@ export const DashboardStats = async () => {
       <h2 className="text-lg leading-relaxed font-semibold text-start">
         {t("stats.heading")}
       </h2>
-      <StatsGrid stats={stats.data} note={figures("eventualConsistency")} />
+      <StatsGrid stats={stats.data} />
     </section>
   );
 };

@@ -12,7 +12,7 @@ const signIn = async (page: Page) => {
   await page.getByLabel("Email or username", { exact: true }).fill(fixtures.validUsername);
   await page.getByLabel("Password", { exact: true }).fill(fixtures.validPassword);
   await page.getByRole("button", { name: "Sign in" }).click();
-  await expect(page).toHaveURL(/\/en\/dashboard$/);
+  await expect(page).toHaveURL(/\/en$/);
 };
 
 const recordBffCalls = (page: Page) => {
@@ -60,13 +60,27 @@ test.describe("SC-16 · ajustes de perfil", () => {
     ]);
   });
 
+  test("el interruptor de sugerencias guarda al momento y avisa", async ({ page }) => {
+    const calls = recordBffCalls(page);
+    await page.goto("/en/dashboard/settings/profile");
+    const toggle = page.getByRole("switch", { name: "Suggest me to other climbers" });
+
+    await expect(toggle).toBeChecked();
+    await expect(toggle).toBeEnabled();
+    await toggle.click();
+
+    await expect(page.getByText("You'll no longer appear in other climbers' suggestions.")).toBeVisible();
+    await expect(toggle).not.toBeChecked();
+    expect(calls.filter((call) => call.startsWith("PUT"))).toEqual(["PUT social/me/suggestion-settings"]);
+  });
+
   test("la ayuda avisa de que el nombre de usuario no se cambia", async ({
     page,
   }) => {
     await page.goto("/en/dashboard/settings/profile");
 
     await expect(
-      page.getByText(/it isn't your username: that one can't be changed/),
+      page.getByText(/It doesn't change your username/),
     ).toBeVisible();
   });
 
@@ -118,7 +132,7 @@ test.describe("SC-16 · ajustes de perfil", () => {
     await page.getByRole("button", { name: "Save details" }).click();
 
     await expect(page.getByRole("alertdialog")).toContainText(
-      "your public ascents will stop being visible",
+      "Only your accepted followers will see your ascents",
     );
     expect(calls.filter((call) => call.startsWith("PUT"))).toEqual([]);
 
@@ -197,8 +211,9 @@ test.describe("SC-17 · ajustes de cuenta", () => {
     await expect(page.getByText(/15 minutes/)).toHaveCount(0);
   });
 
-  test("las preferencias solo ofrecen metros", async ({ page }) => {
-    await expect(page.getByText("Units: Metres")).toBeVisible();
+  test("las preferencias solo ofrecen el idioma", async ({ page }) => {
+    await expect(page.getByRole("heading", { name: "Language", exact: true })).toBeVisible();
+    await expect(page.getByText(/Units/)).toHaveCount(0);
     await expect(page.getByText(/feet/i)).toHaveCount(0);
   });
 

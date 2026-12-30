@@ -56,18 +56,34 @@ afterEach(() => {
 });
 
 describe("Sidebar", () => {
-  it("sidebar_withoutAProfileYet_listsTheFiveSections", async () => {
+  it("sidebar_withoutAProfileYet_listsTheElevenSections", async () => {
     pathname.mockReturnValue("/dashboard");
     render(<Sidebar />, { wrapper: Wrapper });
 
     await waitFor(() => expect(apiFetch).toHaveBeenCalledWith("profiles/me"));
     expect(screen.getAllByRole("link").map((link) => link.textContent)).toEqual([
+      "Feed",
       "My activity",
       "My ascents",
       "Collections",
+      "Requests",
+      "Clubs",
+      "Challenges",
+      "Notifications",
       "Profile",
       "Account",
+      "Blocked",
     ]);
+  });
+
+  it("sidebar_forAnAdmin_addsTheChallengeAdministrationLast", async () => {
+    pathname.mockReturnValue("/dashboard");
+    render(<Sidebar isAdmin />, { wrapper: Wrapper });
+
+    await waitFor(() => expect(apiFetch).toHaveBeenCalledWith("profiles/me"));
+    const links = screen.getAllByRole("link");
+    expect(links.at(-1)).toHaveTextContent("Admin · Challenges");
+    expect(links.at(-1)).toHaveAttribute("href", "/dashboard/admin/challenges");
   });
 
   it("sidebar_withAProfile_addsPublicProfileUnderProfile", async () => {
@@ -79,12 +95,18 @@ describe("Sidebar", () => {
       expect(
         screen.getAllByRole("link").map((link) => link.textContent),
       ).toEqual([
+        "Feed",
         "My activity",
         "My ascents",
         "Collections",
+        "Requests",
+        "Clubs",
+        "Challenges",
+        "Notifications",
         "Profile",
         "Public profile",
         "Account",
+        "Blocked",
       ]),
     );
     expect(
@@ -144,6 +166,39 @@ describe("Sidebar", () => {
     );
   });
 
+  it("sidebar_notificationsRoute_marksNotificationsAsCurrent", () => {
+    pathname.mockReturnValue("/dashboard/notifications");
+    render(<Sidebar />, { wrapper: Wrapper });
+
+    expect(screen.getByRole("link", { name: "Notifications" })).toHaveAttribute("aria-current", "page");
+    expect(screen.getByRole("link", { name: "Notifications" })).toHaveAttribute("href", "/dashboard/notifications");
+  });
+
+  it("sidebar_blockedRoute_marksOnlyBlockedAsCurrent", () => {
+    pathname.mockReturnValue("/dashboard/settings/blocked");
+    render(<Sidebar />, { wrapper: Wrapper });
+
+    expect(screen.getByRole("link", { name: "Blocked" })).toHaveAttribute(
+      "href",
+      "/dashboard/settings/blocked",
+    );
+    expect(screen.getByRole("link", { name: "Blocked" })).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
+    expect(screen.getByRole("link", { name: "Account" })).not.toHaveAttribute(
+      "aria-current",
+    );
+  });
+
+  it.each(["/", "/dashboard/feed"])("sidebar_feedOrTheHome_%s_marksFeedAsCurrent", (path) => {
+    pathname.mockReturnValue(path);
+    render(<Sidebar />, { wrapper: Wrapper });
+
+    expect(screen.getByRole("link", { name: "Feed" })).toHaveAttribute("aria-current", "page");
+    expect(screen.getByRole("link", { name: "My activity" })).not.toHaveAttribute("aria-current");
+  });
+
   it("sidebar_navigation_hasAnAccessibleName", () => {
     pathname.mockReturnValue("/dashboard");
     render(<Sidebar />, { wrapper: Wrapper });
@@ -151,5 +206,29 @@ describe("Sidebar", () => {
     expect(
       screen.getByRole("navigation", { name: "Main navigation" }),
     ).toBeInTheDocument();
+  });
+
+  it("sidebar_pendingRequests_showsACappedBadgeWithAnAccessibleCount", async () => {
+    apiFetch.mockImplementation((path: string) =>
+      path.startsWith("social/follow-requests")
+        ? Promise.resolve({ items: [], page: 1, size: 1, totalCount: 12, totalPages: 12 })
+        : Promise.reject(new Error("no profile")),
+    );
+    pathname.mockReturnValue("/dashboard");
+    render(<Sidebar />, { wrapper: Wrapper });
+
+    expect(await screen.findByText("9+")).toBeInTheDocument();
+    expect(screen.getByText("12 pending requests")).toBeInTheDocument();
+    expect(apiFetch).toHaveBeenCalledWith("social/follow-requests?page=1&size=1");
+  });
+
+  it("sidebar_noPendingRequests_showsNoBadge", async () => {
+    pathname.mockReturnValue("/dashboard");
+    render(<Sidebar />, { wrapper: Wrapper });
+
+    await waitFor(() =>
+      expect(apiFetch).toHaveBeenCalledWith("social/follow-requests?page=1&size=1"),
+    );
+    expect(screen.getByRole("link", { name: "Requests" })).toBeInTheDocument();
   });
 });

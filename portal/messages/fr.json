@@ -12,8 +12,6 @@
     },
     "states": {
       "loading": "Chargement…",
-      "emptyTitle": "Rien à afficher pour l'instant",
-      "emptyDescription": "Il n'y a pas encore de données à afficher.",
       "errorTitle": "Une erreur est survenue",
       "retry": "Réessayer"
     },
@@ -27,28 +25,17 @@
       "summary": "Page {page} sur {totalPages}"
     },
     "confirm": {
-      "cancel": "Annuler",
-      "confirm": "Confirmer"
+      "cancel": "Annuler"
     },
     "breadcrumb": {
       "label": "Fil d'Ariane",
       "home": "Accueil"
-    },
-    "showMore": "Lire la suite",
-    "showLess": "Réduire",
-    "actions": {
-      "save": "Enregistrer",
-      "saved": "Enregistré",
-      "cancel": "Annuler",
-      "delete": "Supprimer",
-      "edit": "Modifier",
-      "back": "Retour"
     }
   },
   "nav": {
     "label": "Navigation principale",
+    "feed": "Fil",
     "openMenu": "Ouvrir le menu",
-    "closeMenu": "Fermer le menu",
     "home": "Accueil",
     "peaks": "Sommets",
     "nearby": "À proximité",
@@ -59,10 +46,18 @@
     "profile": "Profil",
     "publicProfile": "Profil public",
     "account": "Compte",
+    "blocked": "Bloqués",
     "signIn": "Se connecter",
     "signUp": "Créer un compte",
     "signOut": "Se déconnecter",
-    "accountMenu": "Menu du compte"
+    "climbers": "Grimpeurs",
+    "requests": "Demandes",
+    "pendingRequests": "{count, plural, one {# demande en attente} other {# demandes en attente}}",
+    "notifications": "Notifications",
+    "clubs": "Clubs",
+    "unreadNotifications": "{count, plural, one {# notification non lue} other {# notifications non lues}}",
+    "challenges": "Défis",
+    "adminChallenges": "Administration · Défis"
   },
   "footer": {
     "tagline": "Explorez les montagnes du monde entier et consignez vos ascensions.",
@@ -72,7 +67,8 @@
       "notice": "Mentions légales",
       "privacy": "Confidentialité",
       "cookies": "Cookies",
-      "terms": "Conditions d'utilisation"
+      "terms": "Conditions d'utilisation",
+      "report": "Signaler un contenu illicite"
     }
   },
   "units": {
@@ -83,8 +79,10 @@
   "visibility": {
     "label": "Visibilité",
     "Public": "Publique",
+    "FollowersOnly": "Abonnés uniquement",
     "Private": "Privée",
-    "publicHint": "Tout le monde peut la voir sur votre profil public.",
+    "publicHint": "Tout le monde peut la voir. Si votre profil est privé, seulement vos abonnés.",
+    "followersOnlyHint": "Seulement vos abonnés acceptés.",
     "privateHint": "Vous seul pouvez la voir."
   },
   "conditions": {
@@ -118,14 +116,12 @@
     "highestAltitude": "Altitude maximale",
     "lastAscent": "Dernière ascension",
     "none": "Aucune pour l'instant",
-    "publicOnly": "Ascensions publiques uniquement",
-    "eventualConsistency": "Mise à jour dans quelques secondes."
+    "publicOnly": "Ascensions publiques uniquement"
   },
   "landing": {
     "hero": {
       "title": "Toutes les montagnes du monde, et tous les sommets que vous atteignez",
       "subtitle": "Explorez les sommets du monde entier et tenez un journal fiable de vos ascensions.",
-      "searchCta": "Rechercher des sommets",
       "nearbyCta": "Voir les sommets près de moi",
       "mostClimbedCta": "Voir les sommets les plus gravis"
     },
@@ -169,8 +165,7 @@
       "accessibleName": "{name}, {altitude} mètres",
       "accessibleNameEstimated": "{name}, environ {altitude} mètres (altitude estimée)",
       "distance": "à {value}",
-      "ascents": "{count, plural, one {# ascension} other {# ascensions}}",
-      "unknownCountry": "Localisation inconnue"
+      "ascents": "{count, plural, one {# ascension} other {# ascensions}}"
     },
     "link": {
       "heading": "Le sommet",
@@ -214,8 +209,6 @@
     "map": {
       "label": "Carte des sommets",
       "textualAlternative": "La carte est décorative : chaque sommet est listé ci-dessous avec ses coordonnées.",
-      "zoomIn": "Zoomer",
-      "zoomOut": "Dézoomer",
       "consentRequired": "La carte est chargée depuis {mapProvider}, qui verra votre adresse IP.",
       "loadMap": "Charger la carte"
     },
@@ -232,7 +225,7 @@
       "apply": "Chercher ici",
       "radius": "Rayon de recherche",
       "radiusValue": "{value} km",
-      "mapHint": "Cliquez sur la carte pour déplacer le point de départ.",
+      "mapHint": "Choisissez un autre point sur la carte.",
       "noOrigin": "Choisissez un point de départ pour voir les sommets alentour.",
       "empty": "Aucun sommet dans un rayon de {radius}",
       "emptyAction": "Élargir le rayon",
@@ -244,11 +237,10 @@
     "mostClimbed": {
       "title": "Sommets les plus gravis",
       "subtitle": "Classés selon le nombre d'ascensions publiques enregistrées sur Peaker.",
-      "empty": "Il n'y a pas encore d'ascensions publiques.",
-      "emptyHint": "Dès que des montagnards enregistreront des sommets publics, ils apparaîtront ici."
+      "empty": "Il n'y a pas encore d'ascensions publiques."
     },
     "catalogueEmpty": "Le catalogue ne contient encore aucun sommet.",
-    "catalogueEmptyHint": "Les données proviennent de Wikidata ; revenez dans un instant."
+    "catalogueEmptyHint": "Revenez dans un instant."
   },
   "peakDetail": {
     "photoCredit": {
@@ -272,9 +264,18 @@
     "actions": {
       "heading": "Actions",
       "logAscent": "Enregistrer une ascension",
-      "logAscentHint": "Un compte est nécessaire pour enregistrer une ascension.",
       "addToCollection": "Ajouter à une collection",
-      "addToCollectionHint": "Il vous faut un compte pour enregistrer des sommets dans des collections."
+      "accountHint": "Un compte est nécessaire pour enregistrer des ascensions et des sommets."
+    },
+    "followedClimbers": {
+      "heading": "Personnes que vous suivez",
+      "summary": "{count, plural, one {# personne que vous suivez a gravi ce sommet} other {# personnes que vous suivez ont gravi ce sommet}}",
+      "seeWho": "Voir qui",
+      "empty": "Personne parmi celles que vous suivez n’a encore gravi ce sommet.",
+      "dialogTitle": "Personnes que vous suivez ayant gravi {peak}",
+      "dialogDescription": "Seules comptent les ascensions que vous pouvez voir.",
+      "more": "Voir plus",
+      "close": "Fermer"
     },
     "alternativeNames": {
       "heading": "Autres noms",
@@ -286,17 +287,29 @@
       "metaDescription": "Ascensions publiques de {name} sur Peaker.",
       "ascentsHeading": "Ascensions publiques",
       "empty": "Ce grimpeur n'a pas encore d'ascension publique.",
-      "ascentsUnavailable": "Nous n'avons pas pu charger les ascensions pour le moment."
+      "ascentsUnavailable": "Nous n'avons pas pu charger les ascensions pour le moment.",
+      "ascentsHidden": "Les ascensions de ce profil ne sont pas visibles.",
+      "taggedBy": "Enregistrée par {name}",
+      "taggedEmpty": "N’apparaît encore dans aucune ascension que vous pouvez voir.",
+      "tabs": {
+        "label": "Ascensions du profil",
+        "ascents": "Ascensions",
+        "tagged": "Identifié dans"
+      }
     },
     "header": {
       "avatarAlt": "Avatar de {name}",
-      "noBio": "Ce grimpeur n'a pas encore rédigé de biographie."
+      "noBio": "Ce grimpeur n'a pas encore rédigé de biographie.",
+      "private": "Profil privé"
+    },
+    "closed": {
+      "title": "Ce profil est privé",
+      "description": "Seuls ses abonnés acceptés voient ses ascensions, sa biographie et ses statistiques."
     }
   },
   "ascents": {
     "card": {
       "accessibleName": "Ascension de {peak} le {date}",
-      "noPhoto": "Sans photo",
       "altitude": "{value} m"
     },
     "public": {
@@ -318,7 +331,7 @@
     },
     "notes": {
       "routeHeading": "Notes d'itinéraire",
-      "companionsHeading": "Compagnons"
+      "companionsHeading": "Autres compagnons"
     },
     "mine": {
       "title": "Mes ascensions",
@@ -335,12 +348,10 @@
         "date": "Date",
         "visibility": "Visibilité",
         "actions": "Actions",
-        "view": "Voir",
         "edit": "Modifier"
       },
       "empty": {
         "title": "Vous n'avez encore enregistré aucun sommet",
-        "body": "Chaque ascension enregistrée apparaîtra ici, de la plus récente à la plus ancienne.",
         "action": "Enregistrer mon premier sommet"
       }
     },
@@ -359,19 +370,26 @@
       "full": "Maximum {max} photos.",
       "delete": "Supprimer la photo {index} sur {total}",
       "confirmTitle": "Supprimer cette photo ?",
-      "confirmBody": "Elle sera retirée de l'ascension et de notre stockage d'images. Cette action est irréversible.",
+      "confirmBody": "Cette action est irréversible.",
       "confirmAction": "Supprimer la photo",
       "deleted": "Photo supprimée.",
-      "empty": "Pas encore de photos. Ajoutez celles prises au sommet."
+      "empty": "Pas encore de photos."
     },
     "danger": {
       "heading": "Zone de danger",
-      "body": "Supprimer une ascension supprime aussi ses photos. Cette action est irréversible.",
       "delete": "Supprimer l'ascension",
       "confirmTitle": "Supprimer cette ascension ?",
       "confirmBody": "{count, plural, =0 {L'ascension sera supprimée.} one {L'ascension et sa # photo seront supprimées.} other {L'ascension et ses # photos seront supprimées.}} Cette action est irréversible.",
       "deleted": "Ascension supprimée.",
       "saved": "Ascension mise à jour."
+    },
+    "companions": {
+      "heading": "Avec",
+      "summary": "{others, plural, =0 {avec {first}} one {avec {first} et # autre} other {avec {first} et # autres}}",
+      "removeMe": "Me retirer de cette ascension",
+      "confirmTitle": "Vous retirer de cette ascension ?",
+      "confirmBody": "Vous n’y apparaîtrez plus. La personne qui l’a enregistrée n’est pas prévenue et pourra vous identifier à nouveau.",
+      "removed": "Vous n’apparaissez plus dans cette ascension."
     }
   },
   "collections": {
@@ -386,7 +404,6 @@
     },
     "form": {
       "name": "Nom",
-      "nameHelp": "Jusqu'à {max} caractères.",
       "description": "Description",
       "descriptionCounter": "{count} sur {max} caractères",
       "nameRequired": "Saisissez un nom."
@@ -439,10 +456,9 @@
       "email": "Adresse e-mail",
       "emailHelp": "Nous vous enverrons un lien pour la confirmer.",
       "username": "Nom d'utilisateur",
-      "usernameHelp": "De 3 à 30 caractères : lettres, chiffres, points, tirets ou traits de soulignement. Il doit commencer et finir par une lettre ou un chiffre, sans deux séparateurs consécutifs.",
-      "usernameCase": "Les majuscules sont conservées telles que vous les saisissez, mais deux noms d'utilisateur ne peuvent pas différer uniquement par la casse.",
+      "usernameHelp": "De 3 à 30 caractères : lettres, chiffres, points, tirets et traits de soulignement.",
       "password": "Mot de passe",
-      "passwordHelp": "Au moins {min} caractères. La longueur compte plus que la complexité.",
+      "passwordHelp": "Au moins {min} caractères.",
       "showPassword": "Afficher le mot de passe",
       "hidePassword": "Masquer le mot de passe",
       "identifier": "E-mail ou nom d'utilisateur"
@@ -451,12 +467,10 @@
       "label": "Robustesse du mot de passe",
       "weak": "Faible",
       "fair": "Correct",
-      "strong": "Robuste",
-      "hint": "C'est une simple indication, elle ne vous bloque jamais."
+      "strong": "Robuste"
     },
     "register": {
       "title": "Créez votre compte",
-      "subtitle": "Consignez les sommets que vous atteignez, où qu'ils soient.",
       "submit": "Créer un compte",
       "submitting": "Création du compte…",
       "haveAccount": "Vous avez déjà un compte ?",
@@ -467,7 +481,6 @@
     },
     "login": {
       "title": "Se connecter",
-      "subtitle": "Content de vous revoir.",
       "submit": "Se connecter",
       "submitting": "Connexion…",
       "noAccount": "Vous n'avez pas de compte ?",
@@ -484,7 +497,6 @@
       "successTitle": "Votre e-mail est confirmé",
       "successBody": "Vous pouvez désormais consigner vos ascensions.",
       "alreadyTitle": "Votre e-mail était déjà confirmé",
-      "alreadyBody": "Il n'y a rien d'autre à faire ici.",
       "errorTitle": "Nous n'avons pas pu confirmer votre e-mail",
       "errorBody": "Ce lien n'est pas valide, a déjà été utilisé ou a expiré.",
       "missingToken": "Ce lien ne contient aucun jeton. Ouvrez le dernier e-mail que nous vous avons envoyé.",
@@ -495,12 +507,11 @@
     "resend": {
       "title": "Confirmez votre e-mail",
       "body": "Nous avons envoyé un lien dans votre boîte de réception. Ouvrez-le pour confirmer votre adresse.",
-      "warning": "Demander un nouveau lien invalide les précédents : utilisez toujours le dernier e-mail reçu.",
+      "warning": "Utilisez toujours le dernier e-mail : les liens précédents ne fonctionnent plus.",
       "submit": "Renvoyer le lien",
       "submitting": "Envoi…",
       "sent": "Lien envoyé. Consultez votre boîte de réception.",
       "cooldown": "Vous pourrez demander un autre lien dans <time>{value}</time>.",
-      "cooldownDisabled": "Le bouton est désactivé jusqu'à la fin du compte à rebours.",
       "alreadyConfirmed": "Votre e-mail est déjà confirmé.",
       "goToDashboard": "Voir mon activité"
     },
@@ -516,7 +527,6 @@
     },
     "resetPassword": {
       "title": "Choisissez un nouveau mot de passe",
-      "subtitle": "Ce lien ne fonctionne qu'une fois et expire une heure après son envoi.",
       "newPassword": "Nouveau mot de passe",
       "submit": "Changer mon mot de passe",
       "submitting": "Changement…",
@@ -530,7 +540,6 @@
   "dashboard": {
     "greeting": {
       "title": "Votre activité",
-      "body": "Consignez les sommets que vous atteignez et gardez-les à jour.",
       "logAscent": "Enregistrer un sommet",
       "titleNamed": "Bonjour, {name}"
     },
@@ -552,7 +561,6 @@
     },
     "empty": {
       "title": "Vous n'avez encore enregistré aucun sommet",
-      "body": "Cherchez la montagne que vous avez gravie et notez la date, l'itinéraire et vos photos.",
       "action": "Enregistrer mon premier sommet"
     }
   },
@@ -623,7 +631,9 @@
       "AvatarFormatNotSupported": "Seules les images JPEG, PNG et WebP sont acceptées.",
       "AvatarUploadFailed": "Nous n'avons pas pu enregistrer l'image. Réessayez plus tard.",
       "NotFound": "Nous n'avons pas trouvé ce profil.",
-      "AlreadyExists": "Ce profil existe déjà."
+      "AlreadyExists": "Ce profil existe déjà.",
+      "SearchQueryInvalid": "La recherche doit contenir entre 2 et 60 caractères.",
+      "CardsTooManyIds": "Trop de profils dans une seule requête."
     },
     "Peak": {
       "NotFound": "Nous n'avons pas trouvé ce sommet.",
@@ -650,7 +660,11 @@
       "ProfileNotVisible": "Nous n'avons pas trouvé cette ascension.",
       "PhotoUploadFailed": "Nous n'avons pas pu enregistrer l'image. Réessayez.",
       "PeakCatalogUnavailable": "Le catalogue des sommets ne répond pas. Réessayez dans un instant.",
-      "ProfileDirectoryUnavailable": "Le service des profils ne répond pas. Réessayez dans un instant."
+      "ProfileDirectoryUnavailable": "Le service des profils ne répond pas. Réessayez dans un instant.",
+      "SummaryTooManyIds": "Vous pouvez demander au maximum 100 ascensions à la fois.",
+      "TooManyCompanions": "Vous pouvez identifier au maximum 10 compagnons.",
+      "CompanionsRequirePublicAudience": "Les ascensions privées n’acceptent pas d’identifications.",
+      "RelationshipDirectoryUnavailable": "Impossible de vérifier vos compagnons pour le moment. Réessayez dans un instant."
     },
     "Collection": {
       "NameRequired": "Saisissez un nom pour la collection.",
@@ -673,18 +687,93 @@
     "Pagination": {
       "PageOutOfRange": "Cette page n'existe pas.",
       "SizeOutOfRange": "La taille de page doit être comprise entre 1 et 100."
+    },
+    "Social": {
+      "UserNotFound": "Ce grimpeur n'existe pas ou n'est plus disponible.",
+      "AccountDeleted": "Votre compte a été supprimé.",
+      "AscentNotFound": "Cette ascension n'existe pas ou n'est plus disponible."
+    },
+    "Follow": {
+      "SelfFollow": "Vous ne pouvez pas suivre votre propre profil.",
+      "AlreadyExists": "Vous suivez déjà ce grimpeur ou le lui avez déjà demandé.",
+      "PendingLimitReached": "Vous avez trop de demandes en attente. Attendez les réponses ou annulez-en.",
+      "NotFound": "Vous ne suivez plus ce grimpeur.",
+      "RequestNotFound": "Cette demande n'existe plus."
+    },
+    "Block": {
+      "Self": "Vous ne pouvez pas vous bloquer vous-même.",
+      "AlreadyExists": "Vous avez déjà bloqué ce grimpeur.",
+      "NotFound": "Ce grimpeur n'est plus bloqué."
+    },
+    "Kudo": {
+      "OwnAscent": "Vous ne pouvez pas vous féliciter vous-même."
+    },
+    "Feed": {
+      "CursorInvalid": "Impossible de poursuivre le fil. Nous l'avons rechargé depuis le début.",
+      "SizeOutOfRange": "Le fil accepte entre 1 et 50 entrées par page."
+    },
+    "Report": {
+      "DetailsTooLong": "Le détail ne peut pas dépasser 1000 caractères.",
+      "OwnContent": "Vous ne pouvez pas signaler votre propre contenu.",
+      "TargetNotFound": "Ce contenu n'existe plus ou vous ne pouvez plus le voir.",
+      "AlreadyFiled": "Vous avez déjà signalé ce contenu.",
+      "RateLimited": "Vous avez envoyé beaucoup de signalements en peu de temps. Réessayez dans un moment."
+    },
+    "Notification": {
+      "CursorInvalid": "La liste a changé. Rechargez-la depuis le début.",
+      "SizeOutOfRange": "La taille de page n'est pas valide."
+    },
+    "Comment": {
+      "BodyEmpty": "Le commentaire ne peut pas être vide.",
+      "BodyTooLong": "Le commentaire ne peut pas dépasser 1000 caractères.",
+      "NotFound": "Ce commentaire n'existe plus ou vous ne pouvez pas le modifier.",
+      "Hidden": "Un commentaire masqué par la modération ne peut pas être modifié.",
+      "RateLimited": "Vous avez écrit beaucoup de commentaires en peu de temps. Attendez une minute."
+    },
+    "Club": {
+      "NameInvalid": "Le nom du club doit comporter entre 3 et 60 caractères.",
+      "SlugInvalid": "L'adresse n'accepte que des minuscules, des chiffres et des tirets, entre 3 et 80 caractères.",
+      "DescriptionTooLong": "La description ne peut pas dépasser 500 caractères.",
+      "PrivateRequiresRequest": "Un club privé ne s'ouvre que sur demande ou invitation.",
+      "RoleInvalid": "Le rôle ne peut être qu'admin ou membre.",
+      "NotFound": "Ce club n'existe pas ou vous ne pouvez pas le gérer.",
+      "MemberNotFound": "Vous ne pouvez pas faire cela avec ce membre.",
+      "RequestNotFound": "Cette demande n'est plus en attente.",
+      "InvitationNotFound": "Cette invitation n'est plus en attente.",
+      "NameTaken": "Un club porte déjà ce nom.",
+      "SlugTaken": "Un club utilise déjà cette adresse.",
+      "OwnedLimitReached": "Vous avez atteint le maximum de 10 clubs créés.",
+      "AlreadyMember": "Vous êtes déjà membre ou avez une demande ou une invitation en attente.",
+      "OwnerCannotLeave": "Transférez la propriété avant de quitter le club.",
+      "JoinNotAllowed": "Vous ne pouvez pas rejoindre ce club.",
+      "AvatarTooLarge": "L'image ne peut pas dépasser 5 Mo.",
+      "AvatarFormatNotSupported": "Seules les images JPEG, PNG et WebP sont acceptées.",
+      "AvatarUploadFailed": "L'image n'a pas pu être enregistrée. Réessayez plus tard."
+    },
+    "Suggestion": {
+      "OwnProfile": "Vous ne pouvez pas vous écarter vous-même.",
+      "SizeOutOfRange": "Le nombre de suggestions n’est pas valide."
+    },
+    "Challenge": {
+      "MonthInvalid": "Le mois du défi doit être compris entre 1 et 12.",
+      "KindInvalid": "Choisissez un type de défi valide.",
+      "MonthInPast": "Les défis ne se publient que pour le mois en cours ou un mois futur.",
+      "TargetOutOfRange": "L'objectif doit être compris entre 1 et 100.",
+      "AltitudeRequired": "L'altitude minimale ne s'indique que pour les défis de sommets au-dessus d'une altitude.",
+      "AltitudeOutOfRange": "L'altitude minimale doit être comprise entre 500 et 8849 m.",
+      "MonthFull": "Ce mois compte déjà 10 défis publiés.",
+      "AlreadyStarted": "L'objectif ne se modifie qu'avant le début du mois du défi.",
+      "AlreadyJoined": "Vous participez déjà à ce défi.",
+      "NotFound": "Ce défi n'est plus disponible."
+    },
+    "Ranking": {
+      "MetricInvalid": "Choisissez une mesure de classement valide.",
+      "PeriodInvalid": "Choisissez une période de classement valide."
     }
   },
   "ascentForm": {
     "newTitle": "Enregistrer un sommet",
     "editTitle": "Modifier l'ascension",
-    "steps": {
-      "peak": "Sommet",
-      "date": "Date",
-      "photos": "Photos",
-      "details": "Détails",
-      "visibility": "Visibilité"
-    },
     "peak": {
       "label": "Quelle montagne avez-vous gravie ?",
       "placeholder": "Commencez à saisir un nom…",
@@ -697,8 +786,7 @@
       "lockedHelp": "Pour corriger le sommet, supprimez cette ascension et enregistrez-la à nouveau."
     },
     "date": {
-      "label": "Date de l'ascension",
-      "help": "Elle ne peut pas être dans le futur."
+      "label": "Date de l'ascension"
     },
     "photos": {
       "label": "Photos",
@@ -713,7 +801,7 @@
       "tooMany": "Vous ne pouvez joindre que {max} photos."
     },
     "companions": {
-      "label": "Compagnons",
+      "label": "Autres compagnons (sans compte)",
       "placeholder": "Ana, Luis…",
       "counter": "{count} sur {max} caractères"
     },
@@ -742,8 +830,20 @@
       "retry": "Réessayer"
     },
     "catalogueUnavailable": {
-      "title": "Le catalogue des sommets ne répond pas",
-      "retry": "Réessayer"
+      "title": "Le catalogue des sommets ne répond pas"
+    },
+    "tagged": {
+      "label": "Compagnons sur Peaker",
+      "help": "Ils recevront un avis et pourront se retirer quand ils le souhaitent.",
+      "privateDisabled": "Les ascensions privées n’acceptent pas d’identifications.",
+      "placeholder": "Chercher des alpinistes…",
+      "counter": "{count} sur {max} compagnons",
+      "full": "Vous avez atteint le maximum de {max} compagnons.",
+      "remove": "Retirer {name}",
+      "results": "{count, plural, =0 {Aucun résultat} one {# résultat} other {# résultats}}",
+      "empty": "Personne ne correspond à « {query} ».",
+      "minLength": "Saisissez au moins {min} caractères.",
+      "selectedLabel": "Compagnons identifiés"
     }
   },
   "settings": {
@@ -760,7 +860,7 @@
         "tooLarge": "L'image ne peut pas dépasser {size} Mo.",
         "unsupported": "Seules les images JPEG, PNG et WebP sont acceptées.",
         "confirmRemoveTitle": "Retirer votre photo ?",
-        "confirmRemoveBody": "Votre profil affichera vos initiales à la place. Vous pourrez en téléverser une autre quand vous voudrez.",
+        "confirmRemoveBody": "Vos initiales s'afficheront à la place.",
         "confirmRemoveAction": "Retirer la photo",
         "removed": "Photo retirée.",
         "uploaded": "Photo mise à jour."
@@ -768,15 +868,15 @@
       "data": {
         "heading": "Vos informations",
         "displayName": "Nom affiché",
-        "displayNameHelp": "La façon dont les autres grimpeurs vous voient. Il n'a pas besoin d'être unique, et ce n'est pas votre nom d'utilisateur : celui-ci ne peut pas être modifié.",
+        "displayNameHelp": "La façon dont les autres vous voient. Cela ne change pas votre nom d'utilisateur.",
         "bio": "Biographie",
         "bioCounter": "{count} sur {max} caractères",
         "country": "Pays",
         "countryPlaceholder": "Aucun pays",
         "visibility": "Visibilité du profil",
-        "visibilityHelp": "Un profil privé renvoie une page « introuvable » à tout visiteur, et vos ascensions publiques cessent d'être visibles.",
+        "visibilityHelp": "En privé, seuls vos abonnés acceptés voient vos ascensions, votre biographie et vos statistiques ; vous apparaissez toujours dans la recherche. En passant en public, les demandes en attente sont acceptées automatiquement.",
         "confirmPrivateTitle": "Rendre votre profil privé ?",
-        "confirmPrivateBody": "Toute personne ouvrant votre adresse publique verra une page « introuvable », et vos ascensions publiques cesseront d'être visibles. Vous pouvez revenir en arrière quand vous voulez.",
+        "confirmPrivateBody": "Seuls vos abonnés acceptés verront vos ascensions, votre biographie et vos statistiques. Vous pouvez revenir en arrière quand vous voulez.",
         "confirmPrivateAction": "Le rendre privé",
         "save": "Enregistrer les informations",
         "saved": "Informations enregistrées."
@@ -784,11 +884,17 @@
       "slug": {
         "heading": "Adresse publique",
         "label": "Votre adresse",
-        "preview": "C'est là que se trouve votre profil public.",
-        "warning": "La modifier rompt tous les liens partagés avec l'ancienne adresse : il n'y a pas de redirection.",
-        "help": "Minuscules, chiffres et tirets, jusqu'à {max} caractères.",
+        "warning": "Si vous la modifiez, les liens déjà partagés ne fonctionneront plus.",
+        "help": "Minuscules, chiffres et tirets.",
         "save": "Enregistrer l'adresse",
         "saved": "Adresse enregistrée."
+      },
+      "suggestions": {
+        "heading": "Suggestions",
+        "label": "Me suggérer à d’autres grimpeurs",
+        "help": "Vous apparaissez dans « Qui suivre » chez les personnes qui partagent des sommets ou un pays avec vous. Seuls vos ascensions publiques et votre pays sont utilisés.",
+        "enabled": "Vous apparaîtrez de nouveau dans les suggestions.",
+        "disabled": "Vous n’apparaîtrez plus dans les suggestions des autres grimpeurs."
       }
     },
     "account": {
@@ -805,13 +911,10 @@
         "signOutAll": "Se déconnecter de tous les appareils"
       },
       "preferences": {
-        "heading": "Langue et unités",
-        "units": "Unités",
-        "metric": "Mètres"
+        "heading": "Langue"
       },
       "danger": {
         "heading": "Zone de danger",
-        "body": "Clôturer votre compte supprime tout ce que vous avez consigné.",
         "close": "Clôturer mon compte",
         "confirmTitle": "Clôturer votre compte ?",
         "consequences": {
@@ -827,9 +930,681 @@
       },
       "privacy": {
         "heading": "Vos données",
-        "body": "Téléchargez tout ce que Peaker conserve sur vous : votre compte, votre profil, vos collections et toutes vos ascensions avec leurs photos.",
+        "body": "Votre compte, votre profil, vos collections et vos ascensions avec leurs photos.",
         "download": "Télécharger mes données"
       }
+    }
+  },
+  "social": {
+    "card": {
+      "private": "Profil privé",
+      "unavailable": "Grimpeur indisponible"
+    },
+    "climberMeta": "{count, plural, one {# ascension} other {# ascensions}} · la dernière le {date}",
+    "counts": {
+      "label": "Abonnés et abonnements",
+      "followers": "{count, plural, one {# abonné} other {# abonnés}}",
+      "following": "{count, plural, one {# abonnement} other {# abonnements}}"
+    },
+    "follow": {
+      "state": {
+        "follow": "Suivre",
+        "request": "Demander à suivre",
+        "requested": "Demande envoyée",
+        "following": "Abonné"
+      },
+      "followsYou": "Vous suit",
+      "confirm": {
+        "unfollow": {
+          "title": "Ne plus suivre {name} ?",
+          "description": "Si son profil est privé, vous devrez refaire une demande pour voir son contenu.",
+          "action": "Ne plus suivre"
+        },
+        "cancel": {
+          "title": "Annuler votre demande à {name} ?",
+          "description": "La demande disparaîtra de sa boîte de réception.",
+          "action": "Annuler la demande"
+        }
+      }
+    },
+    "search": {
+      "title": "Grimpeurs",
+      "intro": "Trouvez d'autres grimpeurs par leur nom ou par l'adresse de leur profil.",
+      "label": "Rechercher des grimpeurs",
+      "placeholder": "Nom ou adresse du profil",
+      "help": "Saisissez au moins 2 caractères.",
+      "results": "{count, plural, =0 {Aucun résultat} one {# grimpeur} other {# grimpeurs}}",
+      "empty": "Personne ne correspond à « {query} »",
+      "emptyHint": "Essayez une autre orthographe ou l'adresse de son profil."
+    },
+    "lists": {
+      "tabsLabel": "Abonnés et abonnements",
+      "tabs": {
+        "followers": "Abonnés",
+        "following": "Abonnements"
+      },
+      "back": "Retour au profil de {name}",
+      "heading": {
+        "followers": "Abonnés de {name}",
+        "following": "Grimpeurs suivis par {name}"
+      },
+      "empty": {
+        "followers": "Pas encore d'abonnés.",
+        "following": "Ne suit encore personne."
+      },
+      "cardsUnavailable": "Nous n'avons pas pu charger les noms de cette liste.",
+      "removeFollower": {
+        "action": "Retirer",
+        "accessibleName": "Retirer {name} de vos abonnés",
+        "title": "Retirer {name} de vos abonnés ?",
+        "description": "Cette personne cessera de vous suivre sans être prévenue. Si votre profil est public, elle pourra vous suivre à nouveau."
+      },
+      "unfollow": {
+        "action": "Ne plus suivre",
+        "accessibleName": "Ne plus suivre {name}",
+        "title": "Ne plus suivre {name} ?",
+        "description": "Si son profil est privé, vous devrez refaire une demande pour voir son contenu."
+      }
+    },
+    "requests": {
+      "title": "Demandes d'abonnement",
+      "intro": "Tant que vous n'avez pas accepté, ces personnes ne voient ni vos ascensions ni votre biographie.",
+      "tabsLabel": "Demandes",
+      "tabs": {
+        "received": "Reçues",
+        "sent": "Envoyées"
+      },
+      "accept": "Accepter",
+      "reject": "Refuser",
+      "cancel": "Annuler la demande",
+      "acceptLabel": "Accepter la demande de {name}",
+      "rejectLabel": "Refuser la demande de {name}",
+      "cancelLabel": "Annuler votre demande à {name}",
+      "cancelConfirm": {
+        "title": "Annuler votre demande à {name} ?",
+        "description": "Elle disparaîtra de sa boîte de réception. Vous pourrez refaire une demande quand vous voudrez."
+      },
+      "empty": {
+        "received": {
+          "title": "Vous n'avez aucune demande en attente",
+          "description": "Vous n'en recevez que si votre profil est privé."
+        },
+        "sent": {
+          "title": "Vous n'avez envoyé aucune demande"
+        }
+      },
+      "cardsUnavailable": "Nous n'avons pas pu charger les noms de ces demandes."
+    },
+    "actions": {
+      "trigger": "Plus d'actions pour {name}",
+      "block": {
+        "menuItem": "Bloquer",
+        "title": "Bloquer {name} ?",
+        "description": "Vous cesserez de vous suivre mutuellement et, une fois connectés, aucun de vous ne pourra voir le profil ni les listes de l'autre. Cette personne ne sera pas prévenue. Vous pourrez annuler depuis Bloqués.",
+        "action": "Bloquer",
+        "done": "Vous avez bloqué {name}."
+      },
+      "removeFollower": {
+        "menuItem": "Retirer l'abonné",
+        "title": "Retirer {name} de vos abonnés ?",
+        "description": "Cette personne cessera de vous suivre sans être prévenue. Si votre profil est public, elle pourra vous suivre à nouveau.",
+        "action": "Retirer",
+        "done": "{name} ne vous suit plus."
+      },
+      "report": {
+        "menuItem": "Signaler"
+      }
+    },
+    "blocked": {
+      "title": "Bloqués",
+      "intro": "Une fois connectées, ces personnes ne peuvent ni vous suivre ni voir votre profil, et vous ne voyez pas le leur.",
+      "since": "Bloqué {when}",
+      "unblock": "Débloquer",
+      "unblockLabel": "Débloquer {name}",
+      "confirm": {
+        "title": "Débloquer {name} ?",
+        "description": "Vous pourrez de nouveau voir vos profils respectifs. L'abonnement qui existait entre vous n'est pas rétabli : vous devrez vous suivre à nouveau."
+      },
+      "unblocked": "Vous avez débloqué {name}.",
+      "empty": {
+        "title": "Vous n'avez bloqué personne",
+        "description": "Vous pouvez bloquer un grimpeur depuis le menu « Plus d'actions » de son profil."
+      },
+      "cardsUnavailable": "Impossible de charger les noms de cette liste."
+    },
+    "kudos": {
+      "action": "Bravo",
+      "toggleLabel": "Féliciter pour cette ascension",
+      "signIn": "Connectez-vous pour féliciter cette ascension",
+      "ownHint": "Vous ne pouvez pas vous féliciter vous-même",
+      "count": "{count, plural, =0 {Aucun bravo} one {# bravo} other {# bravos}}",
+      "listTitle": "Qui a félicité",
+      "listDescription": "Les grimpeurs qui ont félicité cette ascension, du plus récent au plus ancien.",
+      "empty": "Personne n'a encore félicité cette ascension.",
+      "hiddenAccount": "Compte Peaker"
+    },
+    "blockedProfile": {
+      "title": "Vous avez bloqué ce compte",
+      "description": "Vous ne voyez pas l'activité de {name} et {name} ne voit pas la vôtre.",
+      "unblock": "Débloquer",
+      "unblocked": "Vous avez débloqué {name}."
+    },
+    "suggestions": {
+      "heading": "Qui suivre",
+      "peaks": "{count, plural, one {# sommet en commun} other {# sommets en commun}}",
+      "zone": "De votre région",
+      "peaksAndZone": "{count, plural, one {# sommet en commun · De votre région} other {# sommets en commun · De votre région}}",
+      "dismiss": "Ça ne m’intéresse pas",
+      "dismissLabel": "Ça ne m’intéresse pas : {name}",
+      "exhausted": "Plus de suggestions pour l’instant."
+    }
+  },
+  "feed": {
+    "title": "Fil",
+    "loadMore": "Charger plus",
+    "loadingMore": "Chargement…",
+    "loaded": "{count, plural, =0 {Aucune nouvelle entrée} one {# nouvelle entrée} other {# nouvelles entrées}}",
+    "item": {
+      "title": "{name} a gravi {peak}",
+      "thumbnailAlt": "Photo de l'ascension de {peak} par {name}",
+      "comments": "{count, plural, =0 {Commenter} one {# commentaire} other {# commentaires}}"
+    },
+    "empty": {
+      "title": "Votre fil est vide",
+      "description": "Suivez d'autres grimpeurs pour voir leurs ascensions ici.",
+      "action": "Trouver des grimpeurs"
+    }
+  },
+  "moderation": {
+    "reasons": {
+      "Spam": "Spam ou publicité non sollicitée",
+      "Harassment": "Harcèlement ou intimidation",
+      "HateSpeech": "Incitation à la haine",
+      "Violence": "Violence ou menaces",
+      "SexualContent": "Contenu sexuel",
+      "IllegalContent": "Autre contenu illicite",
+      "IntellectualProperty": "Atteinte à la propriété intellectuelle",
+      "PersonalData": "Données personnelles publiées sans autorisation",
+      "Other": "Autre motif"
+    },
+    "report": {
+      "ascentTrigger": "Signaler l'ascension",
+      "photoTrigger": "Signaler la photo",
+      "title": {
+        "Ascent": "Signaler cette ascension",
+        "Photo": "Signaler cette photo",
+        "Profile": "Signaler ce profil",
+        "Comment": "Signaler ce commentaire",
+        "Club": "Signaler ce club"
+      },
+      "description": "Nous l'examinerons sous 72 heures. La personne signalée ne saura pas qui l'a signalée.",
+      "reasonLabel": "Motif",
+      "reasonRequired": "Choisissez un motif.",
+      "detailsLabel": "Détail (facultatif)",
+      "detailsHelp": "Toute information qui nous aide à l'évaluer. {count} sur {max} caractères.",
+      "submit": "Envoyer le signalement",
+      "submitting": "Envoi…",
+      "close": "Fermer",
+      "done": "Signalement envoyé. Merci de nous avoir prévenus.",
+      "alreadyFiled": "Vous aviez déjà signalé ce contenu. Nous l'examinons.",
+      "rateLimited": "Vous avez envoyé beaucoup de signalements en peu de temps. Réessayez dans un moment.",
+      "commentTrigger": "Signaler",
+      "clubTrigger": "Signaler le club"
+    },
+    "notice": {
+      "title": "Signaler un contenu illicite",
+      "intro": "Si vous pensez qu'un contenu publié sur Peaker est illicite, signalez-le avec ce formulaire. Aucun compte n'est nécessaire.",
+      "deadline": "Nous évaluons chaque notification sous 72 heures et, si nous confirmons que le contenu est illicite, nous le retirons immédiatement. Nous vous écrirons à l'adresse indiquée pour confirmer sa réception et vous communiquer notre décision.",
+      "dataUse": "Nous utilisons votre nom et votre adresse e-mail uniquement pour traiter la notification. Nous les conservons six mois après sa résolution et ne les montrons jamais à la personne qui a publié le contenu. Plus d'informations dans la <privacy>politique de confidentialité</privacy>.",
+      "fields": {
+        "name": "Nom et prénom",
+        "email": "Adresse e-mail",
+        "contentUrl": "Adresse du contenu",
+        "contentUrlHelp": "Copiez l'adresse complète de la page de Peaker où se trouve le contenu.",
+        "explanation": "Pourquoi pensez-vous qu'il est illicite",
+        "explanationHelp": "Expliquez-le de la manière la plus détaillée possible. Jusqu'à {max} caractères.",
+        "goodFaith": "Je déclare que les informations de cette notification sont exactes et complètes, et que je l'envoie de bonne foi."
+      },
+      "errors": {
+        "required": "Ce champ est obligatoire.",
+        "tooLong": "Il ne peut pas dépasser {max} caractères.",
+        "invalid": "Vérifiez ce champ.",
+        "email": {
+          "invalid": "Saisissez une adresse e-mail valide."
+        },
+        "contentUrl": {
+          "invalid": "Saisissez l'adresse complète, en commençant par https://."
+        },
+        "reason": {
+          "required": "Choisissez un motif."
+        },
+        "goodFaith": {
+          "required": "Pour envoyer la notification, vous devez cocher cette déclaration."
+        }
+      },
+      "submit": "Envoyer la notification",
+      "submitting": "Envoi…",
+      "rateLimited": "Trop de notifications ont été envoyées depuis cette connexion. Réessayez dans une heure.",
+      "received": {
+        "title": "Nous avons reçu votre notification",
+        "body": "Nous vous avons envoyé un accusé de réception par e-mail. Nous l'évaluerons sous 72 heures et vous communiquerons notre décision.",
+        "reference": "Numéro de référence :"
+      }
+    },
+    "notifications": {
+      "title": "Notifications",
+      "emptyTitle": "Vous n'avez aucune notification",
+      "loadMore": "Charger plus",
+      "loadingMore": "Chargement…",
+      "loaded": "{count, plural, =0 {Aucune autre notification} one {# notification de plus} other {# notifications de plus}}"
+    },
+    "decision": {
+      "title": {
+        "Hide": {
+          "Ascent": "Nous avons masqué l'une de vos ascensions",
+          "Photo": "Nous avons masqué l'une de vos photos",
+          "Profile": "Nous avons masqué votre profil",
+          "Comment": "Nous avons masqué l'un de vos commentaires",
+          "Club": "Nous avons masqué l'un de vos clubs"
+        },
+        "Restore": {
+          "Ascent": "Nous avons rétabli l'une de vos ascensions",
+          "Photo": "Nous avons rétabli l'une de vos photos",
+          "Profile": "Nous avons rétabli votre profil",
+          "Comment": "Nous avons rétabli l'un de vos commentaires",
+          "Club": "Nous avons rétabli l'un de vos clubs"
+        }
+      },
+      "reason": "Motif",
+      "statement": "Explication",
+      "origin": "Origine",
+      "origins": {
+        "OwnInitiative": "Examen propre de Peaker",
+        "UserReport": "Signalement d'un autre utilisateur",
+        "ExternalNotice": "Notification d'un tiers"
+      },
+      "view": {
+        "Ascent": "Voir l'ascension",
+        "Photo": "Voir l'ascension de la photo",
+        "Profile": "Voir votre profil",
+        "Comment": "Voir le commentaire",
+        "Club": "Voir mes clubs"
+      },
+      "respond": "Si vous n'êtes pas d'accord, vous pouvez répondre en écrivant à <email>{address}</email>, sans préjudice d'un recours devant les tribunaux."
+    },
+    "hiddenBanner": {
+      "ascent": {
+        "title": "Cette ascension est masquée",
+        "description": "Nous l'avons masquée à la suite d'une décision de modération. Vous seul pouvez la voir."
+      },
+      "profile": {
+        "title": "Votre profil est masqué",
+        "description": "Nous l'avons masqué à la suite d'une décision de modération. Personne d'autre ne peut le voir ni le trouver."
+      },
+      "action": "Voir les motifs",
+      "club": {
+        "title": "Ce club est masqué",
+        "description": "Nous l'avons masqué à la suite d'une décision de modération. Seul vous, en tant que propriétaire, pouvez le voir."
+      }
+    },
+    "hiddenBadge": "Masquée par la modération"
+  },
+  "comments": {
+    "thread": {
+      "heading": "{count, plural, =0 {Commentaires} one {# commentaire} other {# commentaires}}",
+      "empty": "Aucun commentaire pour l'instant.",
+      "loadMore": "Voir plus de commentaires",
+      "loadingMore": "Chargement…",
+      "signIn": "Connectez-vous pour commenter",
+      "added": "Commentaire publié.",
+      "saved": "Commentaire enregistré.",
+      "deleted": "Commentaire supprimé."
+    },
+    "form": {
+      "label": "Écrivez un commentaire",
+      "submit": "Publier",
+      "sending": "Envoi…",
+      "counter": "{count} sur {max} caractères",
+      "errors": {
+        "empty": "Écrivez quelque chose avant de publier.",
+        "tooLong": "Le commentaire ne peut pas dépasser {max} caractères.",
+        "rateLimited": "Vous avez écrit beaucoup de commentaires en peu de temps. Attendez une minute et réessayez."
+      }
+    },
+    "item": {
+      "edited": "modifié",
+      "edit": "Modifier",
+      "editLabel": "Modifiez votre commentaire",
+      "save": "Enregistrer",
+      "delete": "Supprimer",
+      "deleteTitle": "Supprimer ce commentaire ?",
+      "deleteDescription": "Cette action est irréversible."
+    }
+  },
+  "clubs": {
+    "roles": {
+      "Owner": "Propriétaire",
+      "Admin": "Admin",
+      "Member": "Membre"
+    },
+    "card": {
+      "members": "{count, plural, one {# membre} other {# membres}}",
+      "private": "Privé",
+      "policy": {
+        "Open": "Ouvert",
+        "Request": "Sur demande"
+      }
+    },
+    "search": {
+      "title": "Clubs",
+      "intro": "Trouvez des clubs de montagne par leur nom, ou créez le vôtre.",
+      "label": "Rechercher des clubs",
+      "placeholder": "Nom du club",
+      "create": "Créer un club",
+      "results": "{count, plural, =0 {Aucun résultat} one {# club} other {# clubs}}",
+      "topHeading": "Clubs publics les plus fréquentés",
+      "empty": "Aucun club ne correspond à « {query} »",
+      "emptyTop": "Il n'y a pas encore de club public",
+      "emptyHint": "Essayez une autre orthographe ou créez le vôtre."
+    },
+    "join": {
+      "signIn": "Connectez-vous pour rejoindre",
+      "join": "Rejoindre",
+      "request": "Demander à rejoindre",
+      "accept": "Accepter l'invitation",
+      "withdraw": "Retirer la demande",
+      "leave": "Quitter",
+      "requested": "Demande en attente d'approbation.",
+      "ownerHint": "Pour quitter le club, transférez d'abord la propriété.",
+      "refused": "Vous ne pouvez pas rejoindre ce club.",
+      "requestSent": "Demande envoyée à {name}.",
+      "done": {
+        "join": "Vous avez rejoint {name}.",
+        "accept": "Vous avez rejoint {name}.",
+        "withdraw": "Vous avez retiré votre demande.",
+        "leave": "Vous avez quitté {name}."
+      }
+    },
+    "members": {
+      "unknown": "Compte Peaker",
+      "empty": "Ce club n'a pas encore de membres visibles.",
+      "loadMore": "Voir plus de membres"
+    },
+    "detail": {
+      "avatarAlt": "Image de {name}",
+      "manage": "Gérer les membres",
+      "edit": "Modifier le club",
+      "cardOnlyTitle": "Club privé",
+      "cardOnlyDescription": "Seuls ses membres voient la description et la liste des membres.",
+      "metaDescription": "{name}, club de montagne sur Peaker."
+    },
+    "form": {
+      "createTitle": "Créer un club",
+      "editTitle": "Modifier le club",
+      "name": "Nom",
+      "nameHelp": "Au moins 3 caractères.",
+      "slug": "Adresse",
+      "slugHelp": "Si vous la laissez vide, elle est créée à partir du nom : /clubs/{slug}.",
+      "slugEditHelp": "Si vous la changez, les anciens liens cesseront de fonctionner. Actuelle : /clubs/{slug}.",
+      "description": "Description",
+      "descriptionHelp": "{count} sur {max} caractères.",
+      "visibility": "Visibilité",
+      "visibilityPublic": "Public : tout le monde voit la description et les membres",
+      "visibilityPrivate": "Privé : seuls les membres les voient",
+      "joinPolicy": "Comment rejoindre",
+      "joinOpen": "Ouvert : n'importe qui rejoint aussitôt",
+      "joinRequest": "Sur demande : un admin approuve chaque entrée",
+      "privateRequiresRequest": "Un club privé ne s'ouvre que sur demande ou invitation.",
+      "saving": "Enregistrement…",
+      "submitCreate": "Créer le club",
+      "submitEdit": "Enregistrer",
+      "created": "Club créé.",
+      "saved": "Modifications enregistrées."
+    },
+    "delete": {
+      "heading": "Supprimer le club",
+      "action": "Supprimer le club",
+      "confirmTitle": "Supprimer {name} ?",
+      "confirmBody": "Le club et ses adhésions disparaîtront définitivement.",
+      "typeName": "Saisissez « {name} » pour confirmer",
+      "deleted": "{name} a été supprimé."
+    },
+    "avatar": {
+      "heading": "Image du club",
+      "change": "Changer l'image",
+      "remove": "Retirer l'image",
+      "help": "JPEG, PNG ou WebP, jusqu'à {size} Mo.",
+      "alt": "Image de {name}",
+      "empty": "Pas encore d'image",
+      "tooLarge": "L'image ne peut pas dépasser {size} Mo.",
+      "unsupported": "Seules les images JPEG, PNG et WebP sont acceptées.",
+      "confirmRemoveTitle": "Retirer l'image du club ?",
+      "confirmRemoveBody": "Le club affichera ses initiales à la place.",
+      "confirmRemoveAction": "Retirer l'image",
+      "removed": "Image retirée.",
+      "uploaded": "Image mise à jour."
+    },
+    "manage": {
+      "title": "Membres et demandes",
+      "membersHeading": "Membres",
+      "requestsHeading": "Demandes",
+      "inviteHeading": "Inviter",
+      "inviteLabel": "Rechercher des alpinistes par leur nom",
+      "noRequests": "Aucune demande en attente.",
+      "action": {
+        "makeAdmin": "Nommer admin",
+        "removeAdmin": "Retirer admin",
+        "transfer": "Transférer la propriété",
+        "expel": "Exclure",
+        "accept": "Accepter",
+        "reject": "Refuser",
+        "invite": "Inviter",
+        "invited": "Invité"
+      },
+      "label": {
+        "makeAdmin": "Nommer {name} admin",
+        "removeAdmin": "Retirer le rôle d'admin à {name}",
+        "transfer": "Transférer la propriété à {name}",
+        "expel": "Exclure {name}",
+        "accept": "Accepter la demande de {name}",
+        "reject": "Refuser la demande de {name}",
+        "invite": "Inviter {name}"
+      },
+      "done": {
+        "makeAdmin": "{name} est maintenant admin.",
+        "removeAdmin": "{name} n'est plus admin.",
+        "transfer": "{name} est désormais propriétaire. Vous devenez admin.",
+        "expel": "{name} n'est plus membre.",
+        "invite": "Invitation envoyée à {name}."
+      },
+      "confirm": {
+        "transfer": {
+          "title": "Transférer la propriété à {name} ?",
+          "body": "{name} deviendra propriétaire et vous resterez admin. Seul le nouveau propriétaire pourra vous la rendre."
+        },
+        "expel": {
+          "title": "Exclure {name} ?",
+          "body": "Cette personne ne sera plus membre du club. Elle pourra redemander à rejoindre."
+        }
+      }
+    },
+    "mine": {
+      "title": "Mes clubs",
+      "create": "Créer un club",
+      "invitationsHeading": "Invitations",
+      "accept": "Accepter",
+      "decline": "Refuser",
+      "acceptLabel": "Accepter l'invitation de {name}",
+      "declineLabel": "Refuser l'invitation de {name}",
+      "done": {
+        "accept": "Vous avez rejoint {name}.",
+        "decline": "Vous avez refusé l'invitation de {name}."
+      },
+      "emptyTitle": "Vous ne faites partie d'aucun club",
+      "emptyDescription": "Cherchez-en un ou créez le vôtre.",
+      "explore": "Rechercher des clubs",
+      "pendingHeading": "Demandes en attente",
+      "pending": "En attente"
+    },
+    "tabs": {
+      "label": "Contenu du club",
+      "peaks": "Sommets",
+      "members": "Membres",
+      "activity": "Activité",
+      "challenges": "Défis",
+      "ranking": "Classement"
+    },
+    "stats": {
+      "peaks": "{count, plural, one {# sommet} other {# sommets}}",
+      "ascents": "{count, plural, one {# ascension} other {# ascensions}}"
+    },
+    "peaks": {
+      "caption": "Sommets gravis par les membres du club",
+      "peak": "Sommet",
+      "altitude": "Altitude",
+      "members": "Membres",
+      "ascents": "Ascensions",
+      "onlyPublic": "Seules comptent les ascensions publiques des membres actuels.",
+      "empty": "Les membres n'ont encore enregistré aucune ascension publique",
+      "who": "Voir qui",
+      "whoLabel": "Voir qui a gravi {peak}",
+      "dialogTitle": "Qui a gravi {peak}",
+      "unnamed": "{count, plural, one {Et # autre membre que nous ne pouvons pas vous montrer.} other {Et # autres membres que nous ne pouvons pas vous montrer.}}",
+      "moreClimbers": "Voir plus",
+      "close": "Fermer"
+    },
+    "activity": {
+      "empty": "Aucune activité que vous puissiez voir"
+    },
+    "ranking": {
+      "caption": "Classement des membres du club par {metric}",
+      "metricLabel": "Mesure",
+      "periodLabel": "Période",
+      "metrics": {
+        "DistinctPeaks": "Sommets distincts",
+        "Ascents": "Ascensions",
+        "AltitudeMeters": "Mètres cumulés"
+      },
+      "periods": {
+        "Year": "Cette année",
+        "AllTime": "Depuis toujours"
+      },
+      "position": "Rang",
+      "climber": "Alpiniste",
+      "onlyPublic": "Seules comptent les ascensions publiques des membres actuels.",
+      "empty": "Personne n'a encore de points sur cette période",
+      "me": {
+        "ranked": "Vous êtes au rang {position} avec {value}.",
+        "unranked": "Vous n'avez pas encore de points sur cette période.",
+        "hidden": "Vous n'apparaissez pas dans ce classement. Votre chiffre : {value}."
+      },
+      "toggle": {
+        "label": "Apparaître dans le classement",
+        "help": "Si vous le désactivez, vous quittez le classement ; vos ascensions comptent toujours pour les sommets du club.",
+        "enabled": "Vous apparaissez de nouveau dans le classement",
+        "disabled": "Vous n'apparaissez plus dans le classement"
+      },
+      "altitudeHint": "L'altitude du sommet de chaque ascension est additionnée."
+    }
+  },
+  "notifications": {
+    "bell": "{count, plural, =0 {Notifications} one {Notifications, # non lue} other {Notifications, # non lues}}",
+    "unread": "non lue",
+    "markAll": "Tout marquer comme lu",
+    "markedAll": "Toutes les notifications sont lues.",
+    "item": {
+      "FollowRequested": "{name} veut vous suivre",
+      "NewFollower": "{name} a commencé à vous suivre",
+      "FollowAccepted": "{name} a accepté votre demande d'abonnement",
+      "KudoReceived": "{name} a donné un bravo à votre ascension du {peak}",
+      "CommentReceived": "{name} a commenté votre ascension du {peak}",
+      "ClubJoinRequested": "{name} veut rejoindre {club}",
+      "ClubInvitation": "{name} vous a invité à rejoindre {club}",
+      "CompanionTagged": "{name} vous a identifié dans son ascension du {peak}",
+      "ChallengeCompleted": "Vous avez obtenu le badge : {title}"
+    }
+  },
+  "challenges": {
+    "title": {
+      "Ascents": "{target, plural, one {Gravissez # sommet en {month}} other {Gravissez # sommets en {month}}}",
+      "DistinctPeaks": "{target, plural, one {Gravissez # sommet différent en {month}} other {Gravissez # sommets différents en {month}}}",
+      "PeaksAboveAltitude": "{target, plural, one {Gravissez # sommet de {altitude} m ou plus en {month}} other {Gravissez # sommets de {altitude} m ou plus en {month}}}",
+      "NewPeaks": "{target, plural, one {Gravissez # nouveau sommet pour vous en {month}} other {Gravissez # nouveaux sommets pour vous en {month}}}"
+    },
+    "page": {
+      "heading": "Défis",
+      "note": "Vos ascensions publiques du mois comptent à partir du jour où vous vous inscrivez.",
+      "current": "Ce mois-ci",
+      "upcoming": "Le mois prochain",
+      "emptyCurrent": "Il n'y a pas de défi ce mois-ci.",
+      "emptyUpcoming": "Il n'y a pas encore de défi pour le mois prochain.",
+      "unavailable": "Impossible de charger les défis pour le moment."
+    },
+    "card": {
+      "dates": "Du {start} au {end}",
+      "participants": "{count, plural, =0 {Personne n'est encore inscrit} one {# inscrit} other {# inscrits}}",
+      "progress": "{progress} sur {target}",
+      "progressLabel": "Progression",
+      "earned": "Badge obtenu le {date}",
+      "join": "M'inscrire",
+      "leave": "Quitter le défi",
+      "leaveTitle": "Quitter le défi ?",
+      "leaveBody": "Vous n'y apparaîtrez plus et votre progression sera perdue. Si vous avez déjà le badge, vous le gardez.",
+      "joined": "Vous êtes inscrit au défi.",
+      "left": "Vous avez quitté le défi.",
+      "notAvailable": "Ce défi n'est plus disponible."
+    },
+    "admin": {
+      "heading": "Administration des défis",
+      "form": {
+        "legend": "Publier un défi",
+        "month": "Mois",
+        "monthHelp": "Mois en cours ou futur uniquement.",
+        "kind": "Type de défi",
+        "kinds": {
+          "Ascents": "Nombre de sommets",
+          "DistinctPeaks": "Sommets différents",
+          "PeaksAboveAltitude": "Sommets au-dessus d'une altitude",
+          "NewPeaks": "Sommets nouveaux pour chacun"
+        },
+        "target": "Objectif (1–100)",
+        "altitude": "Altitude minimale en mètres (500–8849)",
+        "preview": "Il sera publié sous le titre : « {title} »",
+        "submit": "Publier le défi",
+        "published": "Défi publié.",
+        "failed": "Impossible d'enregistrer le défi. Réessayez."
+      },
+      "list": {
+        "heading": "Défis publiés",
+        "empty": "Il n'y a pas encore de défi.",
+        "unavailable": "Impossible de charger les défis pour le moment.",
+        "counts": "{participants, plural, one {# inscrit} other {# inscrits}} · {badges, plural, one {# badge} other {# badges}}",
+        "status": {
+          "Published": "Publié",
+          "Withdrawn": "Retiré"
+        },
+        "edit": "Modifier l'objectif",
+        "editTitle": "Modifier l'objectif",
+        "editSubmit": "Enregistrer",
+        "amended": "Objectif mis à jour.",
+        "withdraw": "Retirer",
+        "withdrawTitle": "Retirer ce défi ?",
+        "withdrawBody": "Il disparaîtra de la liste et des clubs et ne donnera plus de badges. Les badges déjà obtenus sont conservés.",
+        "withdrawn": "Défi retiré."
+      }
+    },
+    "club": {
+      "counts": "{members, plural, =0 {Aucun membre inscrit} one {# membre inscrit} other {# membres inscrits}} · {completed, plural, =0 {personne ne l'a encore réussi} one {# l'a réussi} other {# l'ont réussi}}",
+      "showMembers": "Voir les membres",
+      "hideMembers": "Masquer les membres",
+      "membersEmpty": "Aucun membre visible pour vous ne s'est inscrit.",
+      "empty": "Il n'y a pas de défi ce mois-ci.",
+      "unavailable": "Impossible de charger les défis du club pour le moment."
+    },
+    "badges": {
+      "heading": "Badges",
+      "empty": "Aucun badge pour l'instant.",
+      "earnedOn": "Obtenu le {date}"
     }
   }
 }

@@ -4,6 +4,7 @@ import { RegisterAscentForm } from "@/components/features/ascents/RegisterAscent
 import type { SelectedPeak } from "@/components/features/ascents/PeakSearchCombobox";
 import { endpoints } from "@/lib/api/endpoints";
 import { serverFetch } from "@/lib/api/server";
+import { getSession } from "@/lib/auth/session";
 import { noIndex } from "@/lib/seo";
 import type { PeakDetailResponse } from "@/types/api";
 
@@ -52,7 +53,7 @@ export default async function NewAscentPage({
 
   const raw = (await searchParams).peakId;
   const peakId = Array.isArray(raw) ? raw[0] : raw;
-  const preselectedPeak = await loadPreselected(peakId);
+  const [preselectedPeak, session] = await Promise.all([loadPreselected(peakId), getSession()]);
   const t = await getTranslations("ascentForm");
 
   return (
@@ -60,7 +61,7 @@ export default async function NewAscentPage({
       <h1 className="text-3xl leading-relaxed font-semibold text-start">
         {t("newTitle")}
       </h1>
-      <RegisterAscentForm preselectedPeak={preselectedPeak} />
+      <RegisterAscentForm preselectedPeak={preselectedPeak} ownerId={session?.userId} />
     </div>
   );
 }

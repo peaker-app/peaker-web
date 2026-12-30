@@ -3,7 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { RegisterForm } from "@/components/features/auth/RegisterForm";
 import { redirect } from "@/i18n/navigation";
 import { getSession } from "@/lib/auth/session";
-import { dashboardPath } from "@/lib/auth/nextPath";
+import { memberHomePath } from "@/lib/auth/nextPath";
 import { noIndex } from "@/lib/seo";
 
 interface RegisterPageProps {
@@ -24,21 +24,16 @@ export default async function RegisterPage({ params }: RegisterPageProps) {
   setRequestLocale(locale);
 
   if (await getSession()) {
-    redirect({ href: dashboardPath, locale });
+    redirect({ href: memberHomePath, locale });
   }
 
   const t = await getTranslations("auth.register");
 
   return (
     <section className="flex flex-col gap-6">
-      <header className="flex flex-col gap-1">
-        <h1 className="text-2xl leading-relaxed font-semibold text-start">
-          {t("title")}
-        </h1>
-        <p className="leading-relaxed text-muted-foreground text-start">
-          {t("subtitle")}
-        </p>
-      </header>
+      <h1 className="text-2xl leading-relaxed font-semibold text-start">
+        {t("title")}
+      </h1>
       <RegisterForm />
     </section>
   );

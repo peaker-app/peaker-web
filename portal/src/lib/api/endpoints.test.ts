@@ -8,9 +8,24 @@ describe("isAllowedGatewayPath", () => {
     ["peaks", "search"],
     ["ascents", "by-user", "abc"],
     ["collections"],
+    ["social", "follows"],
   ])("isAllowedGatewayPath_knownPrefix_returnsTrue", (...segments) => {
     expect(isAllowedGatewayPath(segments)).toBe(true);
   });
+
+  it.each([[["admin", "social", "challenges"]], [["admin", "social", "challenges", "abc"]]])(
+    "isAllowedGatewayPath_challengeAdministration_returnsTrue",
+    (segments) => {
+      expect(isAllowedGatewayPath(segments)).toBe(true);
+    },
+  );
+
+  it.each([[["admin"]], [["admin", "social", "reports"]], [["admin", "social"]], [["admin", "users", "abc", "roles"]]])(
+    "isAllowedGatewayPath_restOfAdministration_returnsFalse",
+    (segments) => {
+      expect(isAllowedGatewayPath(segments)).toBe(false);
+    },
+  );
 
   it.each([[["admin"]], [["internal", "metrics"]], [[".well-known"]], [[]]])(
     "isAllowedGatewayPath_unknownPrefix_returnsFalse",
@@ -69,5 +84,24 @@ describe("endpoints", () => {
     expect(endpoints.auth.confirmEmail).toBe("auth/email/confirm");
     expect(endpoints.auth.resendConfirmation).toBe("auth/email/resend");
     expect(endpoints.auth.deleteAccount).toBe("auth/me");
+  });
+
+  it("endpoints_profileSearchAndCards_matchTheProfilesController", () => {
+    expect(endpoints.profiles.search).toBe("profiles/search");
+    expect(endpoints.profiles.cards).toBe("profiles/cards");
+  });
+
+  it("endpoints_social_matchTheSocialControllers", () => {
+    expect(endpoints.social.follows).toBe("social/follows");
+    expect(endpoints.social.follow("u1")).toBe("social/follows/u1");
+    expect(endpoints.social.followRequests).toBe("social/follow-requests");
+    expect(endpoints.social.sentFollowRequests).toBe("social/follow-requests/sent");
+    expect(endpoints.social.acceptRequest("u1")).toBe("social/follow-requests/u1/accept");
+    expect(endpoints.social.rejectRequest("u1")).toBe("social/follow-requests/u1/reject");
+    expect(endpoints.social.follower("u1")).toBe("social/followers/u1");
+    expect(endpoints.social.followers("u1")).toBe("social/users/u1/followers");
+    expect(endpoints.social.following("u1")).toBe("social/users/u1/following");
+    expect(endpoints.social.summary("u1")).toBe("social/users/u1/summary");
+    expect(endpoints.social.myExport).toBe("social/me/export");
   });
 });

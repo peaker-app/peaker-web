@@ -192,6 +192,20 @@ test.describe("SC-04 · ficha de montaña", () => {
       page.getByRole("link", { name: "Log an ascent" }),
     ).toHaveAttribute("href", /\/en\/login\?next=/);
   });
+
+  test("sin sesion, el bloque de gente que sigues no aparece ni se pide", async ({ page }) => {
+    const asked: string[] = [];
+    page.on("request", (request) => {
+      if (request.url().includes("followed-climbers")) {
+        asked.push(request.url());
+      }
+    });
+    await page.goto(`/en/peaks/${fixtures.peakId}`);
+
+    await expect(page.getByRole("link", { name: "Log an ascent" })).toBeVisible();
+    await expect(page.getByRole("region", { name: "People you follow" })).toHaveCount(0);
+    expect(asked).toEqual([]);
+  });
 });
 
 test.describe("SC-05 · perfil público", () => {
@@ -205,7 +219,7 @@ test.describe("SC-05 · perfil público", () => {
     await expect(page.getByRole("link", { name: /Aneto/ })).toBeVisible();
   });
 
-  test("un perfil privado es indistinguible de uno inexistente", async ({
+  test("un perfil inexistente es un 404", async ({
     page,
   }) => {
     await page.goto("/en/climbers/missing");

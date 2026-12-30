@@ -19,7 +19,6 @@ export const CollectionPeaksSection = ({
   page,
 }: CollectionPeaksSectionProps) => {
   const t = useTranslations("collections.detail");
-  const common = useTranslations("common.states");
   const router = useRouter();
   const collections = useTranslations("collections");
   const { peaks, total, busy, addPeak, removePeak } = useCollectionPeaks({
@@ -43,7 +42,7 @@ export const CollectionPeaksSection = ({
       </div>
 
       {peaks.length === 0 ? (
-        <EmptyState title={common("emptyTitle")} description={t("empty")} />
+        <EmptyState title={t("empty")} />
       ) : (
         <CollectionPeakList
           peaks={peaks}

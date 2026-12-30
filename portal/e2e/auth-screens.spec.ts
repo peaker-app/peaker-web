@@ -70,7 +70,7 @@ test.describe("SC-08 · inicio de sesión", () => {
     await page.goto("/en/login");
     await signIn(page, fixtures.validPassword);
 
-    await expect(page).toHaveURL(/\/en\/dashboard$/);
+    await expect(page).toHaveURL(/\/en$/);
 
     const cookies = await page.context().cookies();
     const access = cookies.find((cookie) => cookie.name === "peaker_at");
@@ -116,7 +116,7 @@ test.describe("SC-08 · inicio de sesión", () => {
     await page.goto("/en/login?next=%2F%2Fevil.com");
     await signIn(page, fixtures.validPassword);
 
-    await expect(page).toHaveURL(/\/en\/dashboard$/);
+    await expect(page).toHaveURL(/\/en$/);
   });
 });
 
@@ -193,7 +193,7 @@ test.describe("SC-10 · reenvío", () => {
   }) => {
     await page.goto("/en/login");
     await signIn(page, fixtures.validPassword);
-    await expect(page).toHaveURL(/\/en\/dashboard$/);
+    await expect(page).toHaveURL(/\/en$/);
 
     await page.goto("/en/confirm-email/pending");
     await page.getByRole("button", { name: "Resend link" }).click();

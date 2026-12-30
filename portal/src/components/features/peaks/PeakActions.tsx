@@ -25,7 +25,7 @@ export const PeakActions = ({
 
   return (
     <section className="flex flex-col gap-3 rounded-md border border-border bg-card p-6">
-      <h2 className="text-lg leading-relaxed font-semibold text-start">
+      <h2 className="sr-only">
         {t("heading")}
       </h2>
       {isPending ? (
@@ -47,14 +47,9 @@ export const PeakActions = ({
           )}
 
           {data?.authenticated ? null : (
-            <>
-              <p className="text-sm leading-relaxed text-muted-foreground text-start">
-                {t("logAscentHint")}
-              </p>
-              <p className="text-sm leading-relaxed text-muted-foreground text-start">
-                {t("addToCollectionHint")}
-              </p>
-            </>
+            <p className="text-sm leading-relaxed text-muted-foreground text-start">
+              {t("accountHint")}
+            </p>
           )}
         </>
       )}

@@ -77,14 +77,88 @@ const redirectToLogin = (request: NextRequest): NextResponse => {
   return NextResponse.redirect(target);
 };
 
+const homePattern = new RegExp(`^/(${locales.join("|")})/?$`);
+const climberProfilePattern = /^\/([^/]+)\/climbers\/([^/]+)\/?$/;
+const climberListPattern = /^\/[^/]+\/climbers\/[^/]+\/(followers|following)\/?$/;
+const publicAscentPattern = /^\/([^/]+)\/ascents\/([^/]+)\/?$/;
+const clubPattern = /^\/([^/]+)\/clubs\/([^/]+)\/?$/;
+
+interface ViewerRoute {
+  pattern: RegExp;
+  target: (match: RegExpExecArray) => string;
+}
+
+const viewerRoutes: readonly ViewerRoute[] = [
+  { pattern: homePattern, target: ([, locale]) => `/${locale}/dashboard/feed` },
+  {
+    pattern: climberProfilePattern,
+    target: ([, locale, slug]) => `/${locale}/viewer/climbers/${slug}`,
+  },
+  {
+    pattern: publicAscentPattern,
+    target: ([, locale, id]) => `/${locale}/viewer/ascents/${id}`,
+  },
+  {
+    pattern: clubPattern,
+    target: ([, locale, slug]) => `/${locale}/viewer/clubs/${slug}`,
+  },
+];
+
+const viewerPathFor = (pathname: string): string | undefined => {
+  for (const { pattern, target } of viewerRoutes) {
+    const match = pattern.exec(pathname);
+
+    if (match) {
+      return target(match);
+    }
+  }
+
+  return undefined;
+};
+
+const isSessionAwareRoute = (pathname: string): boolean =>
+  viewerPathFor(pathname) !== undefined || climberListPattern.test(pathname);
+
+type Continuation = (request: NextRequest) => NextResponse;
+
+const continueToRequestedPage: Continuation = (request) => intlProxy(request);
+
+const continueToViewerPage = (viewerPath: string): Continuation => (request) => {
+  const localized = intlProxy(request);
+
+  if (localized.headers.has("location")) {
+    return localized;
+  }
+
+  const target = request.nextUrl.clone();
+  target.pathname = viewerPath;
+
+  const response = NextResponse.rewrite(target, {
+    request: { headers: request.headers },
+  });
+
+  for (const cookie of localized.cookies.getAll()) {
+    response.cookies.set(cookie);
+  }
+
+  return response;
+};
+
+const continueForSession = (request: NextRequest): Continuation => {
+  const viewerPath = viewerPathFor(request.nextUrl.pathname);
+
+  return viewerPath ? continueToViewerPage(viewerPath) : continueToRequestedPage;
+};
+
 const withRotatedSession = (
   request: NextRequest,
   tokens: AuthTokensResponse,
+  proceed: Continuation,
 ): NextResponse => {
   request.cookies.set(accessTokenCookieName, tokens.accessToken);
   request.cookies.set(refreshTokenCookieName, tokens.refreshToken);
 
-  const response = intlProxy(request);
+  const response = proceed(request);
 
   response.cookies.set(
     accessTokenCookieName,
@@ -101,18 +175,20 @@ const withRotatedSession = (
   return response;
 };
 
+const clearSessionCookies = (response: NextResponse): NextResponse => {
+  response.cookies.set(accessTokenCookieName, "", sessionCookieOptions(0));
+  response.cookies.set(refreshTokenCookieName, "", sessionCookieOptions(0));
+
+  return response;
+};
+
 const rejectSession = (
   request: NextRequest,
   outcome: RotationOutcome,
 ): NextResponse => {
   const response = redirectToLogin(request);
 
-  if (outcome.status === "rejected") {
-    response.cookies.set(accessTokenCookieName, "", sessionCookieOptions(0));
-    response.cookies.set(refreshTokenCookieName, "", sessionCookieOptions(0));
-  }
-
-  return response;
+  return outcome.status === "rejected" ? clearSessionCookies(response) : response;
 };
 
 const guardProtectedRoute = async (
@@ -127,8 +203,34 @@ const guardProtectedRoute = async (
   const outcome = await rotateTokens(refreshToken);
 
   return outcome.status === "rotated"
-    ? withRotatedSession(request, outcome.tokens)
+    ? withRotatedSession(request, outcome.tokens, continueToRequestedPage)
     : rejectSession(request, outcome);
+};
+
+const serveSessionAwareRoute = async (
+  request: NextRequest,
+): Promise<NextResponse> => {
+  const proceed = continueForSession(request);
+
+  if (isAccessTokenUsable(request.cookies.get(accessTokenCookieName)?.value)) {
+    return proceed(request);
+  }
+
+  const refreshToken = request.cookies.get(refreshTokenCookieName)?.value;
+
+  if (!refreshToken) {
+    return intlProxy(request);
+  }
+
+  const outcome = await rotateTokens(refreshToken);
+
+  if (outcome.status === "rotated") {
+    return withRotatedSession(request, outcome.tokens, proceed);
+  }
+
+  const anonymous = intlProxy(request);
+
+  return outcome.status === "rejected" ? clearSessionCookies(anonymous) : anonymous;
 };
 
 export async function proxy(request: NextRequest): Promise<NextResponse> {
@@ -136,6 +238,10 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
 
   if (!hasLocalePrefix(pathname) && unprefixedRoutes.includes(pathname)) {
     return redirectUnprefixedRoute(request);
+  }
+
+  if (isSessionAwareRoute(pathname)) {
+    return serveSessionAwareRoute(request);
   }
 
   const accessToken = request.cookies.get(accessTokenCookieName)?.value;

@@ -31,6 +31,8 @@ export const profileErrorCodes = [
   "Profile.AvatarUploadFailed",
   "Profile.NotFound",
   "Profile.AlreadyExists",
+  "Profile.SearchQueryInvalid",
+  "Profile.CardsTooManyIds",
 ] as const;
 
 export const peakErrorCodes = [
@@ -60,6 +62,7 @@ export const ascentErrorCodes = [
   "Ascent.PhotoUploadFailed",
   "Ascent.PeakCatalogUnavailable",
   "Ascent.ProfileDirectoryUnavailable",
+  "Ascent.SummaryTooManyIds",
 ] as const;
 
 export const collectionErrorCodes = [
@@ -81,6 +84,23 @@ export const collectionErrorCodes = [
   "Collection.PeakNotInCollection",
 ] as const;
 
+export const socialErrorCodes = [
+  "Social.UserNotFound",
+  "Social.AccountDeleted",
+  "Follow.SelfFollow",
+  "Follow.AlreadyExists",
+  "Follow.PendingLimitReached",
+  "Follow.NotFound",
+  "Follow.RequestNotFound",
+  "Block.Self",
+  "Block.AlreadyExists",
+  "Block.NotFound",
+  "Social.AscentNotFound",
+  "Kudo.OwnAscent",
+  "Feed.CursorInvalid",
+  "Feed.SizeOutOfRange",
+] as const;
+
 export const paginationErrorCodes = [
   "Pagination.PageOutOfRange",
   "Pagination.SizeOutOfRange",
@@ -92,6 +112,7 @@ export const knownErrorCodes = [
   ...peakErrorCodes,
   ...ascentErrorCodes,
   ...collectionErrorCodes,
+  ...socialErrorCodes,
   ...paginationErrorCodes,
 ] as const;
 

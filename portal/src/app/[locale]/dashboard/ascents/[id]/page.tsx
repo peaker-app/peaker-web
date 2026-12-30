@@ -5,6 +5,10 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/Alert";
 import { Button } from "@/components/ui/Button";
 import { ConditionsSummary } from "@/components/features/ascents/ConditionsSummary";
 import { PhotoManager } from "@/components/features/ascents/PhotoManager";
+import { CommentThread } from "@/components/features/comments/CommentThread";
+import { CompanionTags } from "@/components/features/companions/CompanionTags";
+import { HiddenContentBanner } from "@/components/features/moderation/HiddenContentBanner";
+import { KudosButton } from "@/components/features/social/KudosButton";
 import { VisibilityBadge } from "@/components/features/ascents/VisibilityBadge";
 import {
   PeakLinkCard,
@@ -16,6 +20,7 @@ import { Link } from "@/i18n/navigation";
 import { ApiError } from "@/lib/api/client";
 import { endpoints } from "@/lib/api/endpoints";
 import { serverFetch } from "@/lib/api/server";
+import { loadKudoSummary } from "@/lib/ascents/publicAscent";
 import { formatAltitude, parseDateOnly } from "@/lib/format";
 import { noIndex } from "@/lib/seo";
 import type { AscentResponse, PeakDetailResponse } from "@/types/api";
@@ -76,7 +81,7 @@ export default async function AscentDetailPage({
     notFound();
   }
 
-  const peak = await loadPeak(ascent.peakId);
+  const [peak, kudos] = await Promise.all([loadPeak(ascent.peakId), loadKudoSummary(ascent.id, "viewer")]);
   const pendingPhotos = failedCount((await searchParams).photosFailed);
   const t = await getTranslations("ascents.detail");
   const nav = await getTranslations("nav");
@@ -119,6 +124,8 @@ export default async function AscentDetailPage({
         </Button>
       </header>
 
+      {ascent.moderationStatus === "Hidden" ? <HiddenContentBanner kind="ascent" /> : null}
+
       {pendingPhotos > 0 ? (
         <Alert variant="warning" role="status">
           <div className="flex flex-col gap-1">
@@ -130,6 +137,8 @@ export default async function AscentDetailPage({
         </Alert>
       ) : null}
 
+      {kudos ? <KudosButton ascentId={ascent.id} initial={kudos} mode="own" /> : null}
+
       <PhotoManager
         ascentId={ascent.id}
         photos={ascent.photos}
@@ -138,6 +147,8 @@ export default async function AscentDetailPage({
 
       <div className="grid gap-6 md:grid-cols-2">
         <div className="flex flex-col gap-6">
+          <CompanionTags ascentId={ascent.id} companionIds={ascent.companionIds} />
+
           {ascent.routeNotes ? (
             <section className="flex flex-col gap-2">
               <h2 className="text-lg leading-relaxed font-semibold text-start">
@@ -169,6 +180,8 @@ export default async function AscentDetailPage({
           <ConditionsSummary conditions={ascent.conditions} />
         </div>
       </div>
+
+      <CommentThread ascentId={ascent.id} mode="member" />
     </div>
   );
 }

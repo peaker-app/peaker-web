@@ -67,7 +67,7 @@ describe("PhotoManager", () => {
     renderManager([]);
 
     expect(
-      screen.getByText("No photos yet. Add the ones you took on the summit."),
+      screen.getByText("No photos yet."),
     ).toBeInTheDocument();
     expect(screen.getByText("Add photo")).toBeInTheDocument();
   });
@@ -134,5 +134,11 @@ describe("PhotoManager", () => {
     expect(
       screen.getByAltText("Photo 1 of the ascent of Aneto"),
     ).toBeInTheDocument();
+  });
+
+  it("photoManager_hiddenPhoto_isMarkedForTheOwner", () => {
+    renderManager([photo("a", 0), { ...photo("b", 1), moderationStatus: "Hidden" }]);
+
+    expect(screen.getAllByText("Hidden by moderation")).toHaveLength(1);
   });
 });

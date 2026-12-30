@@ -23,9 +23,9 @@ export const legalEntity: LegalEntity = {
   dpo: process.env.LEGAL_DPO || undefined,
 };
 
-export const termsVersion = "2026-08-11";
+export const termsVersion = "2026-12-23";
 
-export const lastUpdated = "2026-08-11";
+export const lastUpdated = "2026-12-23";
 
 export const authoritativeLocale = "es";
 

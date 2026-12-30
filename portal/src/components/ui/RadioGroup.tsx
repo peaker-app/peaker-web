@@ -2,15 +2,25 @@
 
 import * as RadioGroupPrimitive from "@radix-ui/react-radio-group";
 import { CircleIcon } from "lucide-react";
+import { useLocale } from "next-intl";
 import type { ComponentProps } from "react";
+import { getDirection, type Locale } from "@/i18n/config";
 import { cn } from "@/lib/cn";
 
 export const RadioGroup = ({
   className,
   ...props
-}: ComponentProps<typeof RadioGroupPrimitive.Root>) => (
-  <RadioGroupPrimitive.Root className={cn("flex flex-col gap-3", className)} {...props} />
-);
+}: ComponentProps<typeof RadioGroupPrimitive.Root>) => {
+  const locale = useLocale() as Locale;
+
+  return (
+    <RadioGroupPrimitive.Root
+      dir={getDirection(locale)}
+      className={cn("flex flex-col gap-3", className)}
+      {...props}
+    />
+  );
+};
 
 export const RadioGroupItem = ({
   className,

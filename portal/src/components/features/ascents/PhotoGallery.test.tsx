@@ -85,4 +85,25 @@ describe("PhotoGallery", () => {
 
     expect(screen.getByRole("button", { name: "Next photo" })).toBeDisabled();
   });
+
+  it("photoGallery_reportable_letsTheViewerReportTheOpenPhoto", async () => {
+    render(<PhotoGallery photos={photos} peakName="Aneto" reportableAscentId="ascent-1" />, {
+      wrapper: IntlWrapper,
+    });
+
+    await userEvent.click(screen.getByRole("button", { name: "Open photo 2" }));
+    await userEvent.click(screen.getByRole("button", { name: "Report photo" }));
+
+    expect(await screen.findByRole("dialog", { name: "Report this photo" })).toBeInTheDocument();
+  });
+
+  it("photoGallery_notReportable_offersNoReport", async () => {
+    render(<PhotoGallery photos={photos} peakName="Aneto" />, {
+      wrapper: IntlWrapper,
+    });
+
+    await userEvent.click(screen.getByRole("button", { name: "Open photo 1" }));
+
+    expect(screen.queryByRole("button", { name: "Report photo" })).toBeNull();
+  });
 });

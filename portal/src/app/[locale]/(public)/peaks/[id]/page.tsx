@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Breadcrumb } from "@/components/layout/Breadcrumb";
+import { FollowedClimbers } from "@/components/features/peaks/FollowedClimbers";
 import { PeakActions } from "@/components/features/peaks/PeakActions";
 import { PhotoCredit } from "@/components/features/peaks/PhotoCredit";
 import { PeakFactsList } from "@/components/features/peaks/PeakFactsList";
@@ -176,6 +177,7 @@ export default async function PeakDetailPage({ params }: PeakPageProps) {
             className="h-72"
           />
           <PeakActions peakId={peak.id} locale={locale} />
+          <FollowedClimbers peakId={peak.id} peakName={name} />
         </div>
       </div>
 

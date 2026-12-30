@@ -12,8 +12,6 @@
     },
     "states": {
       "loading": "加载中…",
-      "emptyTitle": "这里还没有内容",
-      "emptyDescription": "目前没有可显示的数据。",
       "errorTitle": "出错了",
       "retry": "重试"
     },
@@ -27,28 +25,17 @@
       "summary": "第 {page} 页，共 {totalPages} 页"
     },
     "confirm": {
-      "cancel": "取消",
-      "confirm": "确认"
+      "cancel": "取消"
     },
     "breadcrumb": {
       "label": "面包屑导航",
       "home": "首页"
-    },
-    "showMore": "展开全部",
-    "showLess": "收起",
-    "actions": {
-      "save": "保存",
-      "saved": "已保存",
-      "cancel": "取消",
-      "delete": "删除",
-      "edit": "编辑",
-      "back": "返回"
     }
   },
   "nav": {
     "label": "主导航",
+    "feed": "动态",
     "openMenu": "打开菜单",
-    "closeMenu": "关闭菜单",
     "home": "首页",
     "peaks": "山峰",
     "nearby": "附近",
@@ -59,10 +46,18 @@
     "profile": "个人资料",
     "publicProfile": "公开主页",
     "account": "账户",
+    "blocked": "已屏蔽",
     "signIn": "登录",
     "signUp": "创建账户",
     "signOut": "退出登录",
-    "accountMenu": "账户菜单"
+    "climbers": "登山者",
+    "requests": "关注请求",
+    "pendingRequests": "{count, plural, other {# 个待处理请求}}",
+    "notifications": "通知",
+    "clubs": "俱乐部",
+    "unreadNotifications": "{count, plural, other {# 条未读通知}}",
+    "challenges": "挑战",
+    "adminChallenges": "管理 · 挑战"
   },
   "footer": {
     "tagline": "搜索世界各地的山峰，记录你的每一次登顶。",
@@ -72,7 +67,8 @@
       "notice": "法律声明",
       "privacy": "隐私",
       "cookies": "Cookie",
-      "terms": "使用条款"
+      "terms": "使用条款",
+      "report": "举报违法内容"
     }
   },
   "units": {
@@ -83,8 +79,10 @@
   "visibility": {
     "label": "可见性",
     "Public": "公开",
+    "FollowersOnly": "仅关注者",
     "Private": "私密",
-    "publicHint": "任何人都可以在你的公开主页上看到。",
+    "publicHint": "任何人都可以看到。如果你的主页是私密的，则仅你的关注者可见。",
+    "followersOnlyHint": "仅你已接受的关注者可见。",
     "privateHint": "只有你自己可以看到。"
   },
   "conditions": {
@@ -118,14 +116,12 @@
     "highestAltitude": "最高海拔",
     "lastAscent": "最近一次登顶",
     "none": "暂无记录",
-    "publicOnly": "仅统计公开的登顶记录",
-    "eventualConsistency": "数据将在几秒后更新。"
+    "publicOnly": "仅统计公开的登顶记录"
   },
   "landing": {
     "hero": {
       "title": "世界上的每一座山，你登顶的每一座",
       "subtitle": "搜索全球山峰，可靠地记录你的每一次登顶。",
-      "searchCta": "搜索山峰",
       "nearbyCta": "查看附近的山峰",
       "mostClimbedCta": "查看登顶最多的山峰"
     },
@@ -169,8 +165,7 @@
       "accessibleName": "{name}，海拔 {altitude} 米",
       "accessibleNameEstimated": "{name}，海拔约 {altitude} 米（估算）",
       "distance": "相距 {value}",
-      "ascents": "{count, plural, other {# 次登顶}}",
-      "unknownCountry": "位置未知"
+      "ascents": "{count, plural, other {# 次登顶}}"
     },
     "link": {
       "heading": "山峰",
@@ -214,8 +209,6 @@
     "map": {
       "label": "山峰地图",
       "textualAlternative": "地图仅作装饰：下方列出了每座山峰及其坐标。",
-      "zoomIn": "放大",
-      "zoomOut": "缩小",
       "consentRequired": "地图从 {mapProvider} 加载，对方会看到你的 IP 地址。",
       "loadMap": "加载地图"
     },
@@ -232,7 +225,7 @@
       "apply": "在此搜索",
       "radius": "搜索半径",
       "radiusValue": "{value} 公里",
-      "mapHint": "点击地图可移动起点。",
+      "mapHint": "在地图上选择其他位置。",
       "noOrigin": "选择一个起点，查看周围的山峰。",
       "empty": "{radius} 范围内没有山峰",
       "emptyAction": "扩大半径",
@@ -244,11 +237,10 @@
     "mostClimbed": {
       "title": "登顶最多的山峰",
       "subtitle": "按 Peaker 上记录的公开登顶次数排序。",
-      "empty": "还没有公开的登顶记录。",
-      "emptyHint": "当登山者记录公开的登顶后，它们会出现在这里。"
+      "empty": "还没有公开的登顶记录。"
     },
     "catalogueEmpty": "目录中还没有山峰。",
-    "catalogueEmptyHint": "数据来自 Wikidata，请稍后再来。"
+    "catalogueEmptyHint": "请稍后再来。"
   },
   "peakDetail": {
     "photoCredit": {
@@ -272,9 +264,18 @@
     "actions": {
       "heading": "操作",
       "logAscent": "记录登顶",
-      "logAscentHint": "记录登顶需要先拥有账户。",
       "addToCollection": "添加到收藏",
-      "addToCollectionHint": "需要账号才能把山峰保存到收藏中。"
+      "accountHint": "记录登顶和收藏山峰需要先拥有账户。"
+    },
+    "followedClimbers": {
+      "heading": "你关注的人",
+      "summary": "{count, plural, other {你关注的人中有 # 人登过这座山峰}}",
+      "seeWho": "查看是谁",
+      "empty": "你关注的人中还没有人登过这座山峰。",
+      "dialogTitle": "你关注的人中登过 {peak} 的人",
+      "dialogDescription": "只计算你能看到的登顶记录。",
+      "more": "查看更多",
+      "close": "关闭"
     },
     "alternativeNames": {
       "heading": "其他名称",
@@ -286,17 +287,29 @@
       "metaDescription": "{name} 在 Peaker 上公开的登顶记录。",
       "ascentsHeading": "公开的登顶记录",
       "empty": "这位登山者还没有公开的登顶记录。",
-      "ascentsUnavailable": "暂时无法加载登顶记录。"
+      "ascentsUnavailable": "暂时无法加载登顶记录。",
+      "ascentsHidden": "该主页的登顶记录不可见。",
+      "taggedBy": "由 {name} 记录",
+      "taggedEmpty": "还没有出现在你能看到的登顶记录中。",
+      "tabs": {
+        "label": "个人主页的登顶记录",
+        "ascents": "登顶记录",
+        "tagged": "被标记的登顶"
+      }
     },
     "header": {
       "avatarAlt": "{name} 的头像",
-      "noBio": "这位登山者还没有填写简介。"
+      "noBio": "这位登山者还没有填写简介。",
+      "private": "私密主页"
+    },
+    "closed": {
+      "title": "这是一个私密主页",
+      "description": "只有已通过的关注者才能看到其登顶记录、简介和统计数据。"
     }
   },
   "ascents": {
     "card": {
       "accessibleName": "{date} 登顶 {peak}",
-      "noPhoto": "无照片",
       "altitude": "{value} 米"
     },
     "public": {
@@ -318,7 +331,7 @@
     },
     "notes": {
       "routeHeading": "路线笔记",
-      "companionsHeading": "同行者"
+      "companionsHeading": "其他同行者"
     },
     "mine": {
       "title": "我的登顶记录",
@@ -335,12 +348,10 @@
         "date": "日期",
         "visibility": "可见性",
         "actions": "操作",
-        "view": "查看",
         "edit": "编辑"
       },
       "empty": {
         "title": "你还没有记录任何登顶",
-        "body": "你记录的每一次登顶都会显示在这里，最新的排在最前。",
         "action": "记录我的第一次登顶"
       }
     },
@@ -359,19 +370,26 @@
       "full": "最多 {max} 张照片。",
       "delete": "删除第 {index} 张照片，共 {total} 张",
       "confirmTitle": "删除这张照片？",
-      "confirmBody": "该照片将从登顶记录和图片存储中移除，此操作无法撤销。",
+      "confirmBody": "此操作无法撤销。",
       "confirmAction": "删除照片",
       "deleted": "照片已删除。",
-      "empty": "还没有照片。添加你在山顶拍的照片吧。"
+      "empty": "还没有照片。"
     },
     "danger": {
       "heading": "危险操作",
-      "body": "删除登顶记录会同时删除其照片，此操作无法撤销。",
       "delete": "删除登顶记录",
       "confirmTitle": "删除这条登顶记录？",
       "confirmBody": "{count, plural, =0 {该登顶记录将被删除。} other {该登顶记录及其 # 张照片将被删除。}} 此操作无法撤销。",
       "deleted": "登顶记录已删除。",
       "saved": "登顶记录已更新。"
+    },
+    "companions": {
+      "heading": "同行",
+      "summary": "{others, plural, =0 {与 {first} 同行} other {与 {first} 及另外 # 人同行}}",
+      "removeMe": "将我从这次登顶中移除",
+      "confirmTitle": "要将自己从这次登顶中移除吗？",
+      "confirmBody": "你将不再出现在其中。记录者不会收到通知，并且可以再次标记你。",
+      "removed": "你已不再出现在这次登顶中。"
     }
   },
   "collections": {
@@ -386,7 +404,6 @@
     },
     "form": {
       "name": "名称",
-      "nameHelp": "最多 {max} 个字符。",
       "description": "描述",
       "descriptionCounter": "{count} / {max} 个字符",
       "nameRequired": "请输入名称。"
@@ -439,10 +456,9 @@
       "email": "电子邮箱",
       "emailHelp": "我们会向该邮箱发送一封验证链接邮件。",
       "username": "用户名",
-      "usernameHelp": "3 到 30 个字符：字母、数字、点、连字符或下划线。必须以字母或数字开头和结尾，且不能连续使用两个分隔符。",
-      "usernameCase": "大小写会按你输入的方式保存，但两个用户名不能仅靠大小写区分。",
+      "usernameHelp": "3 到 30 个字符：字母、数字、点、连字符和下划线。",
       "password": "密码",
-      "passwordHelp": "至少 {min} 个字符。长度比复杂度更重要。",
+      "passwordHelp": "至少 {min} 个字符。",
       "showPassword": "显示密码",
       "hidePassword": "隐藏密码",
       "identifier": "邮箱或用户名"
@@ -451,12 +467,10 @@
       "label": "密码强度",
       "weak": "弱",
       "fair": "一般",
-      "strong": "强",
-      "hint": "这只是提示，不会阻止你继续。"
+      "strong": "强"
     },
     "register": {
       "title": "创建你的账户",
-      "subtitle": "记录你登顶的每一座山峰，无论它在哪里。",
       "submit": "创建账户",
       "submitting": "正在创建账户…",
       "haveAccount": "已经有账户了？",
@@ -467,7 +481,6 @@
     },
     "login": {
       "title": "登录",
-      "subtitle": "欢迎回来。",
       "submit": "登录",
       "submitting": "正在登录…",
       "noAccount": "还没有账户？",
@@ -484,7 +497,6 @@
       "successTitle": "邮箱验证成功",
       "successBody": "现在你可以记录登顶了。",
       "alreadyTitle": "你的邮箱之前已完成验证",
-      "alreadyBody": "这里没有其他需要处理的事情。",
       "errorTitle": "无法验证你的邮箱",
       "errorBody": "该链接无效、已使用或已过期。",
       "missingToken": "该链接缺少令牌。请打开我们最近发送给你的邮件。",
@@ -495,12 +507,11 @@
     "resend": {
       "title": "验证你的邮箱",
       "body": "我们已向你的邮箱发送了一个链接，打开它即可完成验证。",
-      "warning": "获取新链接会让之前的链接失效：请始终使用最近收到的邮件。",
+      "warning": "请始终使用最近收到的邮件：之前的链接会失效。",
       "submit": "重新发送链接",
       "submitting": "发送中…",
       "sent": "链接已发送，请查收邮箱。",
       "cooldown": "<time>{value}</time> 后可再次获取链接。",
-      "cooldownDisabled": "倒计时结束前按钮不可用。",
       "alreadyConfirmed": "你的邮箱已完成验证。",
       "goToDashboard": "查看我的活动"
     },
@@ -516,7 +527,6 @@
     },
     "resetPassword": {
       "title": "设置新密码",
-      "subtitle": "此链接只能使用一次，发送一小时后失效。",
       "newPassword": "新密码",
       "submit": "更改密码",
       "submitting": "更改中…",
@@ -530,7 +540,6 @@
   "dashboard": {
     "greeting": {
       "title": "你的活动",
-      "body": "记录你登顶的山峰，随时掌握进度。",
       "logAscent": "记录登顶",
       "titleNamed": "你好，{name}"
     },
@@ -552,7 +561,6 @@
     },
     "empty": {
       "title": "你还没有记录任何登顶",
-      "body": "搜索你登过的山峰，记录日期、路线和照片。",
       "action": "记录我的第一次登顶"
     }
   },
@@ -623,7 +631,9 @@
       "AvatarFormatNotSupported": "仅支持 JPEG、PNG 和 WebP 格式的图片。",
       "AvatarUploadFailed": "图片保存失败，请稍后再试。",
       "NotFound": "未找到该个人资料。",
-      "AlreadyExists": "该个人资料已存在。"
+      "AlreadyExists": "该个人资料已存在。",
+      "SearchQueryInvalid": "搜索内容需为 2 到 60 个字符。",
+      "CardsTooManyIds": "单次请求包含的主页过多。"
     },
     "Peak": {
       "NotFound": "未找到该山峰。",
@@ -650,7 +660,11 @@
       "ProfileNotVisible": "未找到该登顶记录。",
       "PhotoUploadFailed": "图片保存失败，请重试。",
       "PeakCatalogUnavailable": "山峰目录无响应，请稍后再试。",
-      "ProfileDirectoryUnavailable": "个人资料服务无响应，请稍后再试。"
+      "ProfileDirectoryUnavailable": "个人资料服务无响应，请稍后再试。",
+      "SummaryTooManyIds": "一次最多只能请求 100 条登顶记录。",
+      "TooManyCompanions": "最多可以标记 10 位同行者。",
+      "CompanionsRequirePublicAudience": "私密登顶记录不能标记同行者。",
+      "RelationshipDirectoryUnavailable": "暂时无法核实你的同行者，请稍后再试。"
     },
     "Collection": {
       "NameRequired": "请为收藏输入名称。",
@@ -673,18 +687,93 @@
     "Pagination": {
       "PageOutOfRange": "该页不存在。",
       "SizeOutOfRange": "每页数量必须介于 1 和 100 之间。"
+    },
+    "Social": {
+      "UserNotFound": "该登山者不存在或已不可用。",
+      "AccountDeleted": "你的账户已注销。",
+      "AscentNotFound": "这次登顶不存在或已不可用。"
+    },
+    "Follow": {
+      "SelfFollow": "你不能关注自己的主页。",
+      "AlreadyExists": "你已关注该登山者或已提交申请。",
+      "PendingLimitReached": "你的待处理申请过多。请等待回复或撤回部分申请。",
+      "NotFound": "你已不再关注该登山者。",
+      "RequestNotFound": "该请求已不存在。"
+    },
+    "Block": {
+      "Self": "你不能屏蔽自己。",
+      "AlreadyExists": "你已屏蔽该登山者。",
+      "NotFound": "你已不再屏蔽该登山者。"
+    },
+    "Kudo": {
+      "OwnAscent": "不能给自己点赞。"
+    },
+    "Feed": {
+      "CursorInvalid": "无法继续加载动态，已从头重新加载。",
+      "SizeOutOfRange": "动态每页可显示 1 到 50 条。"
+    },
+    "Report": {
+      "DetailsTooLong": "详细说明不能超过 1000 个字符。",
+      "OwnContent": "你不能举报自己的内容。",
+      "TargetNotFound": "该内容已不存在，或你已无法查看。",
+      "AlreadyFiled": "你已经举报过此内容。",
+      "RateLimited": "你在短时间内提交了太多举报，请稍后再试。"
+    },
+    "Notification": {
+      "CursorInvalid": "列表已发生变化，请从头重新加载。",
+      "SizeOutOfRange": "每页数量无效。"
+    },
+    "Comment": {
+      "BodyEmpty": "评论不能为空。",
+      "BodyTooLong": "评论不能超过 1000 个字符。",
+      "NotFound": "该评论已不存在，或你无法修改它。",
+      "Hidden": "因审核而隐藏的评论无法编辑。",
+      "RateLimited": "你在短时间内发表了太多评论，请等一分钟。"
+    },
+    "Club": {
+      "NameInvalid": "俱乐部名称须为 3 至 60 个字符。",
+      "SlugInvalid": "地址只能包含小写字母、数字和连字符，长度为 3 至 80 个字符。",
+      "DescriptionTooLong": "简介不能超过 500 个字符。",
+      "PrivateRequiresRequest": "私密俱乐部只能通过申请或邀请加入。",
+      "RoleInvalid": "角色只能是管理员或成员。",
+      "NotFound": "该俱乐部不存在，或你无权管理。",
+      "MemberNotFound": "你不能对该成员执行此操作。",
+      "RequestNotFound": "该申请已不再待处理。",
+      "InvitationNotFound": "该邀请已不再待处理。",
+      "NameTaken": "已有同名俱乐部。",
+      "SlugTaken": "已有俱乐部使用该地址。",
+      "OwnedLimitReached": "你创建的俱乐部已达上限 10 个。",
+      "AlreadyMember": "你已是成员，或已有待处理的申请或邀请。",
+      "OwnerCannotLeave": "请先转让所有权，再退出俱乐部。",
+      "JoinNotAllowed": "你无法加入该俱乐部。",
+      "AvatarTooLarge": "图片不能超过 5 MB。",
+      "AvatarFormatNotSupported": "仅支持 JPEG、PNG 和 WebP 图片。",
+      "AvatarUploadFailed": "图片保存失败，请稍后再试。"
+    },
+    "Suggestion": {
+      "OwnProfile": "你不能排除自己。",
+      "SizeOutOfRange": "推荐数量无效。"
+    },
+    "Challenge": {
+      "MonthInvalid": "挑战月份必须在 1 到 12 之间。",
+      "KindInvalid": "请选择有效的挑战类型。",
+      "MonthInPast": "只能为当月或之后的月份发布挑战。",
+      "TargetOutOfRange": "目标必须在 1 到 100 之间。",
+      "AltitudeRequired": "只有“海拔以上的山峰”类挑战才需要填写最低海拔。",
+      "AltitudeOutOfRange": "最低海拔必须在 500 到 8849 米之间。",
+      "MonthFull": "该月份已发布 10 个挑战。",
+      "AlreadyStarted": "只能在挑战月份开始前修改目标。",
+      "AlreadyJoined": "你已经参加了这个挑战。",
+      "NotFound": "该挑战已不可用。"
+    },
+    "Ranking": {
+      "MetricInvalid": "请选择有效的排行指标。",
+      "PeriodInvalid": "请选择有效的排行时段。"
     }
   },
   "ascentForm": {
     "newTitle": "记录登顶",
     "editTitle": "编辑登顶记录",
-    "steps": {
-      "peak": "山峰",
-      "date": "日期",
-      "photos": "照片",
-      "details": "详情",
-      "visibility": "可见性"
-    },
     "peak": {
       "label": "你登的是哪座山？",
       "placeholder": "开始输入名称…",
@@ -697,8 +786,7 @@
       "lockedHelp": "若要更正山峰，请删除这条登顶记录并重新添加。"
     },
     "date": {
-      "label": "登顶日期",
-      "help": "不能是将来的日期。"
+      "label": "登顶日期"
     },
     "photos": {
       "label": "照片",
@@ -713,7 +801,7 @@
       "tooMany": "最多只能附加 {max} 张照片。"
     },
     "companions": {
-      "label": "同行者",
+      "label": "其他同行者（无账号）",
       "placeholder": "Ana、Luis…",
       "counter": "{count} / {max} 个字符"
     },
@@ -742,8 +830,20 @@
       "retry": "重试"
     },
     "catalogueUnavailable": {
-      "title": "山峰目录无响应",
-      "retry": "重试"
+      "title": "山峰目录无响应"
+    },
+    "tagged": {
+      "label": "Peaker 上的同行者",
+      "help": "对方会收到通知，并可随时移除自己。",
+      "privateDisabled": "私密登顶记录不能标记同行者。",
+      "placeholder": "搜索登山者…",
+      "counter": "{count} / {max} 位同行者",
+      "full": "已达到 {max} 位同行者的上限。",
+      "remove": "移除 {name}",
+      "results": "{count, plural, =0 {没有结果} other {# 个结果}}",
+      "empty": "没有与“{query}”匹配的人。",
+      "minLength": "请至少输入 {min} 个字符。",
+      "selectedLabel": "已标记的同行者"
     }
   },
   "settings": {
@@ -760,7 +860,7 @@
         "tooLarge": "图片不能超过 {size} MB。",
         "unsupported": "仅支持 JPEG、PNG 和 WebP 格式的图片。",
         "confirmRemoveTitle": "移除你的照片？",
-        "confirmRemoveBody": "你的主页将改为显示姓名首字母。你随时可以重新上传。",
+        "confirmRemoveBody": "将改为显示你的姓名首字母。",
         "confirmRemoveAction": "移除照片",
         "removed": "照片已移除。",
         "uploaded": "照片已更新。"
@@ -768,15 +868,15 @@
       "data": {
         "heading": "你的资料",
         "displayName": "显示名称",
-        "displayNameHelp": "其他登山者看到的名字。不必唯一，也不是你的用户名：用户名无法更改。",
+        "displayNameHelp": "其他人看到的名字。不会更改你的用户名。",
         "bio": "个人简介",
         "bioCounter": "{count} / {max} 个字符",
         "country": "国家或地区",
         "countryPlaceholder": "未设置国家",
         "visibility": "主页可见性",
-        "visibilityHelp": "私密主页会向所有访客返回「未找到」页面，你的公开登顶记录也将不再显示。",
+        "visibilityHelp": "设为私密后，只有已通过的关注者能看到你的登顶记录、简介和统计数据；你仍会出现在搜索结果中。改为公开后，待处理的请求会自动通过。",
         "confirmPrivateTitle": "将主页设为私密？",
-        "confirmPrivateBody": "打开你公开地址的人会看到「未找到」页面，你的公开登顶记录也将不再显示。你随时可以改回来。",
+        "confirmPrivateBody": "只有已通过的关注者才能看到你的登顶记录、简介和统计数据。你随时可以改回来。",
         "confirmPrivateAction": "设为私密",
         "save": "保存资料",
         "saved": "资料已保存。"
@@ -784,11 +884,17 @@
       "slug": {
         "heading": "公开地址",
         "label": "你的地址",
-        "preview": "这是你公开主页的位置。",
-        "warning": "更改后，你用旧地址分享出去的所有链接都会失效：系统不会做跳转。",
-        "help": "小写字母、数字和连字符，最多 {max} 个字符。",
+        "warning": "更改后，你已分享的链接将失效。",
+        "help": "小写字母、数字和连字符。",
         "save": "保存地址",
         "saved": "地址已保存。"
+      },
+      "suggestions": {
+        "heading": "推荐",
+        "label": "向其他登山者推荐我",
+        "help": "与你登过相同山峰或来自同一国家或地区的人，会在“推荐关注”中看到你。仅使用你的公开登顶记录和国家或地区。",
+        "enabled": "你将重新出现在推荐中。",
+        "disabled": "你将不再出现在其他登山者的推荐中。"
       }
     },
     "account": {
@@ -805,13 +911,10 @@
         "signOutAll": "在所有设备上退出登录"
       },
       "preferences": {
-        "heading": "语言与单位",
-        "units": "单位",
-        "metric": "米"
+        "heading": "语言"
       },
       "danger": {
         "heading": "危险操作",
-        "body": "注销账户会删除你记录的全部内容。",
         "close": "注销我的账户",
         "confirmTitle": "注销你的账户？",
         "consequences": {
@@ -827,9 +930,681 @@
       },
       "privacy": {
         "heading": "你的数据",
-        "body": "下载 Peaker 保存的全部个人数据：账户、个人资料、收藏，以及每一次登顶记录及其照片。",
+        "body": "你的账户、个人资料、收藏，以及登顶记录及其照片。",
         "download": "下载我的数据"
       }
+    }
+  },
+  "social": {
+    "card": {
+      "private": "私密主页",
+      "unavailable": "登山者不可用"
+    },
+    "climberMeta": "{count, plural, other {# 次登顶}} · 最近一次 {date}",
+    "counts": {
+      "label": "关注者与关注中",
+      "followers": "{count, plural, other {# 位关注者}}",
+      "following": "{count, plural, other {关注 # 人}}"
+    },
+    "follow": {
+      "state": {
+        "follow": "关注",
+        "request": "申请关注",
+        "requested": "已申请",
+        "following": "已关注"
+      },
+      "followsYou": "关注了你",
+      "confirm": {
+        "unfollow": {
+          "title": "取消关注 {name}？",
+          "description": "如果对方是私密主页，你需要重新申请才能查看其内容。",
+          "action": "取消关注"
+        },
+        "cancel": {
+          "title": "撤回对 {name} 的申请？",
+          "description": "该申请将从对方的收件箱中消失。",
+          "action": "撤回申请"
+        }
+      }
+    },
+    "search": {
+      "title": "登山者",
+      "intro": "按名称或主页地址查找其他登山者。",
+      "label": "搜索登山者",
+      "placeholder": "名称或主页地址",
+      "help": "请至少输入 2 个字符。",
+      "results": "{count, plural, =0 {没有结果} other {# 位登山者}}",
+      "empty": "没有与「{query}」匹配的人",
+      "emptyHint": "试试其他写法或对方的主页地址。"
+    },
+    "lists": {
+      "tabsLabel": "关注者与关注中",
+      "tabs": {
+        "followers": "关注者",
+        "following": "关注中"
+      },
+      "back": "返回 {name} 的主页",
+      "heading": {
+        "followers": "{name} 的关注者",
+        "following": "{name} 关注的登山者"
+      },
+      "empty": {
+        "followers": "还没有关注者。",
+        "following": "还没有关注任何人。"
+      },
+      "cardsUnavailable": "无法加载此列表中的名称。",
+      "removeFollower": {
+        "action": "移除",
+        "accessibleName": "将 {name} 从你的关注者中移除",
+        "title": "将 {name} 从你的关注者中移除？",
+        "description": "对方将不再关注你，且不会收到通知。如果你的主页是公开的，对方可以再次关注你。"
+      },
+      "unfollow": {
+        "action": "取消关注",
+        "accessibleName": "取消关注 {name}",
+        "title": "取消关注 {name}？",
+        "description": "如果对方是私密主页，你需要重新申请才能查看其内容。"
+      }
+    },
+    "requests": {
+      "title": "关注请求",
+      "intro": "在你通过之前，对方看不到你的登顶记录和简介。",
+      "tabsLabel": "关注请求",
+      "tabs": {
+        "received": "收到的",
+        "sent": "发出的"
+      },
+      "accept": "通过",
+      "reject": "拒绝",
+      "cancel": "撤回申请",
+      "acceptLabel": "通过 {name} 的请求",
+      "rejectLabel": "拒绝 {name} 的请求",
+      "cancelLabel": "撤回你对 {name} 的申请",
+      "cancelConfirm": {
+        "title": "撤回你对 {name} 的申请？",
+        "description": "该申请将从对方的收件箱中消失。你可以随时重新申请。"
+      },
+      "empty": {
+        "received": {
+          "title": "没有待处理的请求",
+          "description": "只有私密主页才会收到请求。"
+        },
+        "sent": {
+          "title": "没有发出的请求"
+        }
+      },
+      "cardsUnavailable": "无法加载这些请求的名称。"
+    },
+    "actions": {
+      "trigger": "对 {name} 的更多操作",
+      "block": {
+        "menuItem": "屏蔽",
+        "title": "要屏蔽 {name} 吗？",
+        "description": "你们将互相取消关注，登录后双方都无法查看对方的主页和列表。对方不会收到通知。你可以在“已屏蔽”中撤销。",
+        "action": "屏蔽",
+        "done": "你已屏蔽 {name}。"
+      },
+      "removeFollower": {
+        "menuItem": "移除关注者",
+        "title": "将 {name} 从你的关注者中移除？",
+        "description": "对方将不再关注你，且不会收到通知。如果你的主页是公开的，对方可以再次关注你。",
+        "action": "移除",
+        "done": "{name} 已不再关注你。"
+      },
+      "report": {
+        "menuItem": "举报"
+      }
+    },
+    "blocked": {
+      "title": "已屏蔽",
+      "intro": "对方登录后无法关注你或查看你的主页，你也无法查看对方的主页。",
+      "since": "{when}屏蔽",
+      "unblock": "取消屏蔽",
+      "unblockLabel": "取消屏蔽 {name}",
+      "confirm": {
+        "title": "要取消屏蔽 {name} 吗？",
+        "description": "你们将可以再次查看彼此的主页。之前的关注关系不会恢复，需要重新关注。"
+      },
+      "unblocked": "你已取消屏蔽 {name}。",
+      "empty": {
+        "title": "你还没有屏蔽任何人",
+        "description": "你可以在登山者主页的“更多操作”菜单中屏蔽对方。"
+      },
+      "cardsUnavailable": "无法加载此列表中的名称。"
+    },
+    "kudos": {
+      "action": "点赞",
+      "toggleLabel": "为这次登顶点赞",
+      "signIn": "登录后为这次登顶点赞",
+      "ownHint": "不能给自己点赞",
+      "count": "{count, plural, =0 {暂无点赞} other {# 个赞}}",
+      "listTitle": "谁点了赞",
+      "listDescription": "为这次登顶点赞的登山者，按时间从新到旧排列。",
+      "empty": "还没有人为这次登顶点赞。",
+      "hiddenAccount": "Peaker 账户"
+    },
+    "blockedProfile": {
+      "title": "你已屏蔽此账户",
+      "description": "你看不到 {name} 的动态，{name} 也看不到你的。",
+      "unblock": "取消屏蔽",
+      "unblocked": "你已取消屏蔽 {name}。"
+    },
+    "suggestions": {
+      "heading": "推荐关注",
+      "peaks": "{count, plural, other {# 座共同登过的山峰}}",
+      "zone": "来自你所在的地区",
+      "peaksAndZone": "{count, plural, other {# 座共同登过的山峰 · 来自你所在的地区}}",
+      "dismiss": "不感兴趣",
+      "dismissLabel": "不感兴趣：{name}",
+      "exhausted": "暂时没有更多推荐。"
+    }
+  },
+  "feed": {
+    "title": "动态",
+    "loadMore": "加载更多",
+    "loadingMore": "加载中…",
+    "loaded": "{count, plural, =0 {没有新条目} other {# 条新条目}}",
+    "item": {
+      "title": "{name} 登顶了 {peak}",
+      "thumbnailAlt": "{name} 登顶 {peak} 的照片",
+      "comments": "{count, plural, =0 {评论} other {# 条评论}}"
+    },
+    "empty": {
+      "title": "你的动态还是空的",
+      "description": "关注其他登山者，就能在这里看到他们的登顶记录。",
+      "action": "查找登山者"
+    }
+  },
+  "moderation": {
+    "reasons": {
+      "Spam": "垃圾信息或不请自来的广告",
+      "Harassment": "骚扰或恐吓",
+      "HateSpeech": "煽动仇恨",
+      "Violence": "暴力或威胁",
+      "SexualContent": "色情内容",
+      "IllegalContent": "其他违法内容",
+      "IntellectualProperty": "侵犯知识产权",
+      "PersonalData": "未经许可公开个人信息",
+      "Other": "其他原因"
+    },
+    "report": {
+      "ascentTrigger": "举报此登顶记录",
+      "photoTrigger": "举报此照片",
+      "title": {
+        "Ascent": "举报此登顶记录",
+        "Photo": "举报此照片",
+        "Profile": "举报此个人资料",
+        "Comment": "举报此评论",
+        "Club": "举报此俱乐部"
+      },
+      "description": "我们会在 72 小时内审核。被举报者不会知道是谁举报了他。",
+      "reasonLabel": "原因",
+      "reasonRequired": "请选择一个原因。",
+      "detailsLabel": "详细说明（选填）",
+      "detailsHelp": "任何有助于我们判断的信息。{count} / {max} 个字符。",
+      "submit": "提交举报",
+      "submitting": "正在提交…",
+      "close": "关闭",
+      "done": "举报已提交，感谢你告诉我们。",
+      "alreadyFiled": "你之前已经举报过此内容，我们正在审核。",
+      "rateLimited": "你在短时间内提交了太多举报，请稍后再试。",
+      "commentTrigger": "举报",
+      "clubTrigger": "举报俱乐部"
+    },
+    "notice": {
+      "title": "举报违法内容",
+      "intro": "如果你认为 Peaker 上发布的某些内容违法，请通过此表单告诉我们。无需注册账号。",
+      "deadline": "我们会在 72 小时内评估每一份通知；一旦确认内容违法，会立即将其移除。我们会写信到你填写的邮箱，确认已收到通知并告知你处理结果。",
+      "dataUse": "你的姓名和邮箱仅用于处理此通知。我们会在处理完毕后保留六个月，且绝不会向发布该内容的人展示。详情请参阅<privacy>隐私政策</privacy>。",
+      "fields": {
+        "name": "姓名",
+        "email": "电子邮箱",
+        "contentUrl": "内容地址",
+        "contentUrlHelp": "复制该内容所在 Peaker 页面的完整地址。",
+        "explanation": "你认为它违法的理由",
+        "explanationHelp": "请尽可能详细地说明，最多 {max} 个字符。",
+        "goodFaith": "我声明本通知中的信息准确、完整，且出于善意提交。"
+      },
+      "errors": {
+        "required": "此项为必填项。",
+        "tooLong": "不能超过 {max} 个字符。",
+        "invalid": "请检查此项。",
+        "email": {
+          "invalid": "请输入有效的电子邮箱。"
+        },
+        "contentUrl": {
+          "invalid": "请输入以 https:// 开头的完整地址。"
+        },
+        "reason": {
+          "required": "请选择一个原因。"
+        },
+        "goodFaith": {
+          "required": "要提交通知，你需要勾选此声明。"
+        }
+      },
+      "submit": "提交通知",
+      "submitting": "正在提交…",
+      "rateLimited": "此网络连接提交的通知过多，请一小时后再试。",
+      "received": {
+        "title": "我们已收到你的通知",
+        "body": "我们已通过邮件向你发送了回执。我们会在 72 小时内进行评估并告知你处理结果。",
+        "reference": "参考编号："
+      }
+    },
+    "notifications": {
+      "title": "通知",
+      "emptyTitle": "你没有任何通知",
+      "loadMore": "加载更多",
+      "loadingMore": "正在加载…",
+      "loaded": "{count, plural, =0 {没有更多通知} other {又加载了 # 条通知}}"
+    },
+    "decision": {
+      "title": {
+        "Hide": {
+          "Ascent": "我们隐藏了你的一条登顶记录",
+          "Photo": "我们隐藏了你的一张照片",
+          "Profile": "我们隐藏了你的个人资料",
+          "Comment": "我们隐藏了你的一条评论",
+          "Club": "我们隐藏了你的一个俱乐部"
+        },
+        "Restore": {
+          "Ascent": "我们恢复了你的一条登顶记录",
+          "Photo": "我们恢复了你的一张照片",
+          "Profile": "我们恢复了你的个人资料",
+          "Comment": "我们恢复了你的一条评论",
+          "Club": "我们恢复了你的一个俱乐部"
+        }
+      },
+      "reason": "原因",
+      "statement": "说明",
+      "origin": "来源",
+      "origins": {
+        "OwnInitiative": "Peaker 自行审核",
+        "UserReport": "其他用户的举报",
+        "ExternalNotice": "第三方的通知"
+      },
+      "view": {
+        "Ascent": "查看登顶记录",
+        "Photo": "查看照片所属的登顶记录",
+        "Profile": "查看你的个人资料",
+        "Comment": "查看评论",
+        "Club": "查看我的俱乐部"
+      },
+      "respond": "如果你不同意，可以写信至 <email>{address}</email> 进行答复，这不影响你诉诸法院的权利。"
+    },
+    "hiddenBanner": {
+      "ascent": {
+        "title": "此登顶记录已被隐藏",
+        "description": "根据审核决定，我们隐藏了它。只有你能看到。"
+      },
+      "profile": {
+        "title": "你的个人资料已被隐藏",
+        "description": "根据审核决定，我们隐藏了它。其他人无法查看或搜索到它。"
+      },
+      "action": "查看理由",
+      "club": {
+        "title": "此俱乐部已被隐藏",
+        "description": "根据审核决定，我们隐藏了它。只有身为所有者的你能看到。"
+      }
+    },
+    "hiddenBadge": "已因审核隐藏"
+  },
+  "comments": {
+    "thread": {
+      "heading": "{count, plural, =0 {评论} other {# 条评论}}",
+      "empty": "还没有评论。",
+      "loadMore": "查看更多评论",
+      "loadingMore": "正在加载…",
+      "signIn": "登录后发表评论",
+      "added": "评论已发布。",
+      "saved": "评论已保存。",
+      "deleted": "评论已删除。"
+    },
+    "form": {
+      "label": "写下评论",
+      "submit": "发布",
+      "sending": "正在发送…",
+      "counter": "{count} / {max} 个字符",
+      "errors": {
+        "empty": "发布前请先写点内容。",
+        "tooLong": "评论不能超过 {max} 个字符。",
+        "rateLimited": "你在短时间内发表了太多评论，请等一分钟再试。"
+      }
+    },
+    "item": {
+      "edited": "已编辑",
+      "edit": "编辑",
+      "editLabel": "编辑你的评论",
+      "save": "保存",
+      "delete": "删除",
+      "deleteTitle": "删除这条评论？",
+      "deleteDescription": "此操作无法撤销。"
+    }
+  },
+  "clubs": {
+    "roles": {
+      "Owner": "所有者",
+      "Admin": "管理员",
+      "Member": "成员"
+    },
+    "card": {
+      "members": "{count, plural, other {# 名成员}}",
+      "private": "私密",
+      "policy": {
+        "Open": "开放",
+        "Request": "需申请"
+      }
+    },
+    "search": {
+      "title": "俱乐部",
+      "intro": "按名称查找登山俱乐部，或创建你自己的俱乐部。",
+      "label": "搜索俱乐部",
+      "placeholder": "俱乐部名称",
+      "create": "创建俱乐部",
+      "results": "{count, plural, =0 {没有结果} other {# 个俱乐部}}",
+      "topHeading": "成员最多的公开俱乐部",
+      "empty": "没有与“{query}”匹配的俱乐部",
+      "emptyTop": "还没有公开俱乐部",
+      "emptyHint": "换一种写法试试，或创建你自己的俱乐部。"
+    },
+    "join": {
+      "signIn": "登录后加入",
+      "join": "加入",
+      "request": "申请加入",
+      "accept": "接受邀请",
+      "withdraw": "撤回申请",
+      "leave": "退出",
+      "requested": "申请正在等待审核。",
+      "ownerHint": "要退出俱乐部，请先转让所有权。",
+      "refused": "你无法加入该俱乐部。",
+      "requestSent": "已向 {name} 发送申请。",
+      "done": {
+        "join": "你已加入 {name}。",
+        "accept": "你已加入 {name}。",
+        "withdraw": "你已撤回申请。",
+        "leave": "你已退出 {name}。"
+      }
+    },
+    "members": {
+      "unknown": "Peaker 账户",
+      "empty": "该俱乐部暂无可见成员。",
+      "loadMore": "查看更多成员"
+    },
+    "detail": {
+      "avatarAlt": "{name} 的图片",
+      "manage": "管理成员",
+      "edit": "编辑俱乐部",
+      "cardOnlyTitle": "私密俱乐部",
+      "cardOnlyDescription": "只有成员能看到简介和成员列表。",
+      "metaDescription": "{name}，Peaker 上的登山俱乐部。"
+    },
+    "form": {
+      "createTitle": "创建俱乐部",
+      "editTitle": "编辑俱乐部",
+      "name": "名称",
+      "nameHelp": "至少 3 个字符。",
+      "slug": "地址",
+      "slugHelp": "留空则根据名称生成：/clubs/{slug}。",
+      "slugEditHelp": "修改后旧链接将失效。当前：/clubs/{slug}。",
+      "description": "简介",
+      "descriptionHelp": "{count} / {max} 个字符。",
+      "visibility": "可见性",
+      "visibilityPublic": "公开：任何人都能看到简介和成员",
+      "visibilityPrivate": "私密：只有成员能看到",
+      "joinPolicy": "加入方式",
+      "joinOpen": "开放：任何人可立即加入",
+      "joinRequest": "需申请：由管理员审核每一位",
+      "privateRequiresRequest": "私密俱乐部只能通过申请或邀请加入。",
+      "saving": "正在保存…",
+      "submitCreate": "创建俱乐部",
+      "submitEdit": "保存更改",
+      "created": "俱乐部已创建。",
+      "saved": "更改已保存。"
+    },
+    "delete": {
+      "heading": "删除俱乐部",
+      "action": "删除俱乐部",
+      "confirmTitle": "删除 {name}？",
+      "confirmBody": "俱乐部及其成员关系将被永久删除。",
+      "typeName": "输入“{name}”以确认",
+      "deleted": "{name} 已删除。"
+    },
+    "avatar": {
+      "heading": "俱乐部图片",
+      "change": "更换图片",
+      "remove": "移除图片",
+      "help": "JPEG、PNG 或 WebP，最大 {size} MB。",
+      "alt": "{name} 的图片",
+      "empty": "暂无图片",
+      "tooLarge": "图片不能超过 {size} MB。",
+      "unsupported": "仅支持 JPEG、PNG 和 WebP 图片。",
+      "confirmRemoveTitle": "移除俱乐部图片？",
+      "confirmRemoveBody": "俱乐部将改为显示名称首字母。",
+      "confirmRemoveAction": "移除图片",
+      "removed": "图片已移除。",
+      "uploaded": "图片已更新。"
+    },
+    "manage": {
+      "title": "成员与申请",
+      "membersHeading": "成员",
+      "requestsHeading": "申请",
+      "inviteHeading": "邀请",
+      "inviteLabel": "按名称搜索登山者",
+      "noRequests": "没有待处理的申请。",
+      "action": {
+        "makeAdmin": "设为管理员",
+        "removeAdmin": "取消管理员",
+        "transfer": "转让所有权",
+        "expel": "移出",
+        "accept": "接受",
+        "reject": "拒绝",
+        "invite": "邀请",
+        "invited": "已邀请"
+      },
+      "label": {
+        "makeAdmin": "将 {name} 设为管理员",
+        "removeAdmin": "取消 {name} 的管理员身份",
+        "transfer": "将所有权转让给 {name}",
+        "expel": "将 {name} 移出俱乐部",
+        "accept": "接受 {name} 的申请",
+        "reject": "拒绝 {name} 的申请",
+        "invite": "邀请 {name}"
+      },
+      "done": {
+        "makeAdmin": "{name} 现在是管理员。",
+        "removeAdmin": "{name} 已不再是管理员。",
+        "transfer": "{name} 现在是所有者，你成为管理员。",
+        "expel": "{name} 已不再是成员。",
+        "invite": "已向 {name} 发送邀请。"
+      },
+      "confirm": {
+        "transfer": {
+          "title": "将所有权转让给 {name}？",
+          "body": "{name} 将成为所有者，你将保留管理员身份。只有新的所有者才能把所有权还给你。"
+        },
+        "expel": {
+          "title": "将 {name} 移出俱乐部？",
+          "body": "对方将不再是俱乐部成员，之后可以重新申请加入。"
+        }
+      }
+    },
+    "mine": {
+      "title": "我的俱乐部",
+      "create": "创建俱乐部",
+      "invitationsHeading": "邀请",
+      "accept": "接受",
+      "decline": "拒绝",
+      "acceptLabel": "接受 {name} 的邀请",
+      "declineLabel": "拒绝 {name} 的邀请",
+      "done": {
+        "accept": "你已加入 {name}。",
+        "decline": "你已拒绝 {name} 的邀请。"
+      },
+      "emptyTitle": "你还没有加入任何俱乐部",
+      "emptyDescription": "找一个加入，或创建你自己的俱乐部。",
+      "explore": "查找俱乐部",
+      "pendingHeading": "待处理的申请",
+      "pending": "待处理"
+    },
+    "tabs": {
+      "label": "俱乐部内容",
+      "peaks": "山峰",
+      "members": "成员",
+      "activity": "动态",
+      "challenges": "挑战",
+      "ranking": "排行榜"
+    },
+    "stats": {
+      "peaks": "{count, plural, other {# 座山峰}}",
+      "ascents": "{count, plural, other {# 次登顶}}"
+    },
+    "peaks": {
+      "caption": "俱乐部成员登过的山峰",
+      "peak": "山峰",
+      "altitude": "海拔",
+      "members": "成员",
+      "ascents": "登顶次数",
+      "onlyPublic": "仅统计现有成员的公开登顶记录。",
+      "empty": "成员还没有登记公开的登顶记录",
+      "who": "查看是谁",
+      "whoLabel": "查看谁登过 {peak}",
+      "dialogTitle": "谁登过 {peak}",
+      "unnamed": "{count, plural, other {另有 # 名成员无法向你显示。}}",
+      "moreClimbers": "查看更多",
+      "close": "关闭"
+    },
+    "activity": {
+      "empty": "没有你能看到的动态"
+    },
+    "ranking": {
+      "caption": "俱乐部成员按{metric}排行",
+      "metricLabel": "指标",
+      "periodLabel": "时段",
+      "metrics": {
+        "DistinctPeaks": "不同山峰",
+        "Ascents": "登顶次数",
+        "AltitudeMeters": "累计米数"
+      },
+      "periods": {
+        "Year": "今年",
+        "AllTime": "历来"
+      },
+      "position": "名次",
+      "climber": "登山者",
+      "onlyPublic": "只计算现有成员的公开登顶。",
+      "empty": "这一时段还没有人上榜",
+      "me": {
+        "ranked": "你排在第 {position} 名，成绩 {value}。",
+        "unranked": "你在这一时段还没有成绩。",
+        "hidden": "你没有出现在此排行榜中。你的成绩：{value}。"
+      },
+      "toggle": {
+        "label": "出现在排行榜中",
+        "help": "关闭后，你会退出排行榜；你的登顶仍计入俱乐部的山峰。",
+        "enabled": "你重新出现在排行榜中",
+        "disabled": "你不再出现在排行榜中"
+      },
+      "altitudeHint": "累加每次登顶的峰顶海拔。"
+    }
+  },
+  "notifications": {
+    "bell": "{count, plural, =0 {通知} other {通知，# 条未读}}",
+    "unread": "未读",
+    "markAll": "全部标为已读",
+    "markedAll": "所有通知均已读。",
+    "item": {
+      "FollowRequested": "{name} 想要关注你",
+      "NewFollower": "{name} 开始关注你",
+      "FollowAccepted": "{name} 接受了你的关注请求",
+      "KudoReceived": "{name} 为你登顶 {peak} 的记录点了赞",
+      "CommentReceived": "{name} 评论了你登顶 {peak} 的记录",
+      "ClubJoinRequested": "{name} 申请加入 {club}",
+      "ClubInvitation": "{name} 邀请你加入 {club}",
+      "CompanionTagged": "{name} 在登顶 {peak} 的记录中标记了你",
+      "ChallengeCompleted": "你获得了徽章：{title}"
+    }
+  },
+  "challenges": {
+    "title": {
+      "Ascents": "{target, plural, other {{month}登顶 # 次}}",
+      "DistinctPeaks": "{target, plural, other {{month}登顶 # 座不同的山峰}}",
+      "PeaksAboveAltitude": "{target, plural, other {{month}登顶 # 座海拔 {altitude} 米及以上的山峰}}",
+      "NewPeaks": "{target, plural, other {{month}登顶 # 座你从未登过的山峰}}"
+    },
+    "page": {
+      "heading": "挑战",
+      "note": "从你参加当天起，你本月的公开登顶记录都会计入。",
+      "current": "本月",
+      "upcoming": "下个月",
+      "emptyCurrent": "本月没有挑战。",
+      "emptyUpcoming": "下个月暂时还没有挑战。",
+      "unavailable": "暂时无法加载挑战。"
+    },
+    "card": {
+      "dates": "{start}至{end}",
+      "participants": "{count, plural, =0 {还没有人参加} other {# 人参加}}",
+      "progress": "{progress} / {target}",
+      "progressLabel": "进度",
+      "earned": "于 {date} 获得徽章",
+      "join": "参加",
+      "leave": "退出挑战",
+      "leaveTitle": "要退出挑战吗？",
+      "leaveBody": "你将不再出现在挑战中，进度也会丢失。如果你已经获得徽章，徽章会保留。",
+      "joined": "你已参加该挑战。",
+      "left": "你已退出该挑战。",
+      "notAvailable": "该挑战已不可用。"
+    },
+    "admin": {
+      "heading": "挑战管理",
+      "form": {
+        "legend": "发布挑战",
+        "month": "月份",
+        "monthHelp": "仅限当月或之后的月份。",
+        "kind": "挑战类型",
+        "kinds": {
+          "Ascents": "登顶次数",
+          "DistinctPeaks": "不同的山峰",
+          "PeaksAboveAltitude": "海拔以上的山峰",
+          "NewPeaks": "每位登山者的新山峰"
+        },
+        "target": "目标（1–100）",
+        "altitude": "最低海拔（米，500–8849）",
+        "preview": "将以此标题发布：“{title}”",
+        "submit": "发布挑战",
+        "published": "挑战已发布。",
+        "failed": "无法保存挑战，请重试。"
+      },
+      "list": {
+        "heading": "已发布的挑战",
+        "empty": "还没有挑战。",
+        "unavailable": "暂时无法加载挑战。",
+        "counts": "{participants, plural, other {# 人参加}} · {badges, plural, other {# 枚徽章}}",
+        "status": {
+          "Published": "已发布",
+          "Withdrawn": "已撤回"
+        },
+        "edit": "修改目标",
+        "editTitle": "修改目标",
+        "editSubmit": "保存",
+        "amended": "目标已更新。",
+        "withdraw": "撤回",
+        "withdrawTitle": "要撤回这个挑战吗？",
+        "withdrawBody": "它将从列表和俱乐部中消失，不再颁发徽章。已获得的徽章会保留。",
+        "withdrawn": "挑战已撤回。"
+      }
+    },
+    "club": {
+      "counts": "{members, plural, =0 {没有成员参加} other {# 名成员参加}} · {completed, plural, =0 {还没有人完成} other {# 人已完成}}",
+      "showMembers": "查看成员",
+      "hideMembers": "隐藏成员",
+      "membersEmpty": "你能看到的成员中没有人参加。",
+      "empty": "本月没有挑战。",
+      "unavailable": "暂时无法加载俱乐部的挑战。"
+    },
+    "badges": {
+      "heading": "徽章",
+      "empty": "还没有徽章。",
+      "earnedOn": "于 {date} 获得"
     }
   }
 }

@@ -243,6 +243,147 @@ describe("rotacion de la sesion caducada", () => {
   });
 });
 
+const rewriteTarget = (response: NextResponse): string | undefined => {
+  const target = response.headers.get("x-middleware-rewrite");
+
+  return target ? new URL(target).pathname : undefined;
+};
+
+describe("vista con sesion del perfil publico", () => {
+  it("proxy_climberProfileWithoutSession_servesTheCachedPage", async () => {
+    const response = await proxy(request("/es/climbers/ana"));
+
+    expect(rewriteTarget(response)).toBeUndefined();
+    expect(rotateTokens).not.toHaveBeenCalled();
+  });
+
+  it("proxy_climberProfileWithUsableToken_rewritesToTheViewerVariant", async () => {
+    const response = await proxy(
+      request("/es/climbers/ana", { cookies: { peaker_at: usableToken() } }),
+    );
+
+    expect(rewriteTarget(response)).toBe("/es/viewer/climbers/ana");
+    expect(response.headers.get("location")).toBeNull();
+  });
+
+  it("proxy_climberProfileWithExpiredToken_rotatesAndRewrites", async () => {
+    const response = await proxy(request("/es/climbers/ana", expiredSession()));
+
+    expect(rotateTokens).toHaveBeenCalledWith("current-rt");
+    expect(rewriteTarget(response)).toBe("/es/viewer/climbers/ana");
+    expect(setCookies(response)).toContain(rotatedTokens.accessToken);
+  });
+
+  it("proxy_climberProfileWithRejectedRefresh_servesTheAnonymousPageAndClearsCookies", async () => {
+    rotateTokens.mockResolvedValue({ status: "rejected" });
+
+    const response = await proxy(request("/es/climbers/ana", expiredSession()));
+
+    expect(rewriteTarget(response)).toBeUndefined();
+    expect(response.headers.get("location")).toBeNull();
+    expect(setCookies(response)).toContain("Max-Age=0");
+  });
+
+  it("proxy_climberProfileWithUnreachableGateway_keepsTheSessionCookies", async () => {
+    rotateTokens.mockResolvedValue({ status: "unreachable" });
+
+    const response = await proxy(request("/es/climbers/ana", expiredSession()));
+
+    expect(rewriteTarget(response)).toBeUndefined();
+    expect(setCookies(response)).not.toContain("Max-Age=0");
+  });
+
+  it("proxy_followListWithExpiredToken_rotatesWithoutRewriting", async () => {
+    const response = await proxy(
+      request("/es/climbers/ana/followers", expiredSession()),
+    );
+
+    expect(rotateTokens).toHaveBeenCalledWith("current-rt");
+    expect(rewriteTarget(response)).toBeUndefined();
+    expect(intlHandled).toHaveBeenCalledWith(
+      expect.stringContaining(rotatedTokens.accessToken),
+    );
+  });
+
+  it("proxy_climberSearch_isNotSessionAware", async () => {
+    const response = await proxy(request("/es/climbers", expiredSession()));
+
+    expect(rotateTokens).not.toHaveBeenCalled();
+    expect(rewriteTarget(response)).toBeUndefined();
+  });
+});
+
+describe("vista con sesion de la ascension publica", () => {
+  it("proxy_publicAscentWithoutSession_servesTheCachedPage", async () => {
+    const response = await proxy(request("/es/ascents/a1"));
+
+    expect(rewriteTarget(response)).toBeUndefined();
+    expect(rotateTokens).not.toHaveBeenCalled();
+  });
+
+  it("proxy_publicAscentWithUsableToken_rewritesToTheViewerVariant", async () => {
+    const response = await proxy(
+      request("/es/ascents/a1", { cookies: { peaker_at: usableToken() } }),
+    );
+
+    expect(rewriteTarget(response)).toBe("/es/viewer/ascents/a1");
+  });
+
+  it("proxy_publicAscentWithExpiredToken_rotatesAndRewrites", async () => {
+    const response = await proxy(request("/es/ascents/a1", expiredSession()));
+
+    expect(rotateTokens).toHaveBeenCalledWith("current-rt");
+    expect(rewriteTarget(response)).toBe("/es/viewer/ascents/a1");
+  });
+
+  it("proxy_ownAscentInTheDashboard_isNotRewritten", async () => {
+    const response = await proxy(
+      request("/es/dashboard/ascents/a1", { cookies: { peaker_at: usableToken() } }),
+    );
+
+    expect(rewriteTarget(response)).toBeUndefined();
+  });
+});
+
+describe("home con sesion", () => {
+  it("proxy_homeWithoutSession_servesTheLanding", async () => {
+    const response = await proxy(request("/es"));
+
+    expect(rewriteTarget(response)).toBeUndefined();
+    expect(rotateTokens).not.toHaveBeenCalled();
+  });
+
+  it.each(["/es", "/es/"])("proxy_homeWithUsableToken_%s_rewritesToTheFeed", async (path) => {
+    const response = await proxy(request(path, { cookies: { peaker_at: usableToken() } }));
+
+    expect(rewriteTarget(response)).toMatch(/^\/es\/dashboard\/feed\/?$/);
+    expect(response.headers.get("location")).toBeNull();
+  });
+
+  it("proxy_homeWithExpiredToken_rotatesAndRewrites", async () => {
+    const response = await proxy(request("/en", expiredSession()));
+
+    expect(rotateTokens).toHaveBeenCalledWith("current-rt");
+    expect(rewriteTarget(response)).toBe("/en/dashboard/feed");
+  });
+
+  it("proxy_homeWithRejectedRefresh_servesTheLandingAndClearsCookies", async () => {
+    rotateTokens.mockResolvedValue({ status: "rejected" });
+
+    const response = await proxy(request("/en", expiredSession()));
+
+    expect(rewriteTarget(response)).toBeUndefined();
+    expect(response.headers.get("location")).toBeNull();
+    expect(setCookies(response)).toContain("Max-Age=0");
+  });
+
+  it("proxy_otherPublicPages_areNotRewritten", async () => {
+    const response = await proxy(request("/es/peaks", { cookies: { peaker_at: usableToken() } }));
+
+    expect(rewriteTarget(response)).toBeUndefined();
+  });
+});
+
 describe("matcher", () => {
   it("config_matcher_excludesApiRoutesAndStaticAssets", () => {
     expect(config.matcher).toEqual(["/((?!api|_next|_vercel|.*\\..*).*)"]);

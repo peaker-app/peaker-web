@@ -7,7 +7,7 @@ const signIn = async (page: Page) => {
   await page.getByLabel("Email or username", { exact: true }).fill(fixtures.validUsername);
   await page.getByLabel("Password", { exact: true }).fill(fixtures.validPassword);
   await page.getByRole("button", { name: "Sign in" }).click();
-  await expect(page).toHaveURL(/\/en\/dashboard$/);
+  await expect(page).toHaveURL(/\/en$/);
 };
 
 test.beforeEach(async ({ page }) => {
@@ -17,6 +17,10 @@ test.beforeEach(async ({ page }) => {
 test.beforeEach(async ({ context }) => acceptCookies(context));
 
 test.describe("SC-11 · panel", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto("/en/dashboard");
+  });
+
   test("el panel compone saludo, cifras y ultimas ascensiones", async ({
     page,
   }) => {
@@ -27,8 +31,9 @@ test.describe("SC-11 · panel", () => {
     await expect(page.getByText("Latest ascents")).toBeVisible();
   });
 
-  test("las cifras advierten de la consistencia eventual", async ({ page }) => {
-    await expect(page.getByText("Updated in a few seconds.")).toBeVisible();
+  test("las cifras no llevan nota de consistencia", async ({ page }) => {
+    await expect(page.getByText("Total ascents")).toBeVisible();
+    await expect(page.getByText(/few seconds/)).toHaveCount(0);
   });
 
   test("el panel no se indexa", async ({ page }) => {
@@ -52,6 +57,14 @@ test.describe("SC-12 · listado", () => {
       page.getByRole("main").getByText("Public", { exact: true }).first(),
     ).toBeVisible();
     await expect(page.getByRole("searchbox")).toHaveCount(0);
+  });
+
+  test("el listado marca las ascensiones solo para seguidores", async ({ page }) => {
+    await page.goto("/en/dashboard/ascents");
+
+    await expect(
+      page.getByRole("main").getByText("Followers only", { exact: true }).first(),
+    ).toBeVisible();
   });
 
   test("la vista de tabla declara su orden fijo por fecha", async ({
@@ -94,7 +107,7 @@ test.describe("SC-13 · registrar cumbre", () => {
 
   test("registrar una cumbre lleva a su detalle", async ({ page }) => {
     await page.goto(`/en/dashboard/ascents/new?peakId=${fixtures.peakId}`);
-    await page.getByLabel("Companions").fill("Ana, Luis");
+    await page.getByLabel("Other companions (no account)").fill("Ana, Luis");
     await page.getByRole("button", { name: "Save ascent" }).click();
 
     await expect(page).toHaveURL(
@@ -105,7 +118,12 @@ test.describe("SC-13 · registrar cumbre", () => {
   test("la fecha no admite valores futuros", async ({ page }) => {
     await page.goto(`/en/dashboard/ascents/new?peakId=${fixtures.peakId}`);
 
-    const today = new Date().toISOString().slice(0, 10);
+    const now = new Date();
+    const today = [
+      now.getFullYear(),
+      String(now.getMonth() + 1).padStart(2, "0"),
+      String(now.getDate()).padStart(2, "0"),
+    ].join("-");
     await expect(page.getByLabel("Ascent date")).toHaveAttribute("max", today);
     await expect(page.getByLabel("Ascent date")).toHaveAttribute(
       "min",
@@ -113,10 +131,33 @@ test.describe("SC-13 · registrar cumbre", () => {
     );
   });
 
+  test("el formulario en arabe no desborda en horizontal", async ({ page }) => {
+    await page.goto("/ar/dashboard/ascents/new");
+    await expect(page.getByRole("radio").first()).toBeVisible();
+
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+
+    expect(overflow).toBe(0);
+  });
+
   test("la visibilidad por defecto es publica", async ({ page }) => {
     await page.goto(`/en/dashboard/ascents/new?peakId=${fixtures.peakId}`);
 
     await expect(page.getByRole("radio", { name: /Public/ })).toBeChecked();
+  });
+
+  test("se puede registrar solo para seguidores", async ({ page }) => {
+    await page.goto(`/en/dashboard/ascents/new?peakId=${fixtures.peakId}`);
+    await page.getByRole("radio", { name: /Followers only/ }).check();
+
+    const submitted = page.waitForRequest(
+      (request) => request.method() === "POST" && request.url().endsWith("/api/bff/ascents"),
+    );
+    await page.getByRole("button", { name: "Save ascent" }).click();
+
+    expect((await submitted).postDataJSON()).toMatchObject({ visibility: "FollowersOnly" });
   });
 });
 

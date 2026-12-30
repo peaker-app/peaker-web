@@ -7,8 +7,10 @@ const coordinateFractionDigits = 5;
 const latinDigitsLocale = (locale: Locale): string =>
   locale === "ar" ? "ar-u-nu-latn" : locale;
 
-export const formatAltitude = (locale: Locale, meters: number): string =>
-  new Intl.NumberFormat(latinDigitsLocale(locale)).format(meters);
+export const formatNumber = (locale: Locale, value: number): string =>
+  new Intl.NumberFormat(latinDigitsLocale(locale)).format(value);
+
+export const formatAltitude = (locale: Locale, meters: number): string => formatNumber(locale, meters);
 
 export const isEstimatedAltitude = (source?: AltitudeSource): boolean =>
   source === "Terrain";

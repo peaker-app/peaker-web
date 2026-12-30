@@ -4,9 +4,12 @@ import { LayoutGridIcon, TableIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { AscentCard } from "@/components/features/ascents/AscentCard";
 import { AscentTable } from "@/components/features/ascents/AscentTable";
+import { CompanionsSummary } from "@/components/features/companions/CompanionsSummary";
 import { Pagination } from "@/components/feedback/Pagination";
 import { Button } from "@/components/ui/Button";
+import { useProfileCards } from "@/hooks/useProfileCards";
 import { useRouter } from "@/i18n/navigation";
+import { companionIdsOnPage, shownCompanions } from "@/lib/ascents/companions";
 import { cn } from "@/lib/cn";
 import { usePreferences } from "@/stores/preferences";
 import type { AscentSummaryResponse, PagedResponse } from "@/types/api";
@@ -22,6 +25,7 @@ export const MyAscentsList = ({
   const router = useRouter();
   const view = usePreferences((state) => state.ascentListView);
   const setView = usePreferences((state) => state.setAscentListView);
+  const companionCards = useProfileCards(companionIdsOnPage(ascents.items)).data;
 
   return (
     <div className="flex flex-col gap-4">
@@ -65,13 +69,14 @@ export const MyAscentsList = ({
             href={`/dashboard/ascents/${ascent.id}`}
             showVisibility
             peakImageUrl={peakImages[ascent.peakId]}
+            meta={<CompanionsSummary cards={shownCompanions(ascent.companionIds, companionCards)} />}
           />
         ))}
       </ul>
 
       {view === "table" ? (
         <div className="hidden md:block">
-          <AscentTable ascents={ascents.items} />
+          <AscentTable ascents={ascents.items} companionCards={companionCards} />
         </div>
       ) : null}
 

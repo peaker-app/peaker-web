@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/Button";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { useSignOut } from "@/hooks/useSignOut";
 import { Link } from "@/i18n/navigation";
+import { NotificationBell } from "./NotificationBell";
 import type { SessionStateResponse } from "@/app/api/auth/session/route";
 
 const sessionQueryKey = ["session"];
@@ -65,6 +66,7 @@ export const HeaderAuthActions = () => {
   if (data?.authenticated) {
     return (
       <>
+        <NotificationBell />
         <Button asChild variant="outline" size="sm">
           <Link href="/dashboard">
             <ActivityIcon aria-hidden />

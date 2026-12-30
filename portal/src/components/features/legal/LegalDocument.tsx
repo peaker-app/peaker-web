@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import type { ReactNode } from "react";
 import { lastUpdated, legalEntity } from "@/lib/legal/entity";
 import { mapProviderName } from "@/lib/map";
 
@@ -17,7 +18,7 @@ const fillPlaceholders = (paragraph: string): string =>
     .replaceAll("{email}", legalEntity.email)
     .replaceAll("{mapProvider}", mapProviderName());
 
-export const LegalDocument = async ({ id }: { id: LegalDocumentId }) => {
+export const LegalDocument = async ({ id, children }: { id: LegalDocumentId; children?: ReactNode }) => {
   const t = await getTranslations(`legal.${id}`);
   const common = await getTranslations("legal.common");
   const sections = t.raw("sections") as LegalSection[];
@@ -48,6 +49,8 @@ export const LegalDocument = async ({ id }: { id: LegalDocumentId }) => {
           ))}
         </section>
       ))}
+
+      {children}
 
       <p className="max-w-prose border-t border-border pt-4 text-sm leading-relaxed text-muted-foreground text-start">
         {common("authoritative")}

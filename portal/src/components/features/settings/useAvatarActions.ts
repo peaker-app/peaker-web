@@ -10,8 +10,18 @@ import { endpoints } from "@/lib/api/endpoints";
 import { maxAvatarMegabytes, rejectAvatar } from "@/lib/profile/avatar";
 import type { AvatarResponse } from "@/types/api";
 
-export const useAvatarActions = () => {
-  const t = useTranslations("settings.profile.avatar");
+export interface AvatarTarget {
+  endpoint: string;
+  namespace: string;
+}
+
+export const profileAvatarTarget: AvatarTarget = {
+  endpoint: endpoints.profiles.myAvatar,
+  namespace: "settings.profile.avatar",
+};
+
+export const useAvatarActions = (target: AvatarTarget = profileAvatarTarget) => {
+  const t = useTranslations(target.namespace);
   const toMessage = useProblemMessage();
   const router = useRouter();
 
@@ -44,13 +54,13 @@ export const useAvatarActions = () => {
     await run(async () => {
       const body = new FormData();
       body.append("file", file);
-      await apiUpload<AvatarResponse>(endpoints.profiles.myAvatar, body);
+      await apiUpload<AvatarResponse>(target.endpoint, body);
     }, "uploaded");
   };
 
   const remove = () =>
     run(
-      () => apiFetch(endpoints.profiles.myAvatar, { method: "DELETE" }),
+      () => apiFetch(target.endpoint, { method: "DELETE" }),
       "removed",
     );
 

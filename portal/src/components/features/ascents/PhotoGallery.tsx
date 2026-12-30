@@ -11,18 +11,21 @@ import {
   DialogContent,
   DialogTitle,
 } from "@/components/ui/Dialog";
+import { ReportButton } from "@/components/features/moderation/ReportButton";
 import type { AscentPhotoResponse } from "@/types/api";
 
 export interface PhotoGalleryProps {
   photos: readonly AscentPhotoResponse[];
   peakName: string;
+  reportableAscentId?: string;
 }
 
 const thumbnailWidth = 320;
 const thumbnailHeight = 240;
 
-export const PhotoGallery = ({ photos, peakName }: PhotoGalleryProps) => {
+export const PhotoGallery = ({ photos, peakName, reportableAscentId }: PhotoGalleryProps) => {
   const t = useTranslations("ascents.gallery");
+  const report = useTranslations("moderation.report");
   const [openIndex, setOpenIndex] = useState<number | undefined>(undefined);
 
   const total = photos.length;
@@ -126,6 +129,14 @@ export const PhotoGallery = ({ photos, peakName }: PhotoGalleryProps) => {
               <ChevronRightIcon aria-hidden className="rtl:-scale-x-100" />
             </Button>
           </div>
+          {active && reportableAscentId ? (
+            <div className="mt-3 flex justify-center">
+              <ReportButton
+                target={{ type: "Photo", id: active.id, ascentId: reportableAscentId }}
+                label={report("photoTrigger")}
+              />
+            </div>
+          ) : null}
           <DialogClose asChild>
             <Button variant="ghost" className="mt-3 w-full">
               {t("close")}

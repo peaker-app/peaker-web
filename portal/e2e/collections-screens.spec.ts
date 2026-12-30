@@ -7,7 +7,7 @@ const signIn = async (page: Page) => {
   await page.getByLabel("Email or username", { exact: true }).fill(fixtures.validUsername);
   await page.getByLabel("Password", { exact: true }).fill(fixtures.validPassword);
   await page.getByRole("button", { name: "Sign in" }).click();
-  await expect(page).toHaveURL(/\/en\/dashboard$/);
+  await expect(page).toHaveURL(/\/en$/);
 };
 
 const customPath = `/en/dashboard/collections/${fixtures.customCollectionId}`;
@@ -169,6 +169,20 @@ test.describe("SC-19 · detalle de coleccion", () => {
 
     await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
     await expect(page.getByRole("cell", { name: /3[.,]404/ })).toBeVisible();
+  });
+});
+
+test.describe("SC-04 · gente que sigues en la ficha", () => {
+  test("con sesion, resume quien la ha subido y el dialogo lo lista", async ({ page }) => {
+    await page.goto(`/en/peaks/${fixtures.peakId}`);
+
+    const block = page.getByRole("region", { name: "People you follow" });
+    await expect(block.getByText("1 person you follow has climbed this peak")).toBeVisible();
+    await block.getByRole("button", { name: "See who" }).click();
+
+    const dialog = page.getByRole("dialog", { name: /People you follow who have climbed/ });
+    await expect(dialog.getByText(fixtures.followerName)).toBeVisible();
+    await expect(dialog.getByText(/3 ascents · latest Jul 20, 2026/)).toBeVisible();
   });
 });
 

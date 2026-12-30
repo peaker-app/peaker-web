@@ -3,6 +3,7 @@ export interface AccessTokenClaims {
   email: string;
   emailVerified: boolean | undefined;
   expiresAtMs: number | undefined;
+  roles: string[];
 }
 
 interface RawClaims {
@@ -10,7 +11,16 @@ interface RawClaims {
   email?: string;
   email_verified?: unknown;
   exp?: number;
+  roles?: unknown;
 }
+
+const rolesOf = (raw: unknown): string[] => {
+  if (typeof raw === "string") {
+    return [raw];
+  }
+
+  return Array.isArray(raw) ? raw.filter((role): role is string => typeof role === "string") : [];
+};
 
 const parsePayload = (token: string): RawClaims | undefined => {
   const payload = token.split(".")[1];
@@ -45,6 +55,7 @@ export const decodeAccessToken = (
         ? claims.email_verified
         : undefined,
     expiresAtMs: claims.exp === undefined ? undefined : claims.exp * 1000,
+    roles: rolesOf(claims.roles),
   };
 };
 
