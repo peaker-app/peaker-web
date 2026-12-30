@@ -76,7 +76,7 @@ export const PublicAscentView = async ({
   const readableDate = date ? format.dateTime(date, { dateStyle: "long" }) : ascent.ascentDate;
 
   return (
-    <div className="mx-auto flex w-full max-w-4xl flex-col gap-6 px-4 py-8">
+    <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 py-8">
       <Breadcrumb steps={[{ label: t("breadcrumb") }, { label: ascent.peakName }]} />
 
       <header className="flex flex-col gap-1">

@@ -84,7 +84,7 @@ export const ClubView = ({ club, viewerId }: ClubViewProps) => {
   const t = useTranslations("clubs.detail");
 
   return (
-    <div className="mx-auto flex w-full max-w-4xl flex-col gap-6 px-4 py-8">
+    <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 py-8">
       <ClubHeader club={club} viewerId={viewerId} />
       {club.isHidden ? <HiddenContentBanner kind="club" /> : null}
       {club.isCardOnly ? (

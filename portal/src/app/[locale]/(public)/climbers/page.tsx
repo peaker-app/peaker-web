@@ -37,7 +37,7 @@ export default async function ClimbersPage({
   const t = await getTranslations("social.search");
 
   return (
-    <div className="mx-auto flex w-full max-w-4xl flex-col gap-6 px-4 py-8">
+    <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 py-8">
       <h1 className="text-3xl leading-relaxed font-semibold text-start">
         {t("title")}
       </h1>

@@ -23,6 +23,32 @@ test.describe("SC-01 · landing", () => {
   });
 });
 
+test.describe("ancho de las páginas públicas", () => {
+  const wideRoutes = [
+    "/en/peaks",
+    "/en/climbers",
+    `/en/climbers/${fixtures.climberSlug}`,
+    `/en/climbers/${fixtures.climberSlug}/followers`,
+    "/en/clubs",
+    `/en/clubs/${fixtures.clubSlug}`,
+    `/en/ascents/${fixtures.ascentId}`,
+  ];
+
+  for (const route of wideRoutes) {
+    test(`${route} ocupa el mismo ancho que la cabecera`, async ({ page }) => {
+      await page.setViewportSize({ width: 1920, height: 1080 });
+      await page.goto(route);
+
+      const header = await page.locator("header .max-w-7xl").first().boundingBox();
+      const content = await page.locator("main .mx-auto").first().boundingBox();
+
+      expect(header?.width).toBe(1280);
+      expect(content?.width).toBe(header?.width);
+      expect(content?.x).toBe(header?.x);
+    });
+  }
+});
+
 test.describe("SC-02 · buscador y catálogo", () => {
   test("buscar lleva a la ficha del pico", async ({ page }) => {
     await page.goto("/en/peaks");
