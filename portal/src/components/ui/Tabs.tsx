@@ -1,10 +1,16 @@
 "use client";
 
 import * as TabsPrimitive from "@radix-ui/react-tabs";
+import { useLocale } from "next-intl";
 import type { ComponentProps } from "react";
+import { getDirection, type Locale } from "@/i18n/config";
 import { cn } from "@/lib/cn";
 
-export const Tabs = TabsPrimitive.Root;
+export const Tabs = (props: ComponentProps<typeof TabsPrimitive.Root>) => {
+  const locale = useLocale() as Locale;
+
+  return <TabsPrimitive.Root dir={getDirection(locale)} {...props} />;
+};
 
 export const TabsList = ({ className, ...props }: ComponentProps<typeof TabsPrimitive.List>) => (
   <TabsPrimitive.List
