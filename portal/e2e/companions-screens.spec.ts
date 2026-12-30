@@ -40,7 +40,7 @@ test.describe("SC-13 · etiquetar compañeros", () => {
 
     await expect(page.getByLabel("Companions on Peaker")).toBeDisabled();
     await expect(
-      page.getByText("Private ascents can't have tags. Change the visibility to tag your companions."),
+      page.getByText("Private ascents can't have tags."),
     ).toBeVisible();
   });
 });

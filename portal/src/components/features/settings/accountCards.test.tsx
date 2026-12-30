@@ -135,10 +135,11 @@ describe("AccountCards", () => {
     ).toBeInTheDocument();
   });
 
-  it("accountCards_units_onlyOfferMetres", () => {
+  it("accountCards_preferences_onlyOfferTheLanguage", () => {
     render(<AccountCards displayName="Rubén" />, { wrapper: Wrapper });
 
-    expect(screen.getByText("Units: Metres")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Language" })).toBeInTheDocument();
+    expect(screen.queryByText(/Units/)).not.toBeInTheDocument();
   });
 
   it("accountCards_signOut_clearsTheSessionThroughTheRouteHandler", async () => {

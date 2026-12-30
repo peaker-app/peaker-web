@@ -237,7 +237,7 @@ describe("JoinClubButton", () => {
     render(<JoinClubButton club={detail({ myRole: "Owner", myStatus: "Active" })} signedIn />, { wrapper: Wrapper });
 
     expect(screen.queryByRole("button")).toBeNull();
-    expect(screen.getByText(/first transfer ownership/)).toBeInTheDocument();
+    expect(screen.getByText(/transfer ownership first/)).toBeInTheDocument();
   });
 });
 

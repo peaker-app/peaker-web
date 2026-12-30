@@ -20,7 +20,7 @@ export const ClubActivity = ({ clubId, slug, viewerId }: ClubActivityProps) => {
     <CursorFeed
       queryKey={clubActivityKey(clubId)}
       pathFor={(cursor) => clubActivityPath(clubId, cursor)}
-      empty={<EmptyState title={t("empty")} description={t("emptyHint")} />}
+      empty={<EmptyState title={t("empty")} />}
       kudoModeFor={(entry: FeedEntry) => kudoModeFor(entry.item.userId, viewerId)}
       signInNext={`/clubs/${slug}`}
     />

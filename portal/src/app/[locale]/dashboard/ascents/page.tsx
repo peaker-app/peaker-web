@@ -86,7 +86,6 @@ export default async function MyAscentsPage({
       ) : ascents.items.length === 0 ? (
         <EmptyState
           title={t("empty.title")}
-          description={t("empty.body")}
           action={
             <Button asChild>
               <Link href="/dashboard/ascents/new">{t("empty.action")}</Link>

@@ -78,9 +78,11 @@ export const ConfirmEmailView = ({ token }: { token?: string }) => {
             <h1 className="text-2xl leading-relaxed font-semibold">
               {t(state === "success" ? "successTitle" : "alreadyTitle")}
             </h1>
-            <p className="max-w-prose leading-relaxed text-muted-foreground">
-              {t(state === "success" ? "successBody" : "alreadyBody")}
-            </p>
+            {state === "success" ? (
+              <p className="max-w-prose leading-relaxed text-muted-foreground">
+                {t("successBody")}
+              </p>
+            ) : null}
           </>
         ) : null}
 

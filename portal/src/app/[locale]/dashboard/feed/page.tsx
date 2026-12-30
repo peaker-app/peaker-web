@@ -35,10 +35,7 @@ export default async function FeedRoute({ params }: FeedRouteProps) {
 
   return (
     <div className="flex flex-col gap-6">
-      <header className="flex flex-col gap-2">
-        <h1 className="text-3xl leading-relaxed font-semibold text-start">{t("title")}</h1>
-        <p className="max-w-prose text-sm leading-relaxed text-muted-foreground text-start">{t("intro")}</p>
-      </header>
+      <h1 className="text-3xl leading-relaxed font-semibold text-start">{t("title")}</h1>
       <FeedPage initialPage={initialPage} />
     </div>
   );

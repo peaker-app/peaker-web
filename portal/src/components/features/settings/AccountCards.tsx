@@ -3,7 +3,6 @@
 import { CircleCheckIcon, TriangleAlertIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { LocaleSwitcher } from "@/components/layout/LocaleSwitcher";
-import { Alert, AlertDescription } from "@/components/ui/Alert";
 import { Button } from "@/components/ui/Button";
 import { useSessionState } from "@/components/layout/HeaderAuthActions";
 import { useSignOut } from "@/hooks/useSignOut";
@@ -78,11 +77,6 @@ export const AccountCards = ({ displayName }: { displayName: string }) => {
 
       <Card heading={t("preferences.heading")}>
         <LocaleSwitcher />
-        <p className="text-sm leading-relaxed text-start">
-          {t("preferences.units")}
-          {": "}
-          {t("preferences.metric")}
-        </p>
       </Card>
 
       <Card heading={t("privacy.heading")}>
@@ -103,9 +97,6 @@ export const AccountCards = ({ displayName }: { displayName: string }) => {
           <TriangleAlertIcon aria-hidden className="size-5 text-destructive" />
           {t("danger.heading")}
         </h2>
-        <Alert variant="destructive">
-          <AlertDescription>{t("danger.body")}</AlertDescription>
-        </Alert>
         <div className="self-start">
           <DeleteAccountDialog confirmationName={displayName} />
         </div>

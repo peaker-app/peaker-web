@@ -119,6 +119,17 @@ describe("ClubRanking", () => {
     );
   });
 
+  it("explains the accumulated metres only for that metric", async () => {
+    serve(() => ranking([{ position: 1, userId: "u1", value: 3404 }]));
+    renderRanking();
+    await screen.findByRole("table");
+    expect(screen.queryByText(/summit altitude/)).not.toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole("radio", { name: "Accumulated metres" }));
+
+    expect(await screen.findByText(/summit altitude/)).toBeInTheDocument();
+  });
+
   it("formats metres with Latin digits in Arabic", async () => {
     serve(() => ranking([{ position: 1, userId: "u1", value: 12345 }], null, { metric: "AltitudeMeters" }));
 

@@ -164,7 +164,7 @@ export const RegisterForm = () => {
       <FormField
         id="username"
         label={fields("username")}
-        help={`${fields("usernameHelp")} ${fields("usernameCase")}`}
+        help={fields("usernameHelp")}
         error={fieldError(form.formState.errors.username?.message)}
       >
         {({ describedBy, invalid }) => (

@@ -32,10 +32,7 @@ export default async function AdminChallengesRoute({ params }: AdminChallengesRo
 
   return (
     <div className="flex flex-col gap-8">
-      <header className="flex flex-col gap-2">
-        <h1 className="text-3xl leading-relaxed font-semibold text-start">{t("heading")}</h1>
-        <p className="max-w-prose leading-relaxed text-muted-foreground text-start">{t("intro")}</p>
-      </header>
+      <h1 className="text-3xl leading-relaxed font-semibold text-start">{t("heading")}</h1>
       <section className="flex flex-col gap-4">
         <h2 className="text-lg leading-relaxed font-semibold text-start">{t("form.legend")}</h2>
         <ChallengeForm initialMonth={monthValue(now)} />

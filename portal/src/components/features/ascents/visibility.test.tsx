@@ -14,7 +14,7 @@ describe("VisibilityRadioGroup", () => {
       "FollowersOnly",
       "Private",
     ]);
-    expect(screen.getByText("Only your accepted followers, even if your profile is public.")).toBeInTheDocument();
+    expect(screen.getByText("Only your accepted followers.")).toBeInTheDocument();
   });
 
   it("visibilityRadioGroup_choosingFollowersOnly_reportsIt", async () => {

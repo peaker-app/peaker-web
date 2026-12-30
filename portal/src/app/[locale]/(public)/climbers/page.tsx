@@ -38,14 +38,9 @@ export default async function ClimbersPage({
 
   return (
     <div className="mx-auto flex w-full max-w-4xl flex-col gap-6 px-4 py-8">
-      <div className="flex flex-col gap-2">
-        <h1 className="text-3xl leading-relaxed font-semibold text-start">
-          {t("title")}
-        </h1>
-        <p className="max-w-prose leading-relaxed text-muted-foreground text-start">
-          {t("intro")}
-        </p>
-      </div>
+      <h1 className="text-3xl leading-relaxed font-semibold text-start">
+        {t("title")}
+      </h1>
       <ClimberSearch initial={query} />
     </div>
   );

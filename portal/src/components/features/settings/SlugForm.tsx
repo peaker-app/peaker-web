@@ -89,7 +89,7 @@ export const SlugForm = ({ slug: initial }: { slug: string }) => {
       <FormField
         id="slug"
         label={t("label")}
-        help={t("help", { max: slugMaxLength })}
+        help={t("help")}
         error={fieldError}
       >
         {({ describedBy, invalid }) => (

@@ -59,7 +59,7 @@ const RankingBody = ({ ranking, viewerId, onPageChange }: { ranking: ClubRanking
   const { data: cards } = useProfileCards(entries.flatMap((entry) => (entry.userId ? [entry.userId] : [])), { keepPrevious: true });
 
   if (entries.length === 0) {
-    return <EmptyState title={t("empty")} description={t("onlyPublic")} />;
+    return <EmptyState title={t("empty")} />;
   }
 
   return (
@@ -84,7 +84,10 @@ export const ClubRanking = ({ clubId, viewerId }: ClubRankingProps) => {
         onMetricChange={(metric) => setFilter((current) => ({ ...current, metric, page: 1 }))}
         onPeriodChange={(period) => setFilter((current) => ({ ...current, period, page: 1 }))}
       />
-      <p className="text-sm leading-relaxed text-muted-foreground">{t("onlyPublic")}</p>
+      <p className="text-sm leading-relaxed text-muted-foreground">
+        {t("onlyPublic")}
+        {filter.metric === "AltitudeMeters" ? ` ${t("altitudeHint")}` : null}
+      </p>
       {query.isPending ? <Skeleton aria-hidden className="h-40 w-full" /> : null}
       {query.isError ? <ErrorState message={toMessage(query.error)} onRetry={() => void query.refetch()} /> : null}
       {query.isSuccess && query.data.me ? <MyRanking me={query.data.me} metric={query.data.metric} /> : null}

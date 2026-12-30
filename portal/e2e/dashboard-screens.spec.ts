@@ -31,8 +31,9 @@ test.describe("SC-11 · panel", () => {
     await expect(page.getByText("Latest ascents")).toBeVisible();
   });
 
-  test("las cifras advierten de la consistencia eventual", async ({ page }) => {
-    await expect(page.getByText("Updated in a few seconds.")).toBeVisible();
+  test("las cifras no llevan nota de consistencia", async ({ page }) => {
+    await expect(page.getByText("Total ascents")).toBeVisible();
+    await expect(page.getByText(/few seconds/)).toHaveCount(0);
   });
 
   test("el panel no se indexa", async ({ page }) => {

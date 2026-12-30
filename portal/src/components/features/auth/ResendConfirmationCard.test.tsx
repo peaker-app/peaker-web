@@ -36,7 +36,7 @@ describe("ResendConfirmationCard", () => {
 
     expect(
       screen.getByText(
-        "Requesting a new link invalidates the previous ones: always use the most recent email.",
+        "Always use the most recent email: earlier links stop working.",
       ),
     ).toBeInTheDocument();
   });

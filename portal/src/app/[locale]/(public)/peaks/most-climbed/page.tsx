@@ -60,7 +60,7 @@ const RankedPeaks = ({ ranking, peaks, page }: RankedPeaksProps) => {
   const t = useTranslations("peaks.mostClimbed");
 
   if (ranking.items.length === 0) {
-    return <EmptyState title={t("empty")} description={t("emptyHint")} />;
+    return <EmptyState title={t("empty")} />;
   }
 
   return (

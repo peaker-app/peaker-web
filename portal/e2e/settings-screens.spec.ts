@@ -80,7 +80,7 @@ test.describe("SC-16 · ajustes de perfil", () => {
     await page.goto("/en/dashboard/settings/profile");
 
     await expect(
-      page.getByText(/it isn't your username: that one can't be changed/),
+      page.getByText(/It doesn't change your username/),
     ).toBeVisible();
   });
 
@@ -132,7 +132,7 @@ test.describe("SC-16 · ajustes de perfil", () => {
     await page.getByRole("button", { name: "Save details" }).click();
 
     await expect(page.getByRole("alertdialog")).toContainText(
-      "your public ascents will stop being visible",
+      "Only your accepted followers will see your ascents",
     );
     expect(calls.filter((call) => call.startsWith("PUT"))).toEqual([]);
 
@@ -211,8 +211,9 @@ test.describe("SC-17 · ajustes de cuenta", () => {
     await expect(page.getByText(/15 minutes/)).toHaveCount(0);
   });
 
-  test("las preferencias solo ofrecen metros", async ({ page }) => {
-    await expect(page.getByText("Units: Metres")).toBeVisible();
+  test("las preferencias solo ofrecen el idioma", async ({ page }) => {
+    await expect(page.getByRole("heading", { name: "Language", exact: true })).toBeVisible();
+    await expect(page.getByText(/Units/)).toHaveCount(0);
     await expect(page.getByText(/feet/i)).toHaveCount(0);
   });
 
