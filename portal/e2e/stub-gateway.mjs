@@ -509,6 +509,7 @@ const accessTokenFor = (secondsToLive, roles = []) =>
   `header.${Buffer.from(
     JSON.stringify({
       sub: fixtures.userId,
+      jti: crypto.randomUUID(),
       email: fixtures.validEmail,
       exp: Math.floor(Date.now() / 1000) + secondsToLive,
       ...(roles.length > 0 ? { roles } : {}),
@@ -764,9 +765,13 @@ const clubActivity = () => ({
 });
 
 const rankingMetrics = ["DistinctPeaks", "Ascents", "AltitudeMeters"];
-let rankingVisible = true;
+const sessionsOutOfRanking = new Set();
 
-const myRanking = () => (rankingVisible ? { position: null, value: 0, visible: true } : { position: null, value: 0, visible: false });
+const myRanking = (request) => ({
+  position: null,
+  value: 0,
+  visible: !sessionsOutOfRanking.has(request.headers.authorization),
+});
 
 const clubRanking = (url, request) => {
   const metric = url.searchParams.get("metric") ?? "DistinctPeaks";
@@ -783,11 +788,17 @@ const clubRanking = (url, request) => {
     { position: 2, userId: null, value: 2 * unit },
   ];
 
-  return { metric, period, page: paged(items, 20), me: isSignedIn(request) ? myRanking() : null };
+  return { metric, period, page: paged(items, 20), me: isSignedIn(request) ? myRanking(request) : null };
 };
 
 const setRankingVisibility = async (url, request) => {
-  rankingVisible = (await readBody(request)).visible;
+  const { visible } = await readBody(request);
+
+  if (visible) {
+    sessionsOutOfRanking.delete(request.headers.authorization);
+  } else {
+    sessionsOutOfRanking.add(request.headers.authorization);
+  }
 
   return noContent();
 };
