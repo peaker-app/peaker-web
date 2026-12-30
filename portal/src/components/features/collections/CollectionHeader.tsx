@@ -46,8 +46,8 @@ export const CollectionHeader = ({
   return (
     <header className="flex flex-col gap-3">
       <div className="flex flex-wrap items-start justify-between gap-4">
-        <h1 dir="auto" className="text-3xl leading-relaxed font-semibold text-start">
-          {collectionLabel(collection, t("defaultName"))}
+        <h1 className="text-3xl leading-relaxed font-semibold text-start">
+          <bdi>{collectionLabel(collection, t("defaultName"))}</bdi>
           {isDefault ? (
             <Badge className="ms-2 align-middle">{t("defaultBadge")}</Badge>
           ) : null}
@@ -82,7 +82,7 @@ export const CollectionHeader = ({
       </div>
 
       {collection.description ? (
-        <p dir="auto" className="max-w-prose leading-relaxed text-start">
+        <p dir="auto" className="w-fit max-w-prose leading-relaxed text-start">
           {collection.description}
         </p>
       ) : null}

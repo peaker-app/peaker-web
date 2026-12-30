@@ -141,8 +141,8 @@ export const AscentForm = ({
       >
         {({ describedBy, invalid }) =>
           mode === "edit" ? (
-            <output className="block font-medium text-start" dir="auto">
-              {values.peak?.name}
+            <output className="block font-medium text-start">
+              <bdi>{values.peak?.name}</bdi>
             </output>
           ) : (
             <PeakSearchCombobox

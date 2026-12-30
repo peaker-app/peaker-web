@@ -31,7 +31,7 @@ export const CollectionCard = ({
       {collection.description ? (
         <p
           dir="auto"
-          className="line-clamp-2 text-sm leading-relaxed text-muted-foreground text-start"
+          className="line-clamp-2 w-fit text-sm leading-relaxed text-muted-foreground text-start"
         >
           {collection.description}
         </p>

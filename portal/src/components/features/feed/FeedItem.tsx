@@ -70,7 +70,7 @@ export const FeedItem = ({ entry, kudoMode = "member", signInNext }: FeedItemPro
       <Thumbnail url={entry.thumbnailUrl} alt={t("thumbnailAlt", { name, peak: item.peakName })} />
       <div className="flex min-w-0 flex-1 flex-col gap-1">
         <h2 id={titleId} className="text-start font-medium">
-          <Link href={`/ascents/${item.ascentId}`} dir="auto" className="wrap-break-word hover:underline">
+          <Link href={`/ascents/${item.ascentId}`} className="wrap-break-word hover:underline">
             {t("title", { name, peak: item.peakName })}
           </Link>
         </h2>

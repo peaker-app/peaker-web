@@ -24,7 +24,7 @@ export const FollowedClimbersDialog = ({ peakName, query, open, onOpenChange }: 
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle dir="auto">{t("dialogTitle", { peak: peakName })}</DialogTitle>
+          <DialogTitle>{t("dialogTitle", { peak: peakName })}</DialogTitle>
           <DialogDescription>{t("dialogDescription")}</DialogDescription>
         </DialogHeader>
         <ClimberList climbers={climbers} />

@@ -190,8 +190,8 @@ export const PeakSearchCombobox = ({
                 isDisabled(peak.id) ? "cursor-not-allowed opacity-60" : "cursor-pointer"
               } ${index === active ? "bg-accent text-accent-foreground" : ""}`}
             >
-              <span className="block wrap-break-word font-medium" dir="auto">
-                {displayName(peak.name)}
+              <span className="block wrap-break-word font-medium">
+                <bdi>{displayName(peak.name)}</bdi>
               </span>
               <span className="block text-sm text-muted-foreground">
                 {units(isEstimatedAltitude(peak.altitudeSource) ? "metersEstimated" : "meters", {

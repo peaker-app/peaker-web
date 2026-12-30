@@ -83,11 +83,10 @@ export const PeakCard = ({ peak }: { peak: PeakCardItem }) => {
       <div className="min-w-0 flex-1">
         <Link
           href={`/peaks/${peak.id}`}
-          dir="auto"
           aria-label={t(estimated ? "accessibleNameEstimated" : "accessibleName", { name, altitude })}
           className="block wrap-break-word text-start font-medium after:absolute after:inset-0 hover:underline"
         >
-          {name}
+          <bdi>{name}</bdi>
         </Link>
         <p className="wrap-break-word text-sm leading-relaxed text-muted-foreground">
           {t(estimated ? "altitudeEstimated" : "altitude", { value: altitude })}
