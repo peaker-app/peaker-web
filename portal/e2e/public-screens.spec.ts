@@ -23,6 +23,43 @@ test.describe("SC-01 · landing", () => {
   });
 });
 
+test.describe("ancho de las páginas públicas", () => {
+  const wideRoutes = [
+    "/en/peaks",
+    "/en/climbers",
+    `/en/climbers/${fixtures.climberSlug}`,
+    `/en/climbers/${fixtures.climberSlug}/followers`,
+    "/en/clubs",
+    `/en/clubs/${fixtures.clubSlug}`,
+    `/en/ascents/${fixtures.ascentId}`,
+  ];
+
+  for (const route of wideRoutes) {
+    test(`${route} ocupa el mismo ancho que la cabecera`, async ({ page }) => {
+      await page.setViewportSize({ width: 1920, height: 1080 });
+      await page.goto(route);
+
+      const header = await page.locator("header .max-w-7xl").first().boundingBox();
+      const content = await page.locator("main .mx-auto").first().boundingBox();
+
+      expect(header?.width).toBe(1280);
+      expect(content?.width).toBe(header?.width);
+      expect(content?.x).toBe(header?.x);
+    });
+  }
+});
+
+test("el aviso de cookies se alinea con la cabecera", async ({ page, context }) => {
+  await context.clearCookies();
+  await page.setViewportSize({ width: 1920, height: 1080 });
+  await page.goto("/en/clubs");
+
+  const heading = await page.getByRole("heading", { level: 1 }).boundingBox();
+  const notice = await page.getByRole("region", { name: "Cookies" }).locator("p").boundingBox();
+
+  expect(notice?.x).toBe(heading?.x);
+});
+
 test.describe("SC-02 · buscador y catálogo", () => {
   test("buscar lleva a la ficha del pico", async ({ page }) => {
     await page.goto("/en/peaks");
@@ -364,6 +401,36 @@ test.describe("RTL en árabe", () => {
 
     await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
   });
+
+  const latinNames: readonly [string, string][] = [
+    [`/ar/climbers/${fixtures.climberSlug}`, fixtures.peakName],
+    [`/ar/climbers/${fixtures.climberSlug}/followers`, fixtures.followerName],
+    ["/ar/clubs", fixtures.clubName],
+    [`/ar/clubs/${fixtures.clubSlug}`, fixtures.clubName],
+    ["/ar/peaks", fixtures.peakName],
+  ];
+
+  for (const [route, name] of latinNames) {
+    test(`${route} pega el nombre latino al inicio de su caja`, async ({ page }) => {
+      await page.goto(route);
+
+      const gap = await page
+        .locator("main bdi")
+        .filter({ hasText: name })
+        .first()
+        .evaluate((text) => {
+          let box = text.parentElement as HTMLElement;
+
+          while (getComputedStyle(box).display === "inline") {
+            box = box.parentElement as HTMLElement;
+          }
+
+          return box.getBoundingClientRect().right - text.getBoundingClientRect().right;
+        });
+
+      expect(gap).toBeCloseTo(0, 0);
+    });
+  }
 
   test("las coordenadas se mantienen de izquierda a derecha", async ({
     page,

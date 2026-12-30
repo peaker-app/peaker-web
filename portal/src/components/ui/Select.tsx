@@ -2,10 +2,17 @@
 
 import * as SelectPrimitive from "@radix-ui/react-select";
 import { CheckIcon, ChevronDownIcon } from "lucide-react";
+import { useLocale } from "next-intl";
 import type { ComponentProps } from "react";
+import { getDirection, type Locale } from "@/i18n/config";
 import { cn } from "@/lib/cn";
 
-export const Select = SelectPrimitive.Root;
+export const Select = (props: ComponentProps<typeof SelectPrimitive.Root>) => {
+  const locale = useLocale() as Locale;
+
+  return <SelectPrimitive.Root dir={getDirection(locale)} {...props} />;
+};
+
 export const SelectGroup = SelectPrimitive.Group;
 export const SelectValue = SelectPrimitive.Value;
 

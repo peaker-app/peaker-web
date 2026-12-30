@@ -50,7 +50,7 @@ export const ModerationDecisionCard = ({ entry, contactEmail, unread = false, on
       <dl className="flex flex-col gap-3">
         <Fact label={t("decision.reason")}>{t(`reasons.${decision.reason}`)}</Fact>
         <Fact label={t("decision.statement")}>
-          <span dir="auto" className="block whitespace-pre-wrap">
+          <span dir="auto" className="block w-fit whitespace-pre-wrap">
             {decision.statement}
           </span>
         </Fact>

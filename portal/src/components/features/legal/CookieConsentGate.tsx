@@ -32,9 +32,9 @@ const CookieBanner = () => {
     <div
       role="region"
       aria-label={t("title")}
-      className="fixed bottom-0 start-0 end-0 z-40 border-t border-border bg-card p-4 shadow-lg"
+      className="fixed bottom-0 start-0 end-0 z-40 border-t border-border bg-card py-4 shadow-lg"
     >
-      <div className="mx-auto flex w-full max-w-5xl flex-col gap-3">
+      <div className="mx-auto flex w-full max-w-7xl flex-col gap-3 px-4">
         <p className="max-w-prose text-sm leading-relaxed text-start">
           {t("body", { mapProvider: mapProviderName() })}{" "}
           <Link href="/legal/cookies" className="font-medium underline">

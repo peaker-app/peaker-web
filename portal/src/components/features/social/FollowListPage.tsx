@@ -57,7 +57,7 @@ interface FollowRowsProps {
 }
 
 const FollowRows = ({ items, cards, ownerAction }: FollowRowsProps) => (
-  <ul className="flex flex-col gap-3">
+  <ul className="grid grid-cols-1 gap-3 md:grid-cols-2">
     {items.map((item) => {
       const card = cards?.get(item.userId);
 
@@ -95,7 +95,7 @@ export const FollowListPage = async ({ slug, tab, page }: FollowListPageProps) =
   const ownerAction = tab === "followers" ? "removeFollower" : "unfollow";
 
   return (
-    <div className="mx-auto flex w-full max-w-4xl flex-col gap-6 px-4 py-8">
+    <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 py-8">
       <h1 className="sr-only">{t(`heading.${tab}`, { name: profile.displayName })}</h1>
       <Link
         href={`/climbers/${slug}`}

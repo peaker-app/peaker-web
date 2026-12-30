@@ -156,7 +156,7 @@ export const CompanionSearch = ({
             >
               <ProfileAvatar displayName={card.displayName} avatarUrl={card.avatarUrl} alt="" size="sm" />
               <span className="flex min-w-0 flex-col">
-                <span dir="auto" className="truncate font-medium">{card.displayName}</span>
+                <span dir="auto" className="max-w-full self-start truncate font-medium">{card.displayName}</span>
                 <span dir="ltr" className="text-sm text-muted-foreground">{slugHandle(card.slug)}</span>
               </span>
             </li>

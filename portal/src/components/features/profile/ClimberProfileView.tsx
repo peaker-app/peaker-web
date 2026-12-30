@@ -127,7 +127,7 @@ export const ClimberProfileView = (props: ClimberProfileViewProps) => {
 
   if (profile.blockedByViewer) {
     return (
-      <div className="mx-auto flex w-full max-w-4xl flex-col gap-6 px-4 py-8">
+      <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 py-8">
         <ProfileHeader profile={profile} />
         <BlockedProfileNotice userId={profile.userId} displayName={profile.displayName} />
       </div>
@@ -135,7 +135,7 @@ export const ClimberProfileView = (props: ClimberProfileViewProps) => {
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-4xl flex-col gap-6 px-4 py-8">
+    <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 py-8">
       <div className="flex flex-col items-center gap-4 md:flex-row md:items-start md:justify-between">
         <ProfileHeader profile={profile} />
         <FollowAction {...props} />

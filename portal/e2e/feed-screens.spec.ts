@@ -41,6 +41,35 @@ test.describe("SC-33 · el feed es la home con sesion", () => {
     ).toHaveAttribute("href", `/en/ascents/${fixtures.ascentId}`);
   });
 
+  test("la etiqueta de visibilidad va debajo de la fecha y no quita ancho al texto", async ({ page }) => {
+    await signIn(page);
+
+    const entry = page.getByRole("article").filter({ hasText: "Followers only" });
+    const date = await entry.locator("p").first().boundingBox();
+    const badge = await entry.getByText("Followers only", { exact: true }).boundingBox();
+    const publicDate = await page.getByRole("article").first().locator("p").first().boundingBox();
+
+    expect(badge?.x).toBe(date?.x);
+    expect(badge?.y).toBeGreaterThanOrEqual((date?.y ?? 0) + (date?.height ?? 0));
+    expect(date?.width).toBe(publicDate?.width);
+  });
+
+  test("la etiqueta de visibilidad no se estira en el feed ni en la ficha propia", async ({ page }) => {
+    await signIn(page);
+
+    const inFeed = await page.getByText("Followers only", { exact: true }).boundingBox();
+
+    await page.goto(`/en/dashboard/ascents/${fixtures.ascentId}`);
+
+    const inDetail = await page
+      .locator("main")
+      .getByText("Public", { exact: true })
+      .boundingBox();
+
+    expect(inFeed?.height).toBeLessThan(32);
+    expect(inDetail?.width).toBeLessThan(80);
+  });
+
   test("cargar mas trae la pagina siguiente, la anuncia y lleva el foco a la primera nueva", async ({ page }) => {
     await signIn(page);
 

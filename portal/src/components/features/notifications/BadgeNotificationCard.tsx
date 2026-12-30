@@ -33,7 +33,6 @@ export const BadgeNotificationCard = ({ entry, onOpen }: BadgeNotificationCardPr
       <div className="flex min-w-0 flex-1 flex-col gap-0.5">
         <Link
           href="/dashboard/challenges"
-          dir="auto"
           onClick={() => onOpen(entry)}
           className="wrap-break-word text-start font-medium outline-none after:absolute after:inset-0"
         >

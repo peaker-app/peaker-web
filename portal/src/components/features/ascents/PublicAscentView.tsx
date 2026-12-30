@@ -37,7 +37,7 @@ const AscentNotesColumn = async ({ ascent, viewerId }: { ascent: AscentResponse;
           <h2 className="text-lg leading-relaxed font-semibold text-start">
             {notes("routeHeading")}
           </h2>
-          <p dir="auto" className="max-w-prose leading-relaxed whitespace-pre-wrap text-start">
+          <p dir="auto" className="w-fit max-w-prose leading-relaxed whitespace-pre-wrap text-start">
             {ascent.routeNotes}
           </p>
         </section>
@@ -48,7 +48,7 @@ const AscentNotesColumn = async ({ ascent, viewerId }: { ascent: AscentResponse;
           <h2 className="text-lg leading-relaxed font-semibold text-start">
             {notes("companionsHeading")}
           </h2>
-          <p dir="auto" className="max-w-prose leading-relaxed text-start">
+          <p dir="auto" className="w-fit max-w-prose leading-relaxed text-start">
             {ascent.companions}
           </p>
         </section>
@@ -76,7 +76,7 @@ export const PublicAscentView = async ({
   const readableDate = date ? format.dateTime(date, { dateStyle: "long" }) : ascent.ascentDate;
 
   return (
-    <div className="mx-auto flex w-full max-w-4xl flex-col gap-6 px-4 py-8">
+    <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 py-8">
       <Breadcrumb steps={[{ label: t("breadcrumb") }, { label: ascent.peakName }]} />
 
       <header className="flex flex-col gap-1">

@@ -42,7 +42,7 @@ export const ClubPeakMembersDialog = ({ clubId, peak, onClose }: ClubPeakMembers
     <Dialog open={peak !== undefined} onOpenChange={(open) => (open ? undefined : onClose())}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle dir="auto">{t("dialogTitle", { peak: peak?.peakName ?? "" })}</DialogTitle>
+          <DialogTitle>{t("dialogTitle", { peak: peak?.peakName ?? "" })}</DialogTitle>
           <DialogDescription className="sr-only">{t("onlyPublic")}</DialogDescription>
         </DialogHeader>
         {query.isPending ? <Skeleton aria-hidden className="h-24 w-full" /> : null}
