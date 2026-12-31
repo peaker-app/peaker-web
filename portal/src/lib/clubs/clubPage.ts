@@ -44,8 +44,6 @@ export const clubMetadata = async (
   };
 };
 
-export const serializeJsonLd = (value: unknown): string => JSON.stringify(value).replace(/</g, "\\u003c");
-
 export const clubJsonLd = (locale: Locale, club: ClubDetailResponse) => ({
   "@context": "https://schema.org",
   "@type": "SportsOrganization",

@@ -1,6 +1,8 @@
 import "server-only";
+import { headers } from "next/headers";
 import { readAccessToken } from "@/lib/auth/cookies";
 import { ApiError, readProblem } from "./client";
+import { withForwardedFor } from "./forwarded";
 import { gatewayUrl } from "./gateway";
 
 export interface ServerFetchOptions {
@@ -20,10 +22,18 @@ const authorization = async (
   return token ? { Authorization: `Bearer ${token}` } : {};
 };
 
-const cacheOptions = (revalidate: number | false | undefined): RequestInit =>
-  revalidate === undefined || revalidate === false
-    ? { cache: "no-store" }
-    : { next: { revalidate } };
+type Revalidate = ServerFetchOptions["revalidate"];
+
+const isShared = (revalidate: Revalidate): revalidate is number =>
+  typeof revalidate === "number";
+
+const cacheOptions = (revalidate: Revalidate): RequestInit =>
+  isShared(revalidate) ? { next: { revalidate } } : { cache: "no-store" };
+
+const visitorAddress = async (
+  revalidate: Revalidate,
+): Promise<Record<string, string>> =>
+  isShared(revalidate) ? {} : withForwardedFor({}, await headers());
 
 export const serverFetch = async <T>(
   path: string,
@@ -32,6 +42,7 @@ export const serverFetch = async <T>(
   const response = await fetch(`${gatewayUrl()}/api/${path}`, {
     headers: {
       Accept: "application/json",
+      ...(await visitorAddress(options.revalidate)),
       ...(await authorization(options.authenticated ?? false)),
     },
     ...cacheOptions(options.revalidate),

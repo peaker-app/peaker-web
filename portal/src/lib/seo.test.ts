@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { locales } from "@/i18n/config";
-import { alternatesFor, languageAlternates, noIndex, siteUrl } from "./seo";
+import { alternatesFor, languageAlternates, noIndex, serializeJsonLd, siteUrl } from "./seo";
 
 const original = process.env.NEXT_PUBLIC_SITE_URL;
 
@@ -70,5 +70,13 @@ describe("alternatesFor", () => {
 describe("noIndex", () => {
   it("noIndex_privateScreens_blocksIndexingAndFollowing", () => {
     expect(noIndex()).toEqual({ index: false, follow: false });
+  });
+});
+
+describe("serializeJsonLd", () => {
+  it("serializeJsonLd_scriptBreakout_isEscaped", () => {
+    expect(serializeJsonLd({ name: "</script><b>" })).toBe(
+      '{"name":"\\u003c/script>\\u003cb>"}',
+    );
   });
 });

@@ -10,6 +10,11 @@ import { ApiError } from "@/lib/api/client";
 const apiFetch = vi.fn();
 const replace = vi.fn();
 const refresh = vi.fn();
+const toastError = vi.fn();
+
+vi.mock("sonner", () => ({
+  toast: { error: (message: string) => toastError(message) },
+}));
 
 vi.mock("@/hooks/useFreshNavigation", () => ({ useFreshNavigation: () => replace }));
 
@@ -183,6 +188,37 @@ describe("AccountCards", () => {
     );
     expect(replace).toHaveBeenCalledWith("/");
   });
+
+  it.each([
+    [
+      "refused",
+      () =>
+        Promise.resolve({ ok: false, status: 503, json: async () => ({}) }),
+    ],
+    ["offline", () => Promise.reject(new TypeError("Failed to fetch"))],
+  ])(
+    "accountCards_signOutOnAllDevices_%s_saysSoAndLetsYouRetry",
+    async (_case, respond) => {
+      vi.stubGlobal(
+        "fetch",
+        vi.fn((path: string) =>
+          path === "/api/auth/logout/all"
+            ? respond()
+            : Promise.resolve({ ok: true, status: 200, json: async () => ({}) }),
+        ),
+      );
+      render(<AccountCards displayName="Rubén" />, { wrapper: Wrapper });
+      const everywhere = screen.getByRole("button", {
+        name: "Sign out on all devices",
+      });
+
+      await userEvent.click(everywhere);
+
+      await waitFor(() => expect(toastError).toHaveBeenCalledOnce());
+      expect(replace).not.toHaveBeenCalled();
+      expect(everywhere).toBeEnabled();
+    },
+  );
 });
 
 describe("DeleteAccountDialog", () => {

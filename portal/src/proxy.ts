@@ -200,7 +200,7 @@ const guardProtectedRoute = async (
     return rejectSession(request, { status: "unreachable" });
   }
 
-  const outcome = await rotateTokens(refreshToken);
+  const outcome = await rotateTokens(refreshToken, request.headers);
 
   return outcome.status === "rotated"
     ? withRotatedSession(request, outcome.tokens, continueToRequestedPage)
@@ -222,7 +222,7 @@ const serveSessionAwareRoute = async (
     return intlProxy(request);
   }
 
-  const outcome = await rotateTokens(refreshToken);
+  const outcome = await rotateTokens(refreshToken, request.headers);
 
   if (outcome.status === "rotated") {
     return withRotatedSession(request, outcome.tokens, proceed);

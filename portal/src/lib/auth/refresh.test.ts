@@ -13,8 +13,13 @@ vi.mock("./cookies", () => ({
   clearSessionCookies: () => clearSessionCookies(),
 }));
 
+const visitor = new Headers({ "x-forwarded-for": "203.0.113.7" });
+
+vi.mock("next/headers", () => ({ headers: async () => visitor }));
+
 vi.mock("./rotate", () => ({
-  rotateTokens: (refreshToken: string) => rotateTokens(refreshToken),
+  rotateTokens: (refreshToken: string, visitor: Headers) =>
+    rotateTokens(refreshToken, visitor),
 }));
 
 const encode = (payload: Record<string, unknown>): string =>
@@ -53,7 +58,7 @@ describe("refreshSession", () => {
       status: "rotated",
       tokens: rotatedTokens,
     });
-    expect(rotateTokens).toHaveBeenCalledWith("current-rt");
+    expect(rotateTokens).toHaveBeenCalledWith("current-rt", visitor);
     expect(writeSessionCookies).toHaveBeenCalledWith(rotatedTokens);
     expect(clearSessionCookies).not.toHaveBeenCalled();
   });
@@ -103,7 +108,7 @@ describe("ensureSession", () => {
       userId: "u1",
       accessToken: rotatedTokens.accessToken,
     });
-    expect(rotateTokens).toHaveBeenCalledWith("current-rt");
+    expect(rotateTokens).toHaveBeenCalledWith("current-rt", visitor);
   });
 
   it("ensureSession_whenRotationIsRejected_reportsNoSession", async () => {

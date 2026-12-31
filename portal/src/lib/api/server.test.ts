@@ -6,6 +6,10 @@ vi.mock("@/lib/auth/cookies", () => ({
   readAccessToken: () => readAccessToken(),
 }));
 
+const requestHeaders = vi.fn(async () => new Headers());
+
+vi.mock("next/headers", () => ({ headers: () => requestHeaders() }));
+
 vi.mock("./gateway", () => ({
   gatewayUrl: () => "http://gateway:8080",
   correlationHeader: "X-Correlation-Id",
@@ -77,6 +81,30 @@ describe("serverFetch", () => {
     await serverFetch("peaks/p1", { revalidate: 86400 });
 
     expect(lastInit(fetchMock)).toMatchObject({ next: { revalidate: 86400 } });
+  });
+
+  it("serverFetch_perVisitorCall_forwardsTheVisitorAddress", async () => {
+    requestHeaders.mockResolvedValueOnce(
+      new Headers({ "x-forwarded-for": "203.0.113.7" }),
+    );
+    const fetchMock = vi.fn().mockResolvedValue(ok({}));
+    vi.stubGlobal("fetch", fetchMock);
+
+    await serverFetch("peaks?q=aneto");
+
+    expect(lastInit(fetchMock).headers).toMatchObject({
+      "X-Forwarded-For": "203.0.113.7",
+    });
+  });
+
+  it("serverFetch_sharedPage_neverReadsTheRequestSoItStaysStatic", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(ok({}));
+    vi.stubGlobal("fetch", fetchMock);
+
+    await serverFetch("peaks/p1", { revalidate: 86400 });
+
+    expect(requestHeaders).not.toHaveBeenCalled();
+    expect(lastInit(fetchMock).headers).not.toHaveProperty("X-Forwarded-For");
   });
 
   it("serverFetch_errorResponse_throwsApiErrorWithTheProblem", async () => {

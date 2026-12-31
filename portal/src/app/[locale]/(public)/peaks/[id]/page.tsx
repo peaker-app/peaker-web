@@ -18,7 +18,7 @@ import { formatAltitude, isEstimatedAltitude } from "@/lib/format";
 import { detailZoom } from "@/lib/map";
 import { peakThumbnail } from "@/lib/peakImage";
 import { isWikidataId, localizedPeakName, peakDisplayName } from "@/lib/peakName";
-import { alternatesFor } from "@/lib/seo";
+import { alternatesFor, serializeJsonLd } from "@/lib/seo";
 import type { PeakDetailResponse } from "@/types/api";
 
 export const revalidate = 86400;
@@ -128,7 +128,7 @@ export default async function PeakDetailPage({ params }: PeakPageProps) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(mountainJsonLd(peak, name)),
+          __html: serializeJsonLd(mountainJsonLd(peak, name)),
         }}
       />
 

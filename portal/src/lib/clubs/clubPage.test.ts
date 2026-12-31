@@ -24,7 +24,7 @@ vi.mock("next/navigation", () => ({
   },
 }));
 
-const { clubJsonLd, clubMetadata, isIndexable, loadClub, serializeJsonLd } = await import("./clubPage");
+const { clubJsonLd, clubMetadata, isIndexable, loadClub } = await import("./clubPage");
 const { loadManagedClub } = await import("./managedClub");
 
 const club: ClubDetailResponse = {
@@ -112,10 +112,6 @@ describe("clubMetadata", () => {
 });
 
 describe("jsonLd", () => {
-  it("serializeJsonLd_escapesScriptBreakouts", () => {
-    expect(serializeJsonLd({ name: "</script><b>" })).toBe('{"name":"\\u003c/script>\\u003cb>"}');
-  });
-
   it("clubJsonLd_describesTheClub", () => {
     expect(clubJsonLd("es", { ...club, description: "Salidas." })).toMatchObject({
       "@type": "SportsOrganization",
