@@ -76,6 +76,19 @@ for (const width of [390, 800]) {
       });
     }
 
+    test("cierra la sesion desde el final del menu y vuelve a la landing", async ({ page }) => {
+      await signIn(page);
+      await page.goto("/en/dashboard/ascents");
+      const menu = await openMenu(page);
+
+      await menu.getByRole("button", { name: "Sign out", exact: true }).click();
+
+      await expect(page).toHaveURL(/\/en$/);
+      await expect(page.getByText("Why Peaker")).toBeVisible();
+      await expect(menu).toHaveCount(0);
+      await expect((await openMenu(page)).getByRole("link", { name: "Sign in" })).toBeVisible();
+    });
+
     test("sin sesion ofrece entrar y no ensena el espacio propio", async ({ page }) => {
       await page.goto("/en/peaks");
       const menu = await openMenu(page);
@@ -83,6 +96,7 @@ for (const width of [390, 800]) {
       await expect(menu.getByRole("link", { name: "Sign in" })).toHaveAttribute("href", "/en/login");
       await expect(menu.getByRole("link", { name: "Create account" })).toHaveAttribute("href", "/en/register");
       await expect(menu.getByText("Your space")).toHaveCount(0);
+      await expect(menu.getByRole("button", { name: "Sign out" })).toHaveCount(0);
     });
 
     test("un admin conserva la entrada de administracion", async ({ page }) => {

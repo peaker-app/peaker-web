@@ -7,6 +7,7 @@ import { IntlWrapper } from "@/test/IntlWrapper";
 
 const session = vi.fn();
 const pathname = vi.fn(() => "/");
+const replace = vi.fn();
 
 vi.mock("./HeaderAuthActions", () => ({
   useSessionState: () => session(),
@@ -14,7 +15,7 @@ vi.mock("./HeaderAuthActions", () => ({
 
 vi.mock("@/i18n/navigation", () => ({
   usePathname: () => pathname(),
-  useRouter: () => ({ replace: vi.fn() }),
+  useRouter: () => ({ replace, refresh: vi.fn() }),
   Link: ({
     href,
     children,
@@ -76,6 +77,7 @@ beforeEach(() => {
 afterEach(() => {
   vi.clearAllMocks();
   pathname.mockReturnValue("/");
+  vi.unstubAllGlobals();
 });
 
 describe("MobileNav", () => {
@@ -122,6 +124,28 @@ describe("MobileNav", () => {
 
     expect(linksOf(menu)).toEqual([...exploreLinks, "Sign in", "Create account"]);
     expect(within(menu).queryByText("Your space")).toBeNull();
+  });
+
+  it("mobileNav_withASession_endsWithSignOutThatClosesTheSessionAndTheMenu", async () => {
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true });
+    vi.stubGlobal("fetch", fetchMock);
+    signedInAs(false);
+    const menu = await openMenu();
+    const signOut = within(menu).getByRole("button", { name: "Sign out" });
+    const language = within(menu).getByText("Language");
+    expect(language.compareDocumentPosition(signOut) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+
+    await userEvent.click(signOut);
+
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    expect(fetchMock).toHaveBeenCalledWith("/api/auth/logout", { method: "POST" });
+    expect(replace).toHaveBeenCalledWith("/");
+  });
+
+  it("mobileNav_withoutASession_hasNothingToSignOutOf", async () => {
+    const menu = await openMenu();
+
+    expect(within(menu).queryByRole("button", { name: "Sign out" })).toBeNull();
   });
 
   it("mobileNav_onTheCurrentPage_marksItsLink", async () => {

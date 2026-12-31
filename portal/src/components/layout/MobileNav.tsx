@@ -1,10 +1,11 @@
 "use client";
 
-import { FlagIcon, LocateIcon, LogInIcon, MenuIcon, MountainIcon, TrendingUpIcon, UserPlusIcon, UsersIcon } from "lucide-react";
+import { FlagIcon, LocateIcon, LogInIcon, LogOutIcon, MenuIcon, MountainIcon, TrendingUpIcon, UserPlusIcon, UsersIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useId, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/Sheet";
+import { useSignOut } from "@/hooks/useSignOut";
 import { usePathname } from "@/i18n/navigation";
 import { useSessionState } from "./HeaderAuthActions";
 import { LocaleSwitcher } from "./LocaleSwitcher";
@@ -76,6 +77,23 @@ const GuestSection = ({ onNavigate }: SectionProps) => {
   );
 };
 
+const SignOutButton = ({ onSignedOut }: { onSignedOut: () => void }) => {
+  const t = useTranslations("nav");
+  const { signOut, pending } = useSignOut();
+
+  return (
+    <Button
+      variant="ghost"
+      className="w-full justify-start gap-3 px-3 font-normal"
+      disabled={pending}
+      onClick={() => void signOut().then(onSignedOut)}
+    >
+      <LogOutIcon aria-hidden className="size-4 shrink-0" />
+      {t("signOut")}
+    </Button>
+  );
+};
+
 export const MobileNav = () => {
   const t = useTranslations("nav");
   const [open, setOpen] = useState(false);
@@ -100,6 +118,7 @@ export const MobileNav = () => {
         <div className="border-t border-border pt-4">
           <LocaleSwitcher />
         </div>
+        {data?.authenticated ? <SignOutButton onSignedOut={close} /> : null}
       </SheetContent>
     </Sheet>
   );
