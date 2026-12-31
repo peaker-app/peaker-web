@@ -229,6 +229,17 @@ describe("FollowButton", () => {
     expect(refresh).not.toHaveBeenCalled();
   });
 
+  it("followButton_relationshipChangedElsewhere_showsTheServedOne", () => {
+    const button = (relationship: "None" | "Following") => (
+      <FollowButton userId="u2" displayName="Ana" visibility="Public" relationship={relationship} />
+    );
+    const { rerender } = render(button("None"), { wrapper: Wrapper });
+
+    rerender(button("Following"));
+
+    expect(screen.getByRole("button", { name: "Following" })).toBeInTheDocument();
+  });
+
   it("followButton_staleState_refreshesThePage", async () => {
     apiFetch.mockRejectedValue(problem(409, "Follow.AlreadyExists"));
     renderButton("None");

@@ -58,6 +58,12 @@ const sendRelationship = async (
 const useFollowMutation = (props: FollowButtonProps) => {
   const router = useRouter();
   const [relationship, setRelationship] = useState(props.relationship);
+  const [served, setServed] = useState(props.relationship);
+
+  if (props.relationship !== served) {
+    setServed(props.relationship);
+    setRelationship(props.relationship);
+  }
 
   const mutation = useMutation<
     FollowResultResponse | undefined,

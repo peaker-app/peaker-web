@@ -51,8 +51,8 @@ export const PhotoManager = ({
         await apiUpload(endpoints.ascents.photos(ascentId), body);
       }
     },
-    onSuccess: refresh,
     onError: (error) => toast.error(toMessage(error)),
+    onSettled: refresh,
   });
 
   const remove = useMutation({

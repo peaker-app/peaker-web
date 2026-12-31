@@ -152,6 +152,22 @@ describe("CollectionHeader", () => {
     expect(screen.queryByRole("button", { name: "Delete" })).toBeNull();
   });
 
+  it("collectionHeader_editedTwice_startsFromTheSavedName", async () => {
+    apiFetch.mockResolvedValue(undefined);
+    const user = userEvent.setup({ pointerEventsCheck: 0 });
+    const { rerender } = render(<CollectionHeader collection={custom} />, { wrapper: Wrapper });
+
+    await user.click(screen.getByRole("button", { name: "Edit" }));
+    await user.clear(screen.getByRole("textbox", { name: /Name/ }));
+    await user.type(screen.getByRole("textbox", { name: /Name/ }), "Pirineos");
+    await user.click(within(screen.getByRole("dialog")).getByRole("button", { name: messages.collections.edit.submit }));
+    await waitFor(() => expect(refresh).toHaveBeenCalled());
+    rerender(<CollectionHeader collection={{ ...custom, name: "Pirineos" }} />);
+    await user.click(screen.getByRole("button", { name: "Edit" }));
+
+    expect(screen.getByRole("textbox", { name: /Name/ })).toHaveValue("Pirineos");
+  });
+
   it("collectionHeader_delete_asksForConfirmationFirst", async () => {
     const user = userEvent.setup({ pointerEventsCheck: 0 });
     render(<CollectionHeader collection={custom} />, { wrapper: Wrapper });
