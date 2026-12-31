@@ -255,6 +255,18 @@ describe("RegisterAscentForm", () => {
     expect(screen.getByText("Selected: Aneto")).toBeInTheDocument();
   });
 
+  it.each([
+    [502, "We couldn't reach the service. Please try again."],
+    [504, "The server took too long to respond. Please try again."],
+  ])("registerAscent_gatewayAnswers%i_explainsItInWords", async (status, message) => {
+    submitAscent.mockRejectedValue(new ApiError({ status }));
+    render(<RegisterAscentForm preselectedPeak={peak} />, { wrapper: Wrapper });
+
+    await save();
+
+    expect(await screen.findByText(message)).toBeInTheDocument();
+  });
+
   it("registerAscent_retryAfterALostResponse_reusesTheKeySoItIsNotDuplicated", async () => {
     submitAscent.mockRejectedValue(new ApiError({ status: 503 }));
     render(<RegisterAscentForm preselectedPeak={peak} />, { wrapper: Wrapper });
