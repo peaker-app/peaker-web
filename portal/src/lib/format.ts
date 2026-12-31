@@ -52,7 +52,7 @@ export const parseDateOnly = (value: string): Date | undefined => {
     return undefined;
   }
 
-  return new Date(year ?? 0, (month ?? 1) - 1, day ?? 1);
+  return new Date(Date.UTC(year ?? 0, (month ?? 1) - 1, day ?? 1));
 };
 
 export const toDateOnly = (date: Date): string => {

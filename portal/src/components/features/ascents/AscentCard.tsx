@@ -38,7 +38,7 @@ export const AscentCard = ({
 
   const date = parseDateOnly(ascent.ascentDate);
   const readableDate = date
-    ? format.dateTime(date, { dateStyle: "long" })
+    ? format.dateTime(date, { dateStyle: "long", timeZone: "UTC" })
     : ascent.ascentDate;
   const imageUrl =
     ascent.thumbnailUrl ??

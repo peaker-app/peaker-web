@@ -16,7 +16,7 @@ export const ChallengeCard = ({ item, today }: { item: ChallengeResponse; today:
   const day = (value: string) => {
     const date = parseDateOnly(value);
 
-    return date ? format.dateTime(date, { day: "numeric", month: "long" }) : value;
+    return date ? format.dateTime(date, { day: "numeric", month: "long", timeZone: "UTC" }) : value;
   };
 
   return (

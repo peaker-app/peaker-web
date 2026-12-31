@@ -73,7 +73,7 @@ export const PublicAscentView = async ({
   const units = await getTranslations("units");
   const format = await getFormatter();
   const date = parseDateOnly(ascent.ascentDate);
-  const readableDate = date ? format.dateTime(date, { dateStyle: "long" }) : ascent.ascentDate;
+  const readableDate = date ? format.dateTime(date, { dateStyle: "long", timeZone: "UTC" }) : ascent.ascentDate;
 
   return (
     <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 py-8">

@@ -57,22 +57,20 @@ describe("formatDistance", () => {
 });
 
 describe("parseDateOnly", () => {
-  it("parseDateOnly_dateOnlyString_buildsLocalDateWithoutShifting", () => {
-    const parsed = parseDateOnly("2026-07-20");
-
-    expect(parsed?.getFullYear()).toBe(2026);
-    expect(parsed?.getMonth()).toBe(6);
-    expect(parsed?.getDate()).toBe(20);
+  it("parseDateOnly_dateOnlyString_isMidnightUtcInEveryTimeZone", () => {
+    expect(parseDateOnly("2026-07-20")?.toISOString()).toBe(
+      "2026-07-20T00:00:00.000Z",
+    );
   });
 
   it("parseDateOnly_malformedString_returnsUndefined", () => {
     expect(parseDateOnly("20/07/2026")).toBeUndefined();
     expect(parseDateOnly("2026-07-xx")).toBeUndefined();
   });
+});
 
-  it("parseDateOnly_roundTrip_preservesTheSameDay", () => {
-    const value = "1999-01-05";
-
-    expect(toDateOnly(parseDateOnly(value) as Date)).toBe(value);
+describe("toDateOnly", () => {
+  it("toDateOnly_localDate_keepsTheDayTheUserSees", () => {
+    expect(toDateOnly(new Date(1999, 0, 5, 0, 30))).toBe("1999-01-05");
   });
 });

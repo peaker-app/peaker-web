@@ -113,7 +113,7 @@ export default async function AscentDetailPage({
             {" · "}
             {header("date", {
               date: date
-                ? format.dateTime(date, { dateStyle: "long" })
+                ? format.dateTime(date, { dateStyle: "long", timeZone: "UTC" })
                 : ascent.ascentDate,
             })}
           </p>
