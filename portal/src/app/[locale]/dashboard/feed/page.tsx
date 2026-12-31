@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { FeedPage } from "@/components/features/feed/FeedPage";
 import { serverFetch } from "@/lib/api/server";
+import { getSession } from "@/lib/auth/session";
 import { loadFeedPage, type FeedPageView, type JsonFetcher } from "@/lib/feed/feedPage";
 import { noIndex } from "@/lib/seo";
 
@@ -31,12 +32,12 @@ export default async function FeedRoute({ params }: FeedRouteProps) {
   setRequestLocale(locale);
 
   const t = await getTranslations("feed");
-  const initialPage = await loadFirstPage();
+  const [initialPage, session] = await Promise.all([loadFirstPage(), getSession()]);
 
   return (
     <div className="flex flex-col gap-6">
       <h1 className="text-3xl leading-relaxed font-semibold text-start">{t("title")}</h1>
-      <FeedPage initialPage={initialPage} />
+      <FeedPage initialPage={initialPage} viewerId={session?.userId} />
     </div>
   );
 }

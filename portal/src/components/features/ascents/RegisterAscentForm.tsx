@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { useState } from "react";
+import { useRefreshFeed } from "@/hooks/useRefreshFeed";
 import { useRouter } from "@/i18n/navigation";
 import { ApiError } from "@/lib/api/client";
 import { hasCode } from "@/lib/api/problem";
@@ -41,6 +42,7 @@ export const RegisterAscentForm = ({
   const t = useTranslations("ascentForm");
   const errors = useTranslations("errors");
   const router = useRouter();
+  const refreshFeed = useRefreshFeed();
   const markUnconfirmed = useEmailConfirmation((state) => state.markUnconfirmed);
   const clearUnconfirmed = useEmailConfirmation((state) => state.clear);
 
@@ -128,6 +130,7 @@ export const RegisterAscentForm = ({
       });
 
       clearUnconfirmed();
+      refreshFeed();
 
       router.replace(
         failedPhotos > 0

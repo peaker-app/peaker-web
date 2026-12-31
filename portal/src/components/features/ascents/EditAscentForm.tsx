@@ -6,6 +6,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { ConfirmDialog } from "@/components/feedback/ConfirmDialog";
 import { Button } from "@/components/ui/Button";
+import { useRefreshFeed } from "@/hooks/useRefreshFeed";
 import { useRouter } from "@/i18n/navigation";
 import { ApiError, apiFetch } from "@/lib/api/client";
 import { endpoints } from "@/lib/api/endpoints";
@@ -53,6 +54,7 @@ export const EditAscentForm = ({ ascent, companionCards }: EditAscentFormProps) 
   const t = useTranslations("ascents.danger");
   const errors = useTranslations("errors");
   const router = useRouter();
+  const refreshFeed = useRefreshFeed();
 
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [formError, setFormError] =
@@ -123,6 +125,7 @@ export const EditAscentForm = ({ ascent, companionCards }: EditAscentFormProps) 
         }),
       });
 
+      refreshFeed();
       toast.success(t("saved"));
       router.replace(`/dashboard/ascents/${ascent.id}`);
     } catch (error) {
@@ -135,6 +138,7 @@ export const EditAscentForm = ({ ascent, companionCards }: EditAscentFormProps) 
   const destroy = async () => {
     try {
       await apiFetch(endpoints.ascents.byId(ascent.id), { method: "DELETE" });
+      refreshFeed();
       toast.success(t("deleted"));
       router.replace("/dashboard/ascents");
     } catch (error) {

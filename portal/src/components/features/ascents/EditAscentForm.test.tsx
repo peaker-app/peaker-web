@@ -169,6 +169,22 @@ describe("EditAscentForm", () => {
     );
   });
 
+  it("editAscentForm_savedOrDeleted_refreshesTheFeedThatShowsIt", async () => {
+    const invalidate = vi.spyOn(QueryClient.prototype, "invalidateQueries");
+    apiFetch.mockResolvedValue(undefined);
+    render(<EditAscentForm ascent={ascent} />, { wrapper: Wrapper });
+
+    await save();
+    await waitFor(() => expect(invalidate).toHaveBeenCalledTimes(1));
+
+    await userEvent.click(screen.getByRole("button", { name: "Delete ascent" }));
+    await userEvent.click(within(screen.getByRole("alertdialog")).getByRole("button", { name: "Delete ascent" }));
+    await waitFor(() => expect(invalidate).toHaveBeenCalledTimes(2));
+
+    expect(invalidate).toHaveBeenLastCalledWith({ queryKey: ["social", "feed"] });
+    invalidate.mockRestore();
+  });
+
   it("editAscentForm_dateInFuture_isShownOnItsField", async () => {
     apiFetch.mockRejectedValue(
       new (await import("@/lib/api/client")).ApiError({

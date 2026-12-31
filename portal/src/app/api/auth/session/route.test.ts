@@ -40,6 +40,7 @@ const anonymous = {
   userId: null,
   email: null,
   emailVerified: null,
+  isAdmin: false,
 };
 
 afterEach(() => {
@@ -62,6 +63,7 @@ describe("GET /api/auth/session", () => {
       userId: "u1",
       email: "ruben@correo.es",
       emailVerified: false,
+      isAdmin: false,
     });
     expect(body).not.toHaveProperty("accessToken");
     expect(JSON.stringify(body)).not.toContain("eyJhbGciOiJSUzI1NiJ9");
@@ -78,6 +80,18 @@ describe("GET /api/auth/session", () => {
     await expect((await GET()).json()).resolves.toMatchObject({
       emailVerified: null,
     });
+  });
+
+  it("session_ofAnAdmin_saysSoToShowItsMenuEntry", async () => {
+    ensureSession.mockResolvedValue({
+      userId: "u1",
+      email: "ruben@correo.es",
+      emailVerified: true,
+      isAdmin: true,
+      accessToken: "at",
+    });
+
+    await expect((await GET()).json()).resolves.toMatchObject({ isAdmin: true });
   });
 
   it("session_noSession_reportsAnonymous", async () => {
@@ -99,6 +113,7 @@ describe("POST /api/auth/session", () => {
       userId: "u1",
       email: "ruben@correo.es",
       emailVerified: true,
+      isAdmin: false,
     });
   });
 

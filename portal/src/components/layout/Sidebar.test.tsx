@@ -1,5 +1,6 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { render, screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import type { ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { IntlWrapper } from "@/test/IntlWrapper";
@@ -206,6 +207,22 @@ describe("Sidebar", () => {
     expect(
       screen.getByRole("navigation", { name: "Main navigation" }),
     ).toBeInTheDocument();
+  });
+
+  it("sidebar_namedByAHeading_takesItsNameAndTellsWhenItNavigates", async () => {
+    const onNavigate = vi.fn();
+    pathname.mockReturnValue("/dashboard");
+    render(
+      <>
+        <h2 id="heading">Your space</h2>
+        <Sidebar labelledBy="heading" onNavigate={onNavigate} />
+      </>,
+      { wrapper: Wrapper },
+    );
+
+    expect(screen.getByRole("navigation", { name: "Your space" })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("link", { name: "Feed" }));
+    expect(onNavigate).toHaveBeenCalledOnce();
   });
 
   it("sidebar_pendingRequests_showsACappedBadgeWithAnAccessibleCount", async () => {
