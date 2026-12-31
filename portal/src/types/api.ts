@@ -328,9 +328,13 @@ export interface RegisterAscentRequest {
   trail: TrailCondition | null;
   visibility: AscentVisibility | null;
   companionIds?: string[];
+  clientAscentId?: string;
 }
 
-export type UpdateAscentRequest = Omit<RegisterAscentRequest, "peakId">;
+export type UpdateAscentRequest = Omit<
+  RegisterAscentRequest,
+  "peakId" | "clientAscentId"
+>;
 
 export type CollectionKind = "WantToClimb" | "Custom";
 
