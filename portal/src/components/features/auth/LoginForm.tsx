@@ -28,6 +28,13 @@ const schema = z.object({
 
 type LoginValues = z.infer<typeof schema>;
 
+const requestLogin = (values: LoginValues) =>
+  fetch("/api/auth/login", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(values),
+  });
+
 export interface LoginFormProps {
   next?: string;
 }
@@ -57,11 +64,12 @@ export const LoginForm = ({ next }: LoginFormProps) => {
   const submit = form.handleSubmit(async (values) => {
     setFormError(undefined);
 
-    const response = await fetch("/api/auth/login", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(values),
-    });
+    const response = await requestLogin(values).catch(() => undefined);
+
+    if (!response) {
+      setFormError(errors("unknown"));
+      return;
+    }
 
     if (response.ok) {
       clearUnconfirmed();

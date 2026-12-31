@@ -166,6 +166,15 @@ describe("LoginForm", () => {
     );
   });
 
+  it("loginForm_withoutNetwork_explainsItInsteadOfStayingSilent", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new TypeError("Failed to fetch")));
+    render(<LoginForm />, { wrapper: IntlWrapper });
+
+    await signIn();
+
+    expect(await screen.findByRole("alert")).toHaveTextContent("Something went wrong. Please try again.");
+  });
+
   it("loginForm_emptyFields_reportBothAsRequired", async () => {
     const fetchMock = vi.fn();
     vi.stubGlobal("fetch", fetchMock);

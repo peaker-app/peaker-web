@@ -86,6 +86,22 @@ describe("PhotoManager", () => {
     expect(screen.getByText("Maximum 3 photos.")).toBeInTheDocument();
   });
 
+  it("photoManager_oneOfSeveralFails_refreshesToShowTheUploadedOnes", async () => {
+    const { apiUpload } = await import("@/lib/api/client");
+    vi.mocked(apiUpload)
+      .mockResolvedValueOnce(undefined)
+      .mockRejectedValueOnce(new TypeError("Failed to fetch"));
+    renderManager([]);
+
+    await userEvent.upload(screen.getByLabelText("Add photo"), [
+      new File(["a"], "a.jpg", { type: "image/jpeg" }),
+      new File(["b"], "b.jpg", { type: "image/jpeg" }),
+    ]);
+
+    await waitFor(() => expect(refresh).toHaveBeenCalled());
+    expect(apiUpload).toHaveBeenCalledTimes(2);
+  });
+
   it("photoManager_deleteButtons_nameThePhotoTheyRemove", () => {
     renderManager([photo("a", 0), photo("b", 1)]);
 

@@ -3,7 +3,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { ThumbsUpIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { useProblemMessage } from "@/hooks/useProblemToast";
 import { Link } from "@/i18n/navigation";
@@ -23,18 +23,20 @@ const useKudoToggle = (ascentId: string, initial: KudoSummary) => {
   const toMessage = useProblemMessage();
   const [summary, setSummary] = useState(initial);
   const [failure, setFailure] = useState("");
+  const confirmed = useRef(initial);
 
-  const mutation = useMutation<void, Error, KudoSummary, KudoSummary>({
+  const mutation = useMutation<void, Error, KudoSummary>({
+    scope: { id: `kudo-${ascentId}` },
     mutationFn: (next) => sendKudo(ascentId, next.hasKudoed),
     onMutate: (next) => {
-      const previous = summary;
       setFailure("");
       setSummary(next);
-
-      return previous;
     },
-    onError: (error, _next, previous) => {
-      setSummary(previous ?? initial);
+    onSuccess: (_result, next) => {
+      confirmed.current = next;
+    },
+    onError: (error) => {
+      setSummary(confirmed.current);
       setFailure(toMessage(error));
     },
     onSettled: () => queryClient.invalidateQueries({ queryKey: kudosKey(ascentId) }),

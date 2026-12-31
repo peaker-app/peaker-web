@@ -48,7 +48,6 @@ export const CollectionDialog = ({
 
     if (await save(draft)) {
       setOpen(false);
-      setDraft(initial ?? emptyDraft);
     }
   };
 
@@ -58,7 +57,7 @@ export const CollectionDialog = ({
       onOpenChange={(next) => {
         setOpen(next);
 
-        if (!next) {
+        if (next) {
           setDraft(initial ?? emptyDraft);
         }
       }}

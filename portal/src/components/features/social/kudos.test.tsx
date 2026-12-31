@@ -90,6 +90,33 @@ describe("KudosButton", () => {
     expect(screen.getByRole("button", { name: "2 kudos" })).toBeInTheDocument();
   });
 
+  it("kudosButton_doubleClick_sendsTheSecondOnlyAfterTheFirst", async () => {
+    const answers: (() => void)[] = [];
+    apiFetch.mockImplementation(() => new Promise<void>((resolve) => answers.push(resolve)));
+    render(<KudosButton ascentId="a1" initial={{ count: 2, hasKudoed: false }} mode="member" />, { wrapper: Wrapper });
+
+    await userEvent.dblClick(screen.getByRole("button", { name: "Give kudos to this ascent" }));
+
+    expect(apiFetch.mock.calls.map(([, init]) => (init as RequestInit).method)).toEqual(["PUT"]);
+    answers[0]?.();
+    await waitFor(() =>
+      expect(apiFetch.mock.calls.map(([, init]) => (init as RequestInit).method)).toEqual(["PUT", "DELETE"]),
+    );
+    answers[1]?.();
+    expect(screen.getByRole("button", { name: "2 kudos" })).toBeInTheDocument();
+  });
+
+  it("kudosButton_doubleClickWithoutNetwork_goesBackToWhatTheServerKnows", async () => {
+    apiFetch.mockRejectedValue(new TypeError("Failed to fetch"));
+    render(<KudosButton ascentId="a1" initial={{ count: 2, hasKudoed: false }} mode="member" />, { wrapper: Wrapper });
+
+    await userEvent.dblClick(screen.getByRole("button", { name: "Give kudos to this ascent" }));
+
+    await waitFor(() => expect(apiFetch).toHaveBeenCalledTimes(2));
+    expect(await screen.findByRole("button", { name: "2 kudos" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Give kudos to this ascent" })).toHaveAttribute("aria-pressed", "false");
+  });
+
   it("kudosButton_onYourOwnAscent_isDisabledButStillShowsTheCount", () => {
     render(<KudosButton ascentId="a1" initial={{ count: 4, hasKudoed: false }} mode="own" />, { wrapper: Wrapper });
 
