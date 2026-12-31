@@ -11,6 +11,8 @@ const apiFetch = vi.fn();
 const replace = vi.fn();
 const refresh = vi.fn();
 
+vi.mock("@/hooks/useFreshNavigation", () => ({ useFreshNavigation: () => replace }));
+
 vi.mock("@/i18n/navigation", () => ({
   useRouter: () => ({ replace, refresh }),
   usePathname: () => "/dashboard/settings/account",

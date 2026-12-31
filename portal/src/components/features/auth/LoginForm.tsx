@@ -9,7 +9,8 @@ import { Alert, AlertDescription } from "@/components/ui/Alert";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { useFieldMessage } from "@/hooks/useFieldMessage";
-import { Link, useRouter } from "@/i18n/navigation";
+import { useFreshNavigation } from "@/hooks/useFreshNavigation";
+import { Link } from "@/i18n/navigation";
 import { readProblem } from "@/lib/api/client";
 import { resolveNextPath } from "@/lib/auth/nextPath";
 import { FormField } from "@/components/forms/FormField";
@@ -37,7 +38,7 @@ export const LoginForm = ({ next }: LoginFormProps) => {
   const errors = useTranslations("errors");
   const fieldError = useFieldMessage();
   const locale = useLocale();
-  const router = useRouter();
+  const navigateFresh = useFreshNavigation();
   const [formError, setFormError] = useState<string | undefined>(undefined);
   const [throttled, setThrottled] = useState(false);
   const clearUnconfirmed = useEmailConfirmation((state) => state.clear);
@@ -64,8 +65,7 @@ export const LoginForm = ({ next }: LoginFormProps) => {
 
     if (response.ok) {
       clearUnconfirmed();
-      router.replace(resolveNextPath(next, locale));
-      router.refresh();
+      navigateFresh(resolveNextPath(next, locale));
       return;
     }
 

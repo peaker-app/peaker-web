@@ -4,10 +4,10 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { IntlWrapper } from "@/test/IntlWrapper";
 
 const replace = vi.fn();
-const refresh = vi.fn();
+
+vi.mock("@/hooks/useFreshNavigation", () => ({ useFreshNavigation: () => replace }));
 
 vi.mock("@/i18n/navigation", () => ({
-  useRouter: () => ({ replace, refresh }),
   Link: ({ href, children }: { href: string; children: React.ReactNode }) => (
     <a href={href}>{children}</a>
   ),
