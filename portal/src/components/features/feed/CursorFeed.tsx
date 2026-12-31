@@ -28,6 +28,7 @@ export interface CursorFeedProps {
   initialPage?: FeedPageView | null;
   kudoModeFor?: (entry: FeedEntry) => KudoMode;
   signInNext?: string;
+  renderFooter?: (entries: readonly FeedEntry[]) => ReactNode;
 }
 
 const FeedSkeleton = () => (
@@ -87,7 +88,7 @@ const useLoadMore = (query: ReturnType<typeof useCursorFeed>, currentCount: numb
   return { announcement, loadMore };
 };
 
-export const CursorFeed = ({ empty, kudoModeFor, signInNext, ...source }: CursorFeedProps) => {
+export const CursorFeed = ({ empty, kudoModeFor, signInNext, renderFooter, ...source }: CursorFeedProps) => {
   const t = useTranslations("feed");
   const toMessage = useProblemMessage();
   const query = useCursorFeed(source);
@@ -128,6 +129,7 @@ export const CursorFeed = ({ empty, kudoModeFor, signInNext, ...source }: Cursor
           {query.isFetchingNextPage ? t("loadingMore") : t("loadMore")}
         </Button>
       ) : null}
+      {renderFooter?.(entries)}
     </div>
   );
 };

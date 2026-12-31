@@ -4,7 +4,6 @@ import { Sidebar } from "@/components/layout/Sidebar";
 import { mainContentId } from "@/components/layout/SkipLink";
 import { redirect } from "@/i18n/navigation";
 import { getSession } from "@/lib/auth/session";
-import { DashboardSidebarSheet } from "./DashboardSidebarSheet";
 
 interface DashboardLayoutProps {
   children: ReactNode;
@@ -30,7 +29,6 @@ export default async function DashboardLayout({
           <Sidebar isAdmin={session?.isAdmin ?? false} />
         </aside>
         <main id={mainContentId} className="min-w-0 flex-1">
-          <DashboardSidebarSheet isAdmin={session?.isAdmin ?? false} />
           {children}
         </main>
       </div>

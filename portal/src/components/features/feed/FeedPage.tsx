@@ -5,7 +5,8 @@ import { EmptyState } from "@/components/feedback/EmptyState";
 import { FollowSuggestions } from "@/components/features/social/FollowSuggestions";
 import { Button } from "@/components/ui/Button";
 import { Link } from "@/i18n/navigation";
-import { feedPath, feedQueryKey, type FeedPageView } from "@/lib/feed/feedPage";
+import { feedPath, feedQueryKey, type FeedEntry, type FeedPageView } from "@/lib/feed/feedPage";
+import { kudoModeFor } from "@/lib/social/kudos";
 import { CursorFeed } from "./CursorFeed";
 
 const EmptyFeed = () => {
@@ -27,6 +28,27 @@ const EmptyFeed = () => {
   );
 };
 
-export const FeedPage = ({ initialPage }: { initialPage: FeedPageView | null }) => (
-  <CursorFeed queryKey={feedQueryKey} pathFor={feedPath} initialPage={initialPage} empty={<EmptyFeed />} />
+const onlyMine = (entries: readonly FeedEntry[], viewerId: string | undefined): boolean =>
+  entries.length > 0 && entries.every((entry) => entry.item.userId === viewerId);
+
+export interface FeedPageProps {
+  initialPage: FeedPageView | null;
+  viewerId?: string;
+}
+
+export const FeedPage = ({ initialPage, viewerId }: FeedPageProps) => (
+  <CursorFeed
+    queryKey={feedQueryKey}
+    pathFor={feedPath}
+    initialPage={initialPage}
+    empty={<EmptyFeed />}
+    kudoModeFor={viewerId ? (entry) => kudoModeFor(entry.item.userId, viewerId) : undefined}
+    renderFooter={(entries) =>
+      onlyMine(entries, viewerId) ? (
+        <div className="pt-4 empty:hidden">
+          <FollowSuggestions />
+        </div>
+      ) : null
+    }
+  />
 );

@@ -36,6 +36,9 @@
     "label": "Navegación principal",
     "feed": "Feed",
     "openMenu": "Abrir menú",
+    "menu": "Menú",
+    "explore": "Explorar",
+    "personal": "Tu espacio",
     "home": "Inicio",
     "peaks": "Picos",
     "nearby": "Cercanos",
@@ -1111,7 +1114,7 @@
     },
     "empty": {
       "title": "Tu feed está vacío",
-      "description": "Sigue a otros montañeros para ver aquí sus ascensiones.",
+      "description": "Registra una ascensión o sigue a otros montañeros y lo verás todo aquí.",
       "action": "Buscar montañeros"
     }
   },

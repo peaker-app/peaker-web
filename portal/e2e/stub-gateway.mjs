@@ -383,14 +383,22 @@ const feedItem = (ascentId, peakName, visibility, registeredAtUtc) => ({
   companionIds: [],
 });
 
+const ownFeedItem = {
+  ...feedItem(fixtures.ownPrivateAscentId, peak.name, "Private", "2026-12-21T18:00:00Z"),
+  userId: fixtures.userId,
+};
+
 const feedFirstPage = {
   items: [
     { ...feedItem(fixtures.ascentId, peak.name, "Public", "2026-12-22T10:00:00Z"), companionIds: [fixtures.privateUserId] },
+    ownFeedItem,
     feedItem(fixtures.followersOnlyAscentId, peak.name, "FollowersOnly", "2026-12-21T10:00:00Z"),
     feedItem(fixtures.feedOmittedAscentId, peak.name, "Public", "2026-12-20T10:00:00Z"),
   ],
   nextCursor: "page-2",
 };
+
+const feedOfOnlyMine = { items: [ownFeedItem], nextCursor: null };
 
 const feedSecondPage = {
   items: [feedItem(fixtures.feedOlderAscentId, fixtures.feedOlderPeakName, "Public", "2026-12-01T10:00:00Z")],
@@ -400,6 +408,10 @@ const feedSecondPage = {
 const socialFeed = (url, request) => {
   if (!isSignedIn(request)) {
     return { status: 401, body: { title: "Unauthorized" } };
+  }
+
+  if (isAdminRequest(request)) {
+    return feedOfOnlyMine;
   }
 
   return url.searchParams.get("cursor") === "page-2" ? feedSecondPage : feedFirstPage;
@@ -966,7 +978,7 @@ const routes = [
   [/^\/api\/peaks\/[0-9a-f-]{36}/, () => detail],
   [/^\/api\/peaks/, () => paged([peak])],
   [/^\/api\/profiles\/search/, profileSearch],
-  [/^\/api\/profiles\/cards/, () => [followerCard, cardOf(privateProfile)]],
+  [/^\/api\/profiles\/cards/, () => [followerCard, cardOf(privateProfile), cardOf(profile)]],
   [new RegExp(`^/api/profiles/by-slug/${fixtures.privateSlug}`), () => privateProfile],
   [new RegExp(`^/api/profiles/by-slug/${fixtures.followerSlug}$`), () => followerProfile],
   [new RegExp(`^/api/ascents/by-user/${fixtures.privateUserId}`), () => notFound("Ascent.ProfileNotVisible")],

@@ -228,6 +228,17 @@ describe("RegisterAscentForm", () => {
     );
   });
 
+  it("registerAscent_success_refreshesTheFeedWhereItWillAppear", async () => {
+    const invalidate = vi.spyOn(QueryClient.prototype, "invalidateQueries");
+    submitAscent.mockResolvedValue({ ascentId: "ascent-1", failedPhotos: 0 });
+    render(<RegisterAscentForm preselectedPeak={peak} />, { wrapper: Wrapper });
+
+    await save();
+
+    await waitFor(() => expect(invalidate).toHaveBeenCalledWith({ queryKey: ["social", "feed"] }));
+    invalidate.mockRestore();
+  });
+
   it("registerAscent_catalogueUnavailable_offersToRetryKeepingTheForm", async () => {
     submitAscent.mockRejectedValue(
       new ApiError({ status: 503, title: "Ascent.PeakCatalogUnavailable" }),

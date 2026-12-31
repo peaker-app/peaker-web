@@ -36,6 +36,9 @@
     "label": "Navigation principale",
     "feed": "Fil",
     "openMenu": "Ouvrir le menu",
+    "menu": "Menu",
+    "explore": "Explorer",
+    "personal": "Votre espace",
     "home": "Accueil",
     "peaks": "Sommets",
     "nearby": "À proximité",
@@ -1111,7 +1114,7 @@
     },
     "empty": {
       "title": "Votre fil est vide",
-      "description": "Suivez d'autres grimpeurs pour voir leurs ascensions ici.",
+      "description": "Enregistrez une ascension ou suivez d'autres grimpeurs pour tout voir ici.",
       "action": "Trouver des grimpeurs"
     }
   },

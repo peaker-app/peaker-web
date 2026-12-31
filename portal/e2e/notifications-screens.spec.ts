@@ -32,7 +32,9 @@ test.describe("SC-40 · bandeja completa", () => {
       await expect(menu).toBeVisible({ timeout: 1000 });
     }).toPass();
 
-    await expect(menu.getByRole("link", { name: /Notifications/ })).toHaveAttribute("href", "/en/dashboard/notifications");
+    const entry = menu.getByRole("link", { name: /Notifications/ });
+    await expect(entry).toHaveAttribute("href", "/en/dashboard/notifications");
+    await expect(entry).toContainText("2 unread notifications");
   });
 
   test("la bandeja mezcla avisos sociales y de moderacion y marca la no leida", async ({ page }) => {

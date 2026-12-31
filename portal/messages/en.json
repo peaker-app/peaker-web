@@ -36,6 +36,9 @@
     "label": "Main navigation",
     "feed": "Feed",
     "openMenu": "Open menu",
+    "menu": "Menu",
+    "explore": "Explore",
+    "personal": "Your space",
     "home": "Home",
     "peaks": "Peaks",
     "nearby": "Nearby",
@@ -1111,7 +1114,7 @@
     },
     "empty": {
       "title": "Your feed is empty",
-      "description": "Follow other climbers to see their ascents here.",
+      "description": "Log an ascent or follow other climbers to see it all here.",
       "action": "Find climbers"
     }
   },
