@@ -73,7 +73,7 @@ export const AscentTable = ({
                 </td>
                 <td className="p-3">
                   {date
-                    ? format.dateTime(date, { dateStyle: "medium" })
+                    ? format.dateTime(date, { dateStyle: "medium", timeZone: "UTC" })
                     : ascent.ascentDate}
                 </td>
                 <td className="p-3">

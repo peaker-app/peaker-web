@@ -27,7 +27,7 @@ export const ClimberList = ({ climbers, unknownLabel }: ClimberListProps) => {
         const date = parseDateOnly(climber.lastAscentDate);
         const meta = t("climberMeta", {
           count: climber.ascentCount,
-          date: date ? format.dateTime(date, { dateStyle: "medium" }) : climber.lastAscentDate,
+          date: date ? format.dateTime(date, { dateStyle: "medium", timeZone: "UTC" }) : climber.lastAscentDate,
         });
         const card = climber.userId ? cards?.get(climber.userId) : undefined;
 

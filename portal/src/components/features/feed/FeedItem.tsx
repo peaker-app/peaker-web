@@ -77,7 +77,7 @@ export const FeedItem = ({ entry, kudoMode = "member", signInNext }: FeedItemPro
         <p className="text-sm leading-relaxed text-muted-foreground">
           {units("meters", { value: formatAltitude(locale, item.peakAltitudeMeters) })}
           {" · "}
-          {date ? format.dateTime(date, { dateStyle: "long" }) : item.ascentDate}
+          {date ? format.dateTime(date, { dateStyle: "long", timeZone: "UTC" }) : item.ascentDate}
         </p>
         {item.visibility === "Public" ? null : <VisibilityBadge value={item.visibility} />}
         <AuthorLine entry={entry} name={name} />

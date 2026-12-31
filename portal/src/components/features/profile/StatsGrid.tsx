@@ -56,7 +56,7 @@ export const StatsGrid = ({ stats, note }: StatsGridProps) => {
         <StatCard
           label={t("lastAscent")}
           value={
-            lastAscent ? format.dateTime(lastAscent, { dateStyle: "medium" }) : t("none")
+            lastAscent ? format.dateTime(lastAscent, { dateStyle: "medium", timeZone: "UTC" }) : t("none")
           }
         />
       </div>

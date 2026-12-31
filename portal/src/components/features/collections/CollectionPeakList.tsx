@@ -30,7 +30,7 @@ export const CollectionPeakList = ({
   const addedOn = (value: string) => {
     const date = parseDateOnly(value.slice(0, 10));
 
-    return date ? format.dateTime(date, { dateStyle: "medium" }) : "";
+    return date ? format.dateTime(date, { dateStyle: "medium", timeZone: "UTC" }) : "";
   };
 
   const removeButton = (peak: CollectionPeakResponse) => (
