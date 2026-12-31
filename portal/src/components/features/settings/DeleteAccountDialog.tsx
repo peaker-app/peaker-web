@@ -18,7 +18,7 @@ import { buttonVariants, Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { Label } from "@/components/ui/Label";
 import { useProblemMessage } from "@/hooks/useProblemToast";
-import { useRouter } from "@/i18n/navigation";
+import { useFreshNavigation } from "@/hooks/useFreshNavigation";
 import { apiFetch } from "@/lib/api/client";
 import { endpoints } from "@/lib/api/endpoints";
 import { cn } from "@/lib/cn";
@@ -33,7 +33,7 @@ export const DeleteAccountDialog = ({
   const t = useTranslations("settings.account.danger");
   const common = useTranslations("common.confirm");
   const toMessage = useProblemMessage();
-  const router = useRouter();
+  const navigateFresh = useFreshNavigation();
   const queryClient = useQueryClient();
 
   const [open, setOpen] = useState(false);
@@ -55,7 +55,7 @@ export const DeleteAccountDialog = ({
       });
       await fetch("/api/auth/logout", { method: "POST" });
       queryClient.clear();
-      router.replace("/?deleted=1");
+      navigateFresh("/?deleted=1");
     } catch (error) {
       setFailure(toMessage(error));
       setPassword("");

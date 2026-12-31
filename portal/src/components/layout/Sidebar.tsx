@@ -20,11 +20,12 @@ import { useTranslations } from "next-intl";
 import type { ComponentType } from "react";
 import { shouldRetry } from "@/hooks/usePagedQuery";
 import { useUnreadNotifications } from "@/hooks/useUnreadNotifications";
-import { Link, usePathname } from "@/i18n/navigation";
+import { usePathname } from "@/i18n/navigation";
 import { apiFetch } from "@/lib/api/client";
 import { endpoints } from "@/lib/api/endpoints";
 import { cn } from "@/lib/cn";
 import { CountBadge } from "./CountBadge";
+import { NavItem } from "./NavItem";
 import { pendingRequestsCountKey } from "@/lib/social/followRequests";
 import type {
   FollowListItemResponse,
@@ -143,7 +144,14 @@ const SectionBadge = ({ labelKey, requests, unread }: { labelKey: string; reques
   ) : null;
 };
 
-export const Sidebar = ({ className, isAdmin = false }: { className?: string; isAdmin?: boolean }) => {
+export interface SidebarProps {
+  className?: string;
+  isAdmin?: boolean;
+  labelledBy?: string;
+  onNavigate?: () => void;
+}
+
+export const Sidebar = ({ className, isAdmin = false, labelledBy, onNavigate }: SidebarProps) => {
   const t = useTranslations("nav");
   const pathname = usePathname();
   const publicProfileHref = usePublicProfileHref();
@@ -151,26 +159,20 @@ export const Sidebar = ({ className, isAdmin = false }: { className?: string; is
   const unreadNotifications = useUnreadNotifications();
 
   return (
-    <nav aria-label={t("label")} className={cn("flex flex-col gap-1", className)}>
+    <nav aria-label={labelledBy ? undefined : t("label")} aria-labelledby={labelledBy} className={cn("flex flex-col gap-1", className)}>
       {sections(publicProfileHref, isAdmin).map(({ href, labelKey, Icon }) => {
         const active = labelKey !== "publicProfile" && isActive(pathname, href);
 
         return (
-          <Link
+          <NavItem
             key={href}
             href={href}
-            aria-current={active ? "page" : undefined}
-            className={cn(
-              "flex min-h-11 items-center gap-3 rounded-md px-3 py-2 text-sm",
-              active
-                ? "bg-accent text-accent-foreground font-medium"
-                : "hover:bg-accent/60",
-            )}
-          >
-            <Icon aria-hidden className="size-4 shrink-0" />
-            {t(labelKey)}
-            <SectionBadge labelKey={labelKey} requests={pendingRequests} unread={unreadNotifications} />
-          </Link>
+            label={t(labelKey)}
+            Icon={Icon}
+            active={active}
+            badge={<SectionBadge labelKey={labelKey} requests={pendingRequests} unread={unreadNotifications} />}
+            onNavigate={onNavigate}
+          />
         );
       })}
     </nav>

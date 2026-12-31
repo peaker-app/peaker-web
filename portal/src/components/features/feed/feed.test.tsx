@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { render, screen, waitFor } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import type { ReactNode } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -175,6 +175,45 @@ describe("FeedPage", () => {
     expect(await screen.findByRole("region", { name: "Who to follow" })).toBeInTheDocument();
     expect(screen.getByText("2 peaks in common")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Ana Peña" })).toHaveAttribute("href", "/climbers/ana");
+  });
+
+  const mine = entry("mine", { userId: "me", visibility: "Private" });
+
+  const suggesting = () => {
+    session.mockReturnValue({ data: { authenticated: true }, isPending: false });
+    apiFetch.mockImplementation((path: string) =>
+      Promise.resolve(
+        path.startsWith("social/suggestions")
+          ? [{ userId: "u1", peaksInCommon: 2, sameZone: false }]
+          : [{ userId: "u1", displayName: "Ana Peña", slug: "ana", avatarUrl: null, visibility: "Public" }],
+      ),
+    );
+  };
+
+  it("feedPage_myOwnAscent_isBadgedAndCannotBeKudoedByMe", () => {
+    render(<FeedPage initialPage={{ entries: [mine, entry("a1")], nextCursor: null }} viewerId="me" />, { wrapper: Wrapper });
+
+    const [own, theirs] = screen.getAllByRole("article");
+    expect(within(own!).getByText("Private")).toBeInTheDocument();
+    expect(within(own!).getByRole("button", { name: "Give kudos to this ascent" })).toBeDisabled();
+    expect(within(theirs!).getByRole("button", { name: "Give kudos to this ascent" })).toBeEnabled();
+  });
+
+  it("feedPage_withOnlyMyAscents_suggestsWhoToFollowUnderneath", async () => {
+    suggesting();
+    render(<FeedPage initialPage={{ entries: [mine], nextCursor: null }} viewerId="me" />, { wrapper: Wrapper });
+
+    const suggestions = await screen.findByRole("region", { name: "Who to follow" });
+    const position = screen.getByRole("article").compareDocumentPosition(suggestions);
+    expect(position & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it("feedPage_withSomeoneElsesAscent_doesNotSuggest", () => {
+    suggesting();
+    render(<FeedPage initialPage={{ entries: [mine, entry("a1")], nextCursor: null }} viewerId="me" />, { wrapper: Wrapper });
+
+    expect(screen.queryByRole("region", { name: "Who to follow" })).toBeNull();
+    expect(apiFetch).not.toHaveBeenCalledWith(expect.stringMatching(/^social\/suggestions/));
   });
 
   it("feedPage_withoutServerPage_fetchesTheFirstOne", async () => {

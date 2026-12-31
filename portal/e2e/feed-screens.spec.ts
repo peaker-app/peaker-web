@@ -2,9 +2,9 @@ import { expect, test, type Page } from "@playwright/test";
 import fixtures from "./fixtures.json";
 import { acceptCookies } from "./consent";
 
-const signIn = async (page: Page) => {
+const signIn = async (page: Page, username = fixtures.validUsername) => {
   await page.goto("/en/login");
-  await page.getByLabel("Email or username", { exact: true }).fill(fixtures.validUsername);
+  await page.getByLabel("Email or username", { exact: true }).fill(username);
   await page.getByLabel("Password", { exact: true }).fill(fixtures.validPassword);
   await page.getByRole("button", { name: "Sign in" }).click();
   await expect(page).toHaveURL(/\/en$/);
@@ -33,12 +33,34 @@ test.describe("SC-33 · el feed es la home con sesion", () => {
   test("omite lo que ascent-service ya no deja ver y marca las de solo seguidores", async ({ page }) => {
     await signIn(page);
 
-    await expect(page.getByRole("article")).toHaveCount(2);
+    await expect(page.getByRole("article")).toHaveCount(3);
     await expect(page.getByRole("article", { name: entryTitle(fixtures.peakName) })).toHaveCount(2);
     await expect(page.getByText("Followers only", { exact: true })).toBeVisible();
     await expect(
       page.getByRole("link", { name: entryTitle(fixtures.peakName) }).first(),
     ).toHaveAttribute("href", `/en/ascents/${fixtures.ascentId}`);
+  });
+
+  test("mis ascensiones salen entre las demas, tambien las privadas y sin poder darme kudos", async ({ page }) => {
+    await signIn(page);
+
+    const mine = page.getByRole("article", { name: `${fixtures.climberName} climbed ${fixtures.peakName}` });
+    await expect(mine).toHaveCount(1);
+    await expect(mine.getByText("Private", { exact: true })).toBeVisible();
+    await expect(mine.getByRole("button", { name: "Give kudos to this ascent" })).toBeDisabled();
+    await expect(
+      page.getByRole("article").first().getByRole("button", { name: "Give kudos to this ascent" }),
+    ).toBeEnabled();
+    await expect(page.getByRole("region", { name: "Who to follow" })).toHaveCount(0);
+  });
+
+  test("si solo hay ascensiones mias, debajo propone a quien seguir", async ({ page }) => {
+    await signIn(page, fixtures.adminUsername);
+
+    const mine = await page.getByRole("article").boundingBox();
+    const suggestions = page.getByRole("region", { name: "Who to follow" });
+    await expect(suggestions).toBeVisible();
+    expect((await suggestions.boundingBox())?.y).toBeGreaterThanOrEqual((mine?.y ?? 0) + (mine?.height ?? 0));
   });
 
   test("la etiqueta de visibilidad va debajo de la fecha y no quita ancho al texto", async ({ page }) => {

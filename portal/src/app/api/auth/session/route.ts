@@ -8,6 +8,7 @@ export interface SessionStateResponse {
   userId: string | null;
   email: string | null;
   emailVerified: boolean | null;
+  isAdmin: boolean;
 }
 
 const toSessionState = (
@@ -18,6 +19,7 @@ const toSessionState = (
     userId: session?.userId ?? null,
     email: session?.email ?? null,
     emailVerified: session?.emailVerified ?? null,
+    isAdmin: session?.isAdmin ?? false,
   });
 
 const rotateNow = async (): Promise<Session | undefined> => {

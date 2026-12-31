@@ -17,7 +17,7 @@ export const Header = async () => {
           {common("brand")}
         </Link>
 
-        <nav aria-label={t("label")} className="hidden gap-4 md:flex">
+        <nav aria-label={t("label")} className="hidden gap-4 lg:flex">
           <Link href="/peaks" className="text-sm hover:underline">
             {t("peaks")}
           </Link>
@@ -35,12 +35,12 @@ export const Header = async () => {
           </Link>
         </nav>
 
-        <div className="ms-auto hidden items-center gap-3 md:flex">
+        <div className="ms-auto hidden items-center gap-3 lg:flex">
           <LocaleSwitcher />
           <HeaderAuthActions />
         </div>
 
-        <div className="ms-auto md:hidden">
+        <div className="ms-auto lg:hidden">
           <MobileNav />
         </div>
       </div>
