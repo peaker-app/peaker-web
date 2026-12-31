@@ -577,7 +577,9 @@
       "409": "Cela entre en conflit avec des données existantes.",
       "429": "Trop de tentatives. Patientez un instant.",
       "500": "Erreur du serveur. Veuillez réessayer.",
-      "503": "Service temporairement indisponible."
+      "502": "Nous n'avons pas pu joindre le service. Veuillez réessayer.",
+      "503": "Service temporairement indisponible.",
+      "504": "Le serveur a mis trop de temps à répondre. Veuillez réessayer."
     },
     "notFound": {
       "code": "404",

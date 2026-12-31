@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
+import arabic from "../../../messages/ar.json";
 import messages from "../../../messages/en.json";
+import spanish from "../../../messages/es.json";
+import french from "../../../messages/fr.json";
+import chinese from "../../../messages/zh.json";
 import {
   hasCode,
   isRetryable,
@@ -87,6 +91,17 @@ describe("translateProblem", () => {
 
     expect(translateProblem(problem, resolver)).not.toContain(problem.detail);
   });
+});
+
+describe("status fallbacks", () => {
+  it.each(Object.entries({ arabic, chinese, english: messages, french, spanish }))(
+    "statusFallbacks_%s_coverEveryRetryableStatus",
+    (_language, catalogue) => {
+      const translated = Object.keys(catalogue.errors.status).map(Number);
+
+      expect(translated).toEqual(expect.arrayContaining([500, 502, 503, 504]));
+    },
+  );
 });
 
 describe("isRetryable", () => {
