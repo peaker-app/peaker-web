@@ -101,6 +101,7 @@
           "body": [
             "Votre compte et votre contenu, tant que le compte est actif.",
             "Les journaux de sécurité, trente jours. Les sessions fermées, quatre-vingt-dix jours. Les liens de confirmation et de récupération déjà utilisés ou expirés, trente jours.",
+            "Les messages internes que nos systèmes échangent pour vous envoyer un courriel ou mettre à jour votre profil, qui peuvent contenir votre adresse e-mail et votre nom d'utilisateur, trente jours après leur remise. Y compris si vous supprimez votre compte.",
             "Les notifications de votre boîte, quatre-vingt-dix jours après les avoir lues, ou un an après leur arrivée si vous ne les lisez pas. Les décisions de modération sont conservées pendant la durée indiquée ci-dessous.",
             "Les grimpeurs que vous écartez des suggestions et votre réglage « Me suggérer à d’autres grimpeurs », jusqu'à la suppression de votre compte. À la suppression, nous effaçons aussi les mises à l'écart dont vous avez fait l'objet.",
             "Les identifications de compagnons, jusqu'à ce que la personne identifiée se retire, que l'ascension soit supprimée ou que l'une des deux personnes supprime son compte.",
