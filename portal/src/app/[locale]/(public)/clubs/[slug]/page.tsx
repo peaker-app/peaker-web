@@ -3,7 +3,8 @@ import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { ClubView } from "@/components/features/clubs/ClubView";
 import type { Locale } from "@/i18n/config";
-import { clubJsonLd, clubMetadata, isIndexable, loadClub, serializeJsonLd } from "@/lib/clubs/clubPage";
+import { clubJsonLd, clubMetadata, isIndexable, loadClub } from "@/lib/clubs/clubPage";
+import { serializeJsonLd } from "@/lib/seo";
 
 export const revalidate = 300;
 export const generateStaticParams = () => [];

@@ -12,6 +12,8 @@ const tokensFor = (refreshToken: string) => ({
   tokenType: "Bearer",
 });
 
+const visitor = new Headers({ "x-forwarded-for": "203.0.113.7" });
+
 const importRotate = async () => {
   vi.resetModules();
   return import("./rotate");
@@ -42,7 +44,7 @@ describe("rotateTokens", () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(okResponse("rt")));
     const { rotateTokens } = await importRotate();
 
-    await expect(rotateTokens("rt")).resolves.toEqual({
+    await expect(rotateTokens("rt", visitor)).resolves.toEqual({
       status: "rotated",
       tokens: tokensFor("rt"),
     });
@@ -57,8 +59,8 @@ describe("rotateTokens", () => {
     vi.stubGlobal("fetch", fetchMock);
     const { rotateTokens } = await importRotate();
 
-    const first = rotateTokens("rt");
-    const second = rotateTokens("rt");
+    const first = rotateTokens("rt", visitor);
+    const second = rotateTokens("rt", visitor);
     gate.release();
 
     await Promise.all([first, second]);
@@ -77,8 +79,8 @@ describe("rotateTokens", () => {
     vi.stubGlobal("fetch", fetchMock);
     const { rotateTokens } = await importRotate();
 
-    const alice = rotateTokens("alice-rt");
-    const bob = rotateTokens("bob-rt");
+    const alice = rotateTokens("alice-rt", visitor);
+    const bob = rotateTokens("bob-rt", visitor);
     gate.release();
 
     await expect(Promise.all([alice, bob])).resolves.toEqual([
@@ -93,8 +95,8 @@ describe("rotateTokens", () => {
     vi.stubGlobal("fetch", fetchMock);
     const { rotateTokens } = await importRotate();
 
-    await rotateTokens("rt");
-    await rotateTokens("rt");
+    await rotateTokens("rt", visitor);
+    await rotateTokens("rt", visitor);
 
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });
@@ -105,7 +107,7 @@ describe("rotateTokens", () => {
       vi.stubGlobal("fetch", vi.fn().mockResolvedValue(errorResponse(status)));
       const { rotateTokens } = await importRotate();
 
-      await expect(rotateTokens("rt")).resolves.toEqual({ status: "rejected" });
+      await expect(rotateTokens("rt", visitor)).resolves.toEqual({ status: "rejected" });
     },
   );
 
@@ -115,7 +117,7 @@ describe("rotateTokens", () => {
       vi.stubGlobal("fetch", vi.fn().mockResolvedValue(errorResponse(status)));
       const { rotateTokens } = await importRotate();
 
-      await expect(rotateTokens("rt")).resolves.toEqual({
+      await expect(rotateTokens("rt", visitor)).resolves.toEqual({
         status: "unreachable",
       });
     },
@@ -128,17 +130,17 @@ describe("rotateTokens", () => {
     );
     const { rotateTokens } = await importRotate();
 
-    await expect(rotateTokens("rt")).resolves.toEqual({
+    await expect(rotateTokens("rt", visitor)).resolves.toEqual({
       status: "unreachable",
     });
   });
 
-  it("rotateTokens_gatewayCall_carriesTheTokenInTheBodyAndNeverInAHeader", async () => {
+  it("rotateTokens_gatewayCall_carriesTheTokenInTheBodyAndTheVisitorInTheHeaders", async () => {
     const fetchMock = vi.fn().mockResolvedValue(okResponse("rt"));
     vi.stubGlobal("fetch", fetchMock);
     const { rotateTokens } = await importRotate();
 
-    await rotateTokens("rt");
+    await rotateTokens("rt", visitor);
 
     const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
     expect(url).toBe("http://gateway:8080/api/auth/refresh");

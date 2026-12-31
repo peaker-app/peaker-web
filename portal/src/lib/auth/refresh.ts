@@ -1,4 +1,5 @@
 import "server-only";
+import { headers } from "next/headers";
 import {
   clearSessionCookies,
   readAccessToken,
@@ -15,7 +16,7 @@ export const refreshSession = async (): Promise<RotationOutcome> => {
     return { status: "rejected" };
   }
 
-  const outcome = await rotateTokens(refreshToken);
+  const outcome = await rotateTokens(refreshToken, await headers());
 
   if (outcome.status === "rotated") {
     await writeSessionCookies(outcome.tokens);

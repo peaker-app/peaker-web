@@ -1,12 +1,17 @@
 import { NextRequest } from "next/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-const readAccessToken = vi.fn();
+const ensureSession = vi.fn();
+const readRefreshToken = vi.fn();
 const clearSessionCookies = vi.fn();
 
 vi.mock("@/lib/auth/cookies", () => ({
-  readAccessToken: () => readAccessToken(),
+  readRefreshToken: () => readRefreshToken(),
   clearSessionCookies: () => clearSessionCookies(),
+}));
+
+vi.mock("@/lib/auth/refresh", () => ({
+  ensureSession: () => ensureSession(),
 }));
 
 vi.mock("@/lib/api/gateway", () => ({
@@ -25,7 +30,7 @@ const logoutAllRequest = (site = "same-origin"): NextRequest =>
   );
 
 beforeEach(() => {
-  readAccessToken.mockResolvedValue("at");
+  ensureSession.mockResolvedValue({ accessToken: "at" });
 });
 
 afterEach(() => {
@@ -54,14 +59,42 @@ describe("POST /api/auth/logout/all", () => {
     expect(clearSessionCookies).toHaveBeenCalledOnce();
   });
 
-  it("logoutAll_withoutCookies_skipsTheGatewayButStillClears", async () => {
-    readAccessToken.mockResolvedValue(undefined);
-    const fetchMock = vi.fn();
-    vi.stubGlobal("fetch", fetchMock);
+  it.each([
+    { refreshToken: undefined, status: 401 },
+    { refreshToken: "rt", status: 503 },
+  ])(
+    "logoutAll_withoutASession_answers$statusInsteadOfClaimingSuccess",
+    async ({ refreshToken, status }) => {
+      ensureSession.mockResolvedValue(undefined);
+      readRefreshToken.mockResolvedValue(refreshToken);
+      const fetchMock = vi.fn();
+      vi.stubGlobal("fetch", fetchMock);
 
-    expect((await POST(logoutAllRequest())).status).toBe(204);
-    expect(fetchMock).not.toHaveBeenCalled();
-    expect(clearSessionCookies).toHaveBeenCalledOnce();
+      expect((await POST(logoutAllRequest())).status).toBe(status);
+      expect(fetchMock).not.toHaveBeenCalled();
+      expect(clearSessionCookies).not.toHaveBeenCalled();
+    },
+  );
+
+  it("logoutAll_gatewayRefuses_reportsItAndKeepsTheSession", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({
+        ok: false,
+        status: 429,
+        json: async () => ({}),
+      }),
+    );
+
+    expect((await POST(logoutAllRequest())).status).toBe(429);
+    expect(clearSessionCookies).not.toHaveBeenCalled();
+  });
+
+  it("logoutAll_gatewayUnreachable_answers503AndKeepsTheSession", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("offline")));
+
+    expect((await POST(logoutAllRequest())).status).toBe(503);
+    expect(clearSessionCookies).not.toHaveBeenCalled();
   });
 
   it("logoutAll_crossSiteRequest_isRefusedWithoutTouchingTheSession", async () => {

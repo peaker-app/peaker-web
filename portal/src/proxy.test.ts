@@ -14,7 +14,8 @@ vi.mock("next-intl/middleware", () => ({
 }));
 
 vi.mock("@/lib/auth/rotate", () => ({
-  rotateTokens: (refreshToken: string) => rotateTokens(refreshToken),
+  rotateTokens: (refreshToken: string, visitor: Headers) =>
+    rotateTokens(refreshToken, visitor),
 }));
 
 const { config, proxy } = await import("./proxy");
@@ -181,7 +182,10 @@ describe("rotacion de la sesion caducada", () => {
   it("proxy_dashboardWithExpiredToken_rotatesInsteadOfRedirecting", async () => {
     const response = await proxy(request("/en/dashboard", expiredSession()));
 
-    expect(rotateTokens).toHaveBeenCalledWith("current-rt");
+    expect(rotateTokens).toHaveBeenCalledWith(
+      "current-rt",
+      expect.any(Headers),
+    );
     expect(response.headers.get("location")).toBeNull();
   });
 
@@ -269,7 +273,10 @@ describe("vista con sesion del perfil publico", () => {
   it("proxy_climberProfileWithExpiredToken_rotatesAndRewrites", async () => {
     const response = await proxy(request("/es/climbers/ana", expiredSession()));
 
-    expect(rotateTokens).toHaveBeenCalledWith("current-rt");
+    expect(rotateTokens).toHaveBeenCalledWith(
+      "current-rt",
+      expect.any(Headers),
+    );
     expect(rewriteTarget(response)).toBe("/es/viewer/climbers/ana");
     expect(setCookies(response)).toContain(rotatedTokens.accessToken);
   });
@@ -298,7 +305,10 @@ describe("vista con sesion del perfil publico", () => {
       request("/es/climbers/ana/followers", expiredSession()),
     );
 
-    expect(rotateTokens).toHaveBeenCalledWith("current-rt");
+    expect(rotateTokens).toHaveBeenCalledWith(
+      "current-rt",
+      expect.any(Headers),
+    );
     expect(rewriteTarget(response)).toBeUndefined();
     expect(intlHandled).toHaveBeenCalledWith(
       expect.stringContaining(rotatedTokens.accessToken),
@@ -332,7 +342,10 @@ describe("vista con sesion de la ascension publica", () => {
   it("proxy_publicAscentWithExpiredToken_rotatesAndRewrites", async () => {
     const response = await proxy(request("/es/ascents/a1", expiredSession()));
 
-    expect(rotateTokens).toHaveBeenCalledWith("current-rt");
+    expect(rotateTokens).toHaveBeenCalledWith(
+      "current-rt",
+      expect.any(Headers),
+    );
     expect(rewriteTarget(response)).toBe("/es/viewer/ascents/a1");
   });
 
@@ -363,7 +376,10 @@ describe("home con sesion", () => {
   it("proxy_homeWithExpiredToken_rotatesAndRewrites", async () => {
     const response = await proxy(request("/en", expiredSession()));
 
-    expect(rotateTokens).toHaveBeenCalledWith("current-rt");
+    expect(rotateTokens).toHaveBeenCalledWith(
+      "current-rt",
+      expect.any(Headers),
+    );
     expect(rewriteTarget(response)).toBe("/en/dashboard/feed");
   });
 

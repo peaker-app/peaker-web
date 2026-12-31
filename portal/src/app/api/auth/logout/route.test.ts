@@ -1,14 +1,17 @@
 import { NextRequest } from "next/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-const readAccessToken = vi.fn();
+const ensureSession = vi.fn();
 const readRefreshToken = vi.fn();
 const clearSessionCookies = vi.fn();
 
 vi.mock("@/lib/auth/cookies", () => ({
-  readAccessToken: () => readAccessToken(),
   readRefreshToken: () => readRefreshToken(),
   clearSessionCookies: () => clearSessionCookies(),
+}));
+
+vi.mock("@/lib/auth/refresh", () => ({
+  ensureSession: () => ensureSession(),
 }));
 
 vi.mock("@/lib/api/gateway", () => ({
@@ -27,7 +30,7 @@ const logoutRequest = (): NextRequest =>
   );
 
 beforeEach(() => {
-  readAccessToken.mockResolvedValue("at");
+  ensureSession.mockResolvedValue({ accessToken: "at" });
   readRefreshToken.mockResolvedValue("rt");
 });
 
@@ -46,6 +49,7 @@ describe("POST /api/auth/logout", () => {
     const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
     expect(url).toBe("http://gateway:8080/api/auth/logout");
     expect(init.body).toBe(JSON.stringify({ refreshToken: "rt" }));
+    expect(init.headers).toMatchObject({ Authorization: "Bearer at" });
   });
 
   it("logout_activeSession_clearsBothCookiesAndReturns204", async () => {
@@ -62,6 +66,29 @@ describe("POST /api/auth/logout", () => {
 
     expect((await POST(logoutRequest())).status).toBe(204);
     expect(fetchMock).not.toHaveBeenCalled();
+    expect(clearSessionCookies).toHaveBeenCalledOnce();
+  });
+
+  it("logout_expiredAccessToken_revokesTheTokenThatTheRenewalJustIssued", async () => {
+    ensureSession.mockImplementation(async () => {
+      readRefreshToken.mockResolvedValue("rotated-rt");
+
+      return { accessToken: "renewed-at" };
+    });
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true });
+    vi.stubGlobal("fetch", fetchMock);
+
+    await POST(logoutRequest());
+
+    const [, init] = fetchMock.mock.calls[0] as [string, RequestInit];
+    expect(init.body).toBe(JSON.stringify({ refreshToken: "rotated-rt" }));
+    expect(init.headers).toMatchObject({ Authorization: "Bearer renewed-at" });
+  });
+
+  it("logout_gatewayUnreachable_stillClearsTheCookies", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("offline")));
+
+    expect((await POST(logoutRequest())).status).toBe(204);
     expect(clearSessionCookies).toHaveBeenCalledOnce();
   });
 });
