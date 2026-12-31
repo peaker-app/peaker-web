@@ -13,9 +13,10 @@ vi.mock("./HeaderAuthActions", () => ({
   useSessionState: () => session(),
 }));
 
+vi.mock("@/hooks/useFreshNavigation", () => ({ useFreshNavigation: () => replace }));
+
 vi.mock("@/i18n/navigation", () => ({
   usePathname: () => pathname(),
-  useRouter: () => ({ replace, refresh: vi.fn() }),
   Link: ({
     href,
     children,

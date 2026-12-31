@@ -2,11 +2,11 @@
 
 import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { useRouter } from "@/i18n/navigation";
 import { useEmailConfirmation } from "@/stores/emailConfirmation";
+import { useFreshNavigation } from "./useFreshNavigation";
 
 export const useSignOut = () => {
-  const router = useRouter();
+  const navigateFresh = useFreshNavigation();
   const queryClient = useQueryClient();
   const [pending, setPending] = useState(false);
   const clearUnconfirmed = useEmailConfirmation((state) => state.clear);
@@ -16,8 +16,7 @@ export const useSignOut = () => {
     await fetch(path, { method: "POST" });
     queryClient.clear();
     clearUnconfirmed();
-    router.replace("/");
-    router.refresh();
+    navigateFresh("/");
   };
 
   return {
