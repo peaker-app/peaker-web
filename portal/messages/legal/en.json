@@ -101,6 +101,7 @@
           "body": [
             "Your account and your content, for as long as the account is active.",
             "Security records, thirty days. Closed sessions, ninety days. Confirmation and recovery links already used or expired, thirty days.",
+            "The internal messages our systems exchange to send you an email or update your profile, which may include your email address and username, thirty days after they are delivered. This also applies if you delete your account.",
             "Your inbox notifications, ninety days after you read them, or one year after they arrive if you don't. Moderation decisions are kept for the period given below.",
             "The climbers you dismiss from suggestions and your “Suggest me to other climbers” setting, until you close your account. When you close it we also delete the dismissals other people have made of you.",
             "Companion tags, until the tagged person removes themselves, the ascent is deleted or either of the two closes their account.",
